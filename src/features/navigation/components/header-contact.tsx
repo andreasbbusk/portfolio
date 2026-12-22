@@ -135,8 +135,9 @@ export function HeaderContact() {
       </DialogTrigger>
       <DialogContent
         originRef={triggerRef}
+        data-lenis-prevent
         initialFocus={() => closeRef.current}
-        className="w-[min(92vw,720px)] max-w-[min(92vw,720px)] overflow-hidden rounded-[26px] border border-black/12 bg-[#f4f4f4]/95 p-0 shadow-[0_34px_70px_-26px_rgba(0,0,0,0.35)] sm:max-w-[min(92vw,720px)]"
+        className="w-[min(92vw,720px)] max-h-[calc(100dvh-2rem)] max-w-[min(92vw,720px)] overflow-x-hidden overflow-y-auto rounded-[26px] border border-black/12 bg-[#f4f4f4]/95 p-0 shadow-[0_34px_70px_-26px_rgba(0,0,0,0.35)] sm:max-w-[min(92vw,720px)]"
       >
         {/* ──────────────────────────────────────────────── */}
         {/*  Header bar — Bauhaus compound rule + close      */}
