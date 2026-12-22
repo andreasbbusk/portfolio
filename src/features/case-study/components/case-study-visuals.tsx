@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type {
   CaseStudyCodeBlock,
   CaseStudyImage,
@@ -29,7 +29,6 @@ export function CaseStudyVisuals({
   images,
   codeBlocks,
 }: CaseStudyVisualsProps) {
-  const prefersReducedMotion = useReducedMotion();
   const hasImages = images && images.length > 0;
   const hasCode = codeBlocks && codeBlocks.length > 0;
 
@@ -52,11 +51,7 @@ export function CaseStudyVisuals({
               {images.map((image, i) => (
                 <motion.div
                   key={image.src}
-                  initial={
-                    prefersReducedMotion
-                      ? false
-                      : { opacity: 0, y: 32 }
-                  }
+                  initial={{ opacity: 0, y: 32 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-25%" }}
                   transition={{

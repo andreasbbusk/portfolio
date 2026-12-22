@@ -4,11 +4,7 @@ import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { useScrollController } from "@/features/loader/scroll-controller";
 
-interface SmoothScrollProps {
-  disabled?: boolean;
-}
-
-export function SmoothScroll({ disabled = false }: SmoothScrollProps) {
+export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const animationFrameRef = useRef<number | null>(null);
   const scrollController = useScrollController();
@@ -19,8 +15,8 @@ export function SmoothScroll({ disabled = false }: SmoothScrollProps) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Don't initialize Lenis if user prefers reduced motion or if disabled
-    if (prefersReducedMotion || disabled) {
+    // Don't initialize Lenis if user prefers reduced motion
+    if (prefersReducedMotion) {
       return;
     }
 
@@ -55,7 +51,7 @@ export function SmoothScroll({ disabled = false }: SmoothScrollProps) {
       lenisRef.current = null;
       scrollController.setLenisInstance(null);
     };
-  }, [disabled, scrollController]);
+  }, [scrollController]);
 
   return null;
 }

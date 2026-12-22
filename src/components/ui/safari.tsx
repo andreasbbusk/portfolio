@@ -81,10 +81,9 @@ export function Safari({
             src={imageSrc}
             alt=""
             fill
-            unoptimized
             placeholder="blur"
             blurDataURL={BLUR_DATA_URL}
-            sizes="100vw"
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover object-left-top"
           />
         </div>
