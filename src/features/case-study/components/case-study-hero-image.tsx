@@ -9,8 +9,6 @@ import { useHydratedReducedMotion } from "@/utils/use-reduced-motion";
 
 type CaseStudyHeroImageProps = {
   image: CaseStudyImage;
-  /** Which side the geometric container bleeds toward */
-  bleed?: "left" | "right";
 };
 
 /**
@@ -18,10 +16,7 @@ type CaseStudyHeroImageProps = {
  *
  * Primary project image with a subtle parallax scroll effect.
  */
-export function CaseStudyHeroImage({
-  image,
-  bleed = "right",
-}: CaseStudyHeroImageProps) {
+export function CaseStudyHeroImage({ image }: CaseStudyHeroImageProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useHydratedReducedMotion();
 
