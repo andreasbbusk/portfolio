@@ -242,6 +242,24 @@
   }
 }
 
+/* Home: one story per screen. The line and the bar stay put on top. */
+html:has([data-stage]) {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+}
+
+html:has([data-stage])::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes load-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes rule-in {
   from {
     transform: scaleX(0);

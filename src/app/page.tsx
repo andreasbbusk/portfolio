@@ -1,11 +1,7 @@
 import { JsonLd } from "@/components/json-ld";
 import { AUTHOR_ID, pageMetadata, SITE_NAME } from "@/config/metadata";
 import { getSiteUrlString } from "@/config/site-url";
-import { AboutSection } from "@/features/about";
-import { ContactFooterSection } from "@/features/contact";
-import { HeroSection } from "@/features/hero";
-import { SelectedWorksSection } from "@/features/works-preview";
-import { SkillsSection } from "@/features/skills";
+import { Stage } from "@/features/stage";
 import { SKILL_CATALOG } from "@/features/skills/data";
 
 const description =
@@ -60,16 +56,9 @@ const jsonLd = {
 
 export default function HomePage() {
   return (
-    <div
-      id="top"
-      className="pt-[84px] text-[#09090a] [font-family:var(--font-dm-sans)]"
-    >
+    <main id="main-content" tabIndex={-1} className="outline-none">
       <JsonLd data={jsonLd} />
-      <HeroSection />
-      <SelectedWorksSection />
-      <AboutSection />
-      <SkillsSection />
-      <ContactFooterSection />
-    </div>
+      <Stage />
+    </main>
   );
 }

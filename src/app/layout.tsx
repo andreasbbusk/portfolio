@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Mono } from "next/font/google";
-import SiteHeader from "@/features/navigation/header";
-import { NAV_ITEMS } from "@/features/navigation/nav-items";
-import { PageLoader } from "@/features/loader/loader";
-import { SmoothScroll } from "@/features/loader/scroll";
-import { ScrollControllerProvider } from "@/features/loader/scroll-controller";
-import { PageTransition } from "@/features/loader/transition";
+import { DM_Sans, DM_Mono, Schibsted_Grotesk } from "next/font/google";
 import { SITE_NAME } from "@/config/metadata";
 import { getSiteUrl } from "@/config/site-url";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -23,6 +17,12 @@ const dmMono = DM_Mono({
   display: "swap",
   variable: "--font-dm-mono",
   weight: ["300", "400", "500"],
+});
+
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-schibsted",
 });
 
 export const metadata: Metadata = {
@@ -44,22 +44,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${dmMono.variable} antialiased`}
+      className={`${dmSans.variable} ${dmMono.variable} ${schibsted.variable} antialiased`}
     >
       <body>
-        <PageLoader />
-        <ScrollControllerProvider>
-          <SmoothScroll />
-          <div className="page-content">
-            <a href="#main-content" className="skip-link">
-              Skip to main content
-            </a>
-            <SiteHeader navItems={NAV_ITEMS} />
-            <main id="main-content" tabIndex={-1} className="outline-none">
-              <PageTransition>{children}</PageTransition>
-            </main>
-          </div>
-        </ScrollControllerProvider>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+        {children}
         <SpeedInsights />
       </body>
     </html>
