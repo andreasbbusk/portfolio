@@ -23,12 +23,11 @@ import {
 } from "@/components/ui/inline-copy-link";
 import { HeaderRoll } from "@/features/navigation/components/header-roll";
 import { useScrollController } from "@/features/loader/scroll-controller";
+import { EASE } from "@/features/styles";
 
 /* ------------------------------------------------------------------ */
 /*  Animation constants                                                */
 /* ------------------------------------------------------------------ */
-
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /* ------------------------------------------------------------------ */
 /*  CTA link card                                                      */

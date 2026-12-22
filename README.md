@@ -50,5 +50,4 @@ src/
 - `components/ui/` is for global reusable primitives/components.
 - `features/*/components/` is for feature-specific pieces only.
 - `/about` and `/contact` are intentionally homepage sections, not routes.
-- Experimental/archive code is kept outside this repo in `/Users/andreasmikkelsen/Documents/GitHub/tmp/portfolio-archive/`.
 - Absolute imports use the `@/` alias mapped to `src/`.

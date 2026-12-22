@@ -8,13 +8,12 @@ import type {
 } from "@/features/case-study/types";
 import { BLUR_DATA_URL } from "@/utils/image-placeholder";
 import { cn } from "@/utils/cn";
+import { EASE } from "@/features/styles";
 
 type CaseStudyVisualsProps = {
   images?: CaseStudyImage[];
   codeBlocks?: CaseStudyCodeBlock[];
 };
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Visual Presentation & Code Blocks

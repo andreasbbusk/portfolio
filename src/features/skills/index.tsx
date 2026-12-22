@@ -1,12 +1,10 @@
 "use client";
 
 import { motion } from "motion/react";
-import { homepageSansFontClass, homepageShellClass } from "@/features/styles";
+import { EASE, homepageSansFontClass, homepageShellClass } from "@/features/styles";
 import { SKILL_CATALOG, type SkillEntry } from "@/features/skills/data";
 import { Tooltip } from "@/components/ui/tooltip-card";
 import { cn } from "@/utils/cn";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 function punctuationAfter(index: number, total: number) {
   if (index === total - 1) return ".";

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { homepageShellClass } from "@/features/styles";
+import { EASE, homepageShellClass } from "@/features/styles";
 import {
   WorksPreviewMediaFirstRow,
   WorksPreviewMetaFirstRow,
@@ -13,8 +13,6 @@ import {
   VERTO_WORK,
   VEJLE_WORK,
 } from "@/features/works-preview/data";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SelectedWorksSection() {
   return (
