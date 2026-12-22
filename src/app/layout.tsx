@@ -28,11 +28,11 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: {
-    default: `Portfolio | ${SITE_NAME}`,
+    default: `Frontend Developer in Aarhus | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "Web Developer specializing in modern React architecture and polished user experiences.",
+  // Lets Google show large image previews and full-length snippets.
+  robots: { googleBot: { "max-image-preview": "large", "max-snippet": -1 } },
 };
 
 export default function RootLayout({
