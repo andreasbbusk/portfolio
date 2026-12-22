@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { memo } from "react";
+import { useScrollController } from "@/features/loader/scroll-controller";
 import { HeaderContact } from "@/features/navigation/components/header-contact";
 import { HeaderMenu } from "@/features/navigation/components/header-menu";
 import { HeaderRoll } from "@/features/navigation/components/header-roll";
@@ -10,6 +12,14 @@ import { useScrollDirection } from "@/features/navigation/use-scroll-direction";
 
 function Header({ navItems }: { navItems: NavItem[] }) {
   const isVisible = useScrollDirection({ threshold: 100, delta: 5 });
+  const pathname = usePathname();
+  const scrollController = useScrollController();
+
+  // Next does nothing for a link to the current page, so scroll up ourselves.
+  const handleLogoClick = (event: React.MouseEvent) => {
+    if (pathname !== "/" || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (!scrollController.scrollTo(0)) window.scrollTo(0, 0);
+  };
 
   return (
     <header
@@ -18,6 +28,7 @@ function Header({ navItems }: { navItems: NavItem[] }) {
         h-[48px] w-full
         border-0 bg-transparent
         transition-transform duration-300 ease-in-out
+        has-[:focus-visible]:translate-y-0
         ${isVisible ? "translate-y-0" : "-translate-y-full"}
       `}
     >
@@ -34,6 +45,7 @@ function Header({ navItems }: { navItems: NavItem[] }) {
       <div className="grid h-full grid-cols-[1fr_auto_1fr] items-center px-3 pt-2 sm:px-5 sm:pt-3">
         <Link
           href="/"
+          onClick={handleLogoClick}
           className="group inline-flex items-center gap-2.5 text-black/68 justify-self-start"
         >
           {/* Bauhaus square marker — Kandinsky red */}

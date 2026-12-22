@@ -65,7 +65,7 @@ export const Tooltip = ({
       finalX = mouseX - tooltipWidth - 12;
     }
 
-    if (absoluteX + finalX < 0) {
+    if (containerRect.left + finalX < 0) {
       finalX = -containerRect.left + 12;
     }
 
@@ -73,7 +73,7 @@ export const Tooltip = ({
       finalY = mouseY - tooltipHeight - 12;
     }
 
-    if (absoluteY + finalY < 0) {
+    if (containerRect.top + finalY < 0) {
       finalY = -containerRect.top + 12;
     }
 
@@ -126,35 +126,11 @@ export const Tooltip = ({
     updateMousePosition(mouseX, mouseY);
   };
 
-  const handleTouchStart = (e: React.TouchEvent<HTMLSpanElement>) => {
-    clearHoverDelayTimeout();
-    const touch = e.touches[0];
-
-    if (!touch) return;
-
-    const rect = e.currentTarget.getBoundingClientRect();
-    const mouseX = touch.clientX - rect.left;
-    const mouseY = touch.clientY - rect.top;
-    updateMousePosition(mouseX, mouseY);
-    setIsVisible(true);
-  };
-
-  const handleTouchEnd = () => {
-    window.setTimeout(() => {
-      hideTooltip();
-    }, 2000);
-  };
-
   const handleClick = (e: React.MouseEvent<HTMLSpanElement>) => {
     if (!window.matchMedia("(hover: none)").matches) return;
 
-    e.preventDefault();
-
-    if (isVisible) {
-      hideTooltip();
-      return;
-    }
-
+    // A tap also fires focus and mouseenter first, so this can only open, not toggle.
+    clearHoverDelayTimeout();
     const rect = e.currentTarget.getBoundingClientRect();
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
@@ -197,6 +173,18 @@ export const Tooltip = ({
     };
   }, []);
 
+  // Touch has no mouseleave: a tap or swipe anywhere else closes it.
+  useEffect(() => {
+    if (!isVisible) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!containerRef.current?.contains(event.target as Node)) hideTooltip();
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [isVisible]);
+
   useEffect(() => {
     if (isVisible && contentRef.current) {
       setHeight(contentRef.current.scrollHeight);
@@ -230,8 +218,6 @@ export const Tooltip = ({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={hideTooltip}
       onMouseMove={handleMouseMove}
-      onTouchEnd={handleTouchEnd}
-      onTouchStart={handleTouchStart}
     >
       {children}
       <AnimatePresence>
@@ -248,7 +234,7 @@ export const Tooltip = ({
               stiffness: 200,
               damping: 20,
             }}
-            className="pointer-events-none absolute z-50 min-w-60 overflow-hidden rounded-xl border border-black/15 bg-white"
+            className="pointer-events-none absolute z-50 w-60 overflow-hidden rounded-xl border border-black/15 bg-white"
             style={{
               top: position.y,
               left: position.x,

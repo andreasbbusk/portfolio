@@ -79,6 +79,7 @@ export function HeaderMenu({ navItems }: { navItems: NavItem[] }) {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab or window
     e.preventDefault();
     pendingHrefRef.current = href === pathname ? null : href;
     setIsOpen(false);
@@ -210,7 +211,10 @@ export function HeaderMenu({ navItems }: { navItems: NavItem[] }) {
         {/* ──────────────────────────────────────────────── */}
         {/*  Navigation list                                */}
         {/* ──────────────────────────────────────────────── */}
-        <div className="flex flex-1 overflow-y-auto px-6 md:px-12">
+        <div
+          data-lenis-prevent
+          className="flex flex-1 overflow-y-auto px-6 md:px-12"
+        >
           <div className="my-auto w-full py-10 md:py-16">
             <nav
               className="mx-auto w-full max-w-[1680px]"

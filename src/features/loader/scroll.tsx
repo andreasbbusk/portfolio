@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { useScrollController } from "@/features/loader/scroll-controller";
 
@@ -8,6 +9,13 @@ export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const animationFrameRef = useRef<number | null>(null);
   const scrollController = useScrollController();
+  const pathname = usePathname();
+
+  // Lenis keeps gliding after the wheel stops and would write the old page's
+  // position over the scroll-to-top (or back/forward restore) of the new one.
+  useLayoutEffect(() => {
+    lenisRef.current?.reset();
+  }, [pathname]);
 
   useEffect(() => {
     // Check if user prefers reduced motion

@@ -110,13 +110,9 @@ export function CaseStudyHero({ title, subtitle, meta }: CaseStudyHeroProps) {
                 key={entry.label}
                 className={cn(
                   "border-b border-[#09090a]/15 py-5 pr-6",
-                  /* Vertical dividers on larger screens */
-                  i > 0 && "sm:border-l sm:pl-6",
-                  /* On mobile, no left border on first of each row */
-                  i % 2 === 0 && "sm:border-l-0",
-                  /* On lg, only first item has no left border */
-                  i > 0 && "lg:border-l",
-                  i === 0 && "lg:border-l-0",
+                  /* Divider and indent, except on the first of each row (2 columns, then 4) */
+                  i % 2 !== 0 && "sm:border-l sm:pl-6",
+                  i % 4 === 2 && "lg:border-l lg:pl-6",
                 )}
               >
                 <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[#7e8087]">

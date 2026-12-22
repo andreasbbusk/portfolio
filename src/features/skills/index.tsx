@@ -40,7 +40,7 @@ export function SkillsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-15%" }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="mb-10 text-6xl tracking-tight font-semibold text-neutral-950 md:mb-12 md:text-8xl"
+            className="mb-10 text-[min(3.75rem,13vw)] leading-none tracking-tight font-semibold text-neutral-950 md:mb-12 md:text-8xl"
           >
             Skills & Technologies
           </motion.h2>
