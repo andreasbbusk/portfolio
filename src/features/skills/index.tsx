@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { homepageSansFontClass, homepageShellClass } from "@/features/styles";
 import { SKILL_CATALOG, type SkillEntry } from "@/features/skills/data";
 import { Tooltip } from "@/components/ui/tooltip-card";
@@ -26,8 +26,6 @@ function SkillTerm({ skill }: { skill: SkillEntry }) {
 }
 
 export function SkillsSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       aria-labelledby="skills-technologies"
@@ -40,7 +38,7 @@ export function SkillsSection() {
         <div className="mx-auto grid w-full max-w-328 gap-[clamp(10px,1.4vw,16px)] px-2 sm:px-4 md:px-6 lg:px-8">
           <motion.h2
             id="skills-technologies"
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-15%" }}
             transition={{ duration: 0.7, ease: EASE }}
@@ -53,11 +51,7 @@ export function SkillsSection() {
             {SKILL_CATALOG.map((row, rowIndex) => (
               <motion.div
                 key={row.label}
-                initial={
-                  prefersReducedMotion
-                    ? false
-                    : { opacity: 0, y: 24 }
-                }
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-25%" }}
                 transition={{

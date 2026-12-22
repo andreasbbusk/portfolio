@@ -5,7 +5,6 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useReducedMotion,
   useScroll,
   useTransform,
 } from "motion/react";
@@ -23,6 +22,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { cn } from "@/utils/cn";
+import { useHydratedReducedMotion } from "@/utils/use-reduced-motion";
 
 /**
  * Kandinsky's form–colour correspondence (Bauhaus, 1923):
@@ -151,7 +151,7 @@ export function AboutBlockPanel({
   totalBlocks,
 }: AboutBlockPanelProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const reducedMotion = Boolean(useReducedMotion());
+  const reducedMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start 0.9", "end center"],
@@ -226,6 +226,7 @@ export function AboutBlockPanel({
   return (
     <section ref={sectionRef} className="relative min-h-[38vh]">
       <motion.div
+        key={String(reducedMotion)} // Motion keeps the last values when style goes away
         style={reducedMotion ? undefined : { opacity: blockOpacity, y: blockY }}
         className="relative z-10 top-0 flex min-h-[clamp(520px,78vh,860px)] items-start py-[clamp(24px,3vw,52px)]"
       >

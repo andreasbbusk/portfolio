@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { DM_Sans, DM_Mono } from "next/font/google";
-import { cookies } from "next/headers";
 import SiteHeader from "@/features/navigation/header";
 // import { BackToTop } from "@/components/ui/back-to-top";
-import { LayoutEffects } from "@/features/loader/effects";
+import { PageLoader } from "@/features/loader/loader";
+import { SmoothScroll } from "@/features/loader/scroll";
 import { ScrollControllerProvider } from "@/features/loader/scroll-controller";
 import { PageTransition } from "@/features/loader/transition";
-import { LOADER_COOKIE, shouldShowLoader } from "@/features/loader/storage";
 import { getSiteUrl } from "@/config/site-url";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -64,25 +63,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cookieStore = await cookies();
-  const shouldShowInitialLoader = shouldShowLoader(
-    cookieStore.get(LOADER_COOKIE)?.value,
-  );
-
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${dmMono.variable} antialiased ${shouldShowInitialLoader ? "page-loading" : ""}`}
+      className={`${dmSans.variable} ${dmMono.variable} antialiased`}
     >
       <body>
+        <PageLoader />
         <ScrollControllerProvider>
-          <LayoutEffects initialShowLoader={shouldShowInitialLoader} />
+          <SmoothScroll />
           <div className="page-content">
             <a href="#main-content" className="skip-link">
               Skip to main content

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import {
   CONTACT_EMAIL,
   CONTACT_LINKS,
@@ -17,8 +17,6 @@ import { cn } from "@/utils/cn";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ContactFooterSection() {
-  const reducedMotion = Boolean(useReducedMotion());
-
   return (
     <footer
       id="contact-footer"
@@ -38,8 +36,8 @@ export function ContactFooterSection() {
         >
           <div className="flex flex-1 items-center justify-center py-32 sm:py-36 md:py-40">
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 50 }}
-              whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.7, ease: EASE }}
               className="relative z-10 mx-auto flex w-full max-w-[1120px] flex-col items-center text-center"
@@ -101,8 +99,8 @@ export function ContactFooterSection() {
 
         {/* Bottom bar */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={reducedMotion ? undefined : { opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.6, delay: 0.05, ease: EASE }}
           className="relative z-20 mt-auto"

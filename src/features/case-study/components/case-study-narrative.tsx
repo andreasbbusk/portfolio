@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { CaseStudyNarrativeBlock } from "@/features/case-study/types";
 
 type CaseStudyNarrativeProps = {
@@ -31,8 +31,6 @@ const BAUHAUS_MARKERS = [
 ];
 
 export function CaseStudyNarrative({ blocks }: CaseStudyNarrativeProps) {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section className="py-[clamp(64px,8vw,128px)]">
       <div className="mx-auto w-full max-w-[1680px] px-6 md:px-12">
@@ -40,11 +38,7 @@ export function CaseStudyNarrative({ blocks }: CaseStudyNarrativeProps) {
           {blocks.map((block, i) => (
             <motion.div
               key={block.number}
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, y: 24 }
-              }
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-25%" }}
               transition={{

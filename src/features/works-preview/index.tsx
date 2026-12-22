@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { homepageShellClass } from "@/features/styles";
 import {
   WorksPreviewMediaFirstRow,
@@ -17,8 +17,6 @@ import {
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function SelectedWorksSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       id="selected-works"
@@ -28,7 +26,7 @@ export function SelectedWorksSection() {
       <div className={homepageShellClass}>
         <div className="mx-auto grid w-full gap-8 ">
           <motion.header
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-15%" }}
             transition={{ duration: 0.7, ease: EASE }}
@@ -56,7 +54,7 @@ export function SelectedWorksSection() {
 
           <div className="mt-6 grid gap-y-32 md:mt-10 md:gap-y-40 lg:gap-y-56">
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20%" }}
               transition={{ duration: 0.65, ease: EASE }}
@@ -65,7 +63,7 @@ export function SelectedWorksSection() {
             </motion.div>
 
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20%" }}
               transition={{ duration: 0.65, ease: EASE }}
@@ -74,7 +72,7 @@ export function SelectedWorksSection() {
             </motion.div>
 
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20%" }}
               transition={{ duration: 0.65, ease: EASE }}

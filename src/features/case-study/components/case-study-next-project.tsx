@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
 
 type ProjectLink = {
@@ -29,8 +29,6 @@ export function CaseStudyProjectNav({
   previousProject,
   nextProject,
 }: CaseStudyProjectNavProps) {
-  const prefersReducedMotion = useReducedMotion();
-
   if (!previousProject && !nextProject) return null;
 
   return (
@@ -39,7 +37,7 @@ export function CaseStudyProjectNav({
       <div className="h-px bg-[#09090a]/10" />
 
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-10%" }}
         transition={{ duration: 0.7, ease: EASE }}

@@ -1,5 +1,9 @@
 import { cn } from "@/utils/cn";
 
+/** CSS, not Motion: hero text is the LCP and must not wait for hydration. */
+export const heroEnterClass =
+  "animate-in fade-in fill-mode-backwards ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:animate-none";
+
 export const homepageSectionClass = "py-[clamp(64px,8.5vw,164px)]";
 export const homepageShellClass = "mx-auto w-full max-w-[1680px] px-6 md:px-12";
 export const homepageSansFontClass = "[font-family:var(--font-dm-sans)]";
