@@ -1,0 +1,6 @@
+- Next.js docs for the installed version are in `node_modules/next/dist/docs/`.
+- Interactive components use UI SDK (`@ui-sdk/react`), not Radix or Base UI. It is a new beta, so read `node_modules/@ui-sdk/react/docs/components/<name>.md` before using a component.
+- Don't run `shadcn add`. It has no UI SDK version and installs another primitive library.
+- Keep every page static: no `cookies()` or `headers()` in layouts.
+- Link to files such as `/cv.pdf` with `<a>`. `next/link` prefetches the whole file.
+- When markup differs under reduced motion, use `useHydratedReducedMotion`. Motion's own hook causes a hydration mismatch.
