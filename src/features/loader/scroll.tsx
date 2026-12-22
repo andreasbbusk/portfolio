@@ -8,13 +8,6 @@ interface SmoothScrollProps {
   disabled?: boolean;
 }
 
-// Extend Window interface for Lenis
-declare global {
-  interface Window {
-    lenis?: Lenis;
-  }
-}
-
 export function SmoothScroll({ disabled = false }: SmoothScrollProps) {
   const lenisRef = useRef<Lenis | null>(null);
   const animationFrameRef = useRef<number | null>(null);

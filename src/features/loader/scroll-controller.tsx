@@ -24,10 +24,6 @@ export function ScrollControllerProvider({
   const [controller] = useState<ScrollController>(() => ({
     setLenisInstance(instance) {
       lenisRef.current = instance;
-
-      // Keep a temporary global alias for debugging/compat while the app
-      // transitions to explicit composition via the controller hook.
-      window.lenis = instance ?? undefined;
     },
     start() {
       lenisRef.current?.start?.();
