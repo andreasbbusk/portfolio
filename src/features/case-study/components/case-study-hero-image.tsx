@@ -45,7 +45,7 @@ export function CaseStudyHeroImage({ image }: CaseStudyHeroImageProps) {
               src={image.src}
               alt={image.alt}
               fill
-              priority
+              preload
               placeholder="blur"
               blurDataURL={BLUR_DATA_URL}
               sizes="(max-width: 768px) 100vw, (max-width: 1440px) 92vw, 1400px"

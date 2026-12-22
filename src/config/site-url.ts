@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = "https://andreasbusk.dk/";
+const DEFAULT_SITE_URL = "https://andreasbusk.dk";
 
 function normalizeSiteUrl(siteUrl: string): string {
   return siteUrl.endsWith("/") ? siteUrl.slice(0, -1) : siteUrl;

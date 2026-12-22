@@ -6,6 +6,7 @@ import { PageLoader } from "@/features/loader/loader";
 import { SmoothScroll } from "@/features/loader/scroll";
 import { ScrollControllerProvider } from "@/features/loader/scroll-controller";
 import { PageTransition } from "@/features/loader/transition";
+import { SITE_NAME } from "@/config/metadata";
 import { getSiteUrl } from "@/config/site-url";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
@@ -24,43 +25,14 @@ const dmMono = DM_Mono({
   weight: ["300", "400", "500"],
 });
 
-const siteName = "Andreas Busk Mikkelsen";
-const siteUrl = getSiteUrl();
-const defaultDescription =
-  "Web Developer specializing in modern React architecture and polished user experiences.";
-
 export const metadata: Metadata = {
-  metadataBase: siteUrl,
+  metadataBase: getSiteUrl(),
   title: {
-    default: `Portfolio | ${siteName}`,
-    template: `%s | ${siteName}`,
+    default: `Portfolio | ${SITE_NAME}`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: defaultDescription,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_DK",
-    siteName,
-    url: "/",
-    title: `Portfolio | ${siteName}`,
-    description: defaultDescription,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: `${siteName} portfolio preview`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Portfolio | ${siteName}`,
-    description: defaultDescription,
-    images: ["/opengraph-image"],
-  },
+  description:
+    "Web Developer specializing in modern React architecture and polished user experiences.",
 };
 
 export default function RootLayout({
@@ -83,7 +55,7 @@ export default function RootLayout({
               Skip to main content
             </a>
             <SiteHeader navItems={NAV_ITEMS} />
-            <main id="main-content" tabIndex={-1}>
+            <main id="main-content" tabIndex={-1} className="outline-none">
               <PageTransition>{children}</PageTransition>
             </main>
           </div>

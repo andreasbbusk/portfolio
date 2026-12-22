@@ -4,9 +4,7 @@ export const metadata: Metadata = {
   title: "Works",
   description:
     "Case studies and selected work focused on scalable frontend architecture and polished user experiences.",
-  alternates: {
-    canonical: "/works",
-  },
+  robots: { index: false }, // placeholder until the page has content
 };
 
 export default function WorksPage() {
