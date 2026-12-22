@@ -4,39 +4,29 @@ export type WorksPreviewFeature = {
   mediaClassName?: string;
   meta: ProjectMetaProps;
   metaClassName?: string;
-  previewImageAlt: string;
   previewImageSrc: string;
-  url: string;
-};
-
-export type WorksPreviewPortfolioFeature = {
-  body: string;
-  href: string;
-  label: string;
-  stack: string;
-  title: string;
   url: string;
 };
 
 export const VERTO_WORK: WorksPreviewFeature = {
   url: "verto-zeta.vercel.app",
   previewImageSrc: "/images/works/verto-thumbnail.svg",
-  previewImageAlt:
-    "Verto branded thumbnail with logo and yellow background",
   meta: {
     title: "Verto",
     description:
       "A flashcard learning platform with a public marketing site and authenticated app: creation and editing flows, bulk import, reordering, and a study session built for keyboard navigation.",
     stack: "Next.js · TypeScript · Supabase · TanStack · Tailwind",
-    primaryLink: { href: "/works/verto", label: "Read Case Study" },
+    primaryLink: {
+      href: "/works/verto",
+      label: "Read Case Study",
+      project: "Verto",
+    },
   },
 };
 
 export const RANK_TRACKER_WORK: WorksPreviewFeature = {
   url: "rank-tracker-flax.vercel.app",
   previewImageSrc: "/images/works/rank-tracker-thumbnail.svg",
-  previewImageAlt:
-    "Rank Tracker branded thumbnail with logo and blue background",
   mediaClassName: "lg:mt-16",
   metaClassName: "lg:mt-12",
   meta: {
@@ -52,7 +42,7 @@ export const RANK_TRACKER_WORK: WorksPreviewFeature = {
       <>
         <p>
           The SEO operations tool inside Conversio Hub. I built the first
-          version during my internship at Conversio, laying the groundwork for
+          version while working at Conversio, laying the groundwork for
           the operator UI: dense tables, filtering, and in depth analysis.
         </p>
         <p>
@@ -65,57 +55,30 @@ export const RANK_TRACKER_WORK: WorksPreviewFeature = {
     ),
     stack: "Next.js · TypeScript · MongoDB · TanStack Table · Recharts",
     secondaryLink: {
-      href: "http://hub.conversio.dk",
+      href: "https://hub.conversio.dk",
       label: "hub.conversio.dk",
       external: true,
     },
-    primaryLink: { href: "/works/rank-tracker", label: "Read Case Study" },
+    primaryLink: {
+      href: "/works/rank-tracker",
+      label: "Read Case Study",
+      project: "Rank Tracker",
+    },
   },
 };
 
 export const GOLDILOX_WORK: WorksPreviewFeature = {
   url: "",
   previewImageSrc: "/images/works/goldilox-1.webp",
-  previewImageAlt:
-    "Goldilox Paradox Earth chapter preview with atmospheric glow and starfield",
   meta: {
     title: "Goldilox Paradox",
     description:
       "A single-page WebGL scrollytelling experience about planetary habitability. Ray-traced planets via custom GLSL shaders, scroll-driven chapters, no backend.",
     stack: "Astro · Three.js · GLSL · SCSS",
-    primaryLink: { href: "/works/goldilox-paradox", label: "Read Case Study" },
-  },
-};
-
-export const VEJLE_WORK: WorksPreviewFeature = {
-  url: "",
-  previewImageSrc: "/images/works/vmh-1.webp",
-  previewImageAlt:
-    "Vejle mod hudcancer homepage preview with hero, statistics, and event section",
-  meta: {
-    title: (
-      <>
-        Vejle mod hudcancer{" "}
-        <span className="text-[0.5em] italic text-[#7e8087]">
-          (in progress)
-        </span>
-      </>
-    ),
-    description:
-      "Website for the Danish non-profit Vejle mod hudcancer with CMS-driven project and gallery content. Dynamic pages and a motion layer that stays readable.",
-    stack: "Next.js · Sanity · Tailwind · Framer Motion",
     primaryLink: {
-      href: "/works/vejle-mod-hudcancer",
+      href: "/works/goldilox-paradox",
       label: "Read Case Study",
+      project: "Goldilox Paradox",
     },
   },
-};
-
-export const PORTFOLIO_WORK: WorksPreviewPortfolioFeature = {
-  url: "portfolio.andreas.dev",
-  title: "Portfolio",
-  body: "My personal portfolio-in-progress, focused on interaction systems: nav behavior, loader flow, and smooth-scroll foundations.",
-  stack: "Next.js · TypeScript · Motion · GSAP · Tailwind",
-  href: "https://github.com/andreasbbusk",
-  label: "View Source",
 };

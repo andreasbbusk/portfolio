@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
+import { AUTHOR_ID, pageMetadata, SITE_NAME } from "@/config/metadata";
+import { getSiteUrlString } from "@/config/site-url";
 import {
   getCaseStudyBySlug,
   getAllCaseStudySlugs,
@@ -33,13 +36,12 @@ export async function generateMetadata({
     return { title: "Not Found" };
   }
 
-  return {
-    title: study.title,
-    description: `Case study: ${study.title}${study.subtitle ? ` — ${study.subtitle}` : ""}. ${study.meta.role}, ${study.meta.year}.`,
-    alternates: {
-      canonical: `/works/${study.slug}`,
-    },
-  };
+  return pageMetadata({
+    title: `${study.title} - ${study.subtitle}`,
+    description: study.description,
+    path: `/works/${study.slug}`,
+    hasOwnImage: true,
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -51,9 +53,36 @@ export default async function CaseStudyPage({ params }: PageProps) {
   }
 
   const previousProject = getPreviousProject(study.slug);
+  const siteUrl = getSiteUrlString();
+  const url = `${siteUrl}/works/${study.slug}`;
 
   return (
     <article className="text-[#09090a] [font-family:var(--font-dm-sans)]">
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "CreativeWork",
+              "@id": url,
+              url,
+              name: study.title,
+              description: study.description,
+              image: study.secondaryImages?.map((image) => siteUrl + image.src),
+              keywords: study.meta.stack,
+              inLanguage: "en",
+              author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE_NAME },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+                { "@type": "ListItem", position: 2, name: study.title, item: url },
+              ],
+            },
+          ],
+        }}
+      />
+
       {/* Fixed reading progress bar */}
       <CaseStudyProgress />
 
@@ -68,7 +97,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       {study.liveDemo ? (
         <CaseStudyLiveDemo demo={study.liveDemo} />
       ) : (
-        <CaseStudyHeroImage image={study.heroImage} bleed="right" />
+        <CaseStudyHeroImage image={study.heroImage} />
       )}
 
       {/* 3. The Narrative Content: Structured Columns */}

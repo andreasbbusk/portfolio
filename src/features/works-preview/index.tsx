@@ -1,24 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { homepageShellClass } from "@/features/styles";
+import { motion } from "motion/react";
+import { EASE, homepageShellClass } from "@/features/styles";
 import {
   WorksPreviewMediaFirstRow,
   WorksPreviewMetaFirstRow,
-  WorksPreviewStackedColumnFeature,
 } from "@/features/works-preview/components/works-preview-layouts";
 import {
   GOLDILOX_WORK,
   RANK_TRACKER_WORK,
   VERTO_WORK,
-  VEJLE_WORK,
 } from "@/features/works-preview/data";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 export function SelectedWorksSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       id="selected-works"
@@ -28,7 +22,7 @@ export function SelectedWorksSection() {
       <div className={homepageShellClass}>
         <div className="mx-auto grid w-full gap-8 ">
           <motion.header
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-15%" }}
             transition={{ duration: 0.7, ease: EASE }}
@@ -56,7 +50,7 @@ export function SelectedWorksSection() {
 
           <div className="mt-6 grid gap-y-32 md:mt-10 md:gap-y-40 lg:gap-y-56">
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20%" }}
               transition={{ duration: 0.65, ease: EASE }}
@@ -65,7 +59,7 @@ export function SelectedWorksSection() {
             </motion.div>
 
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20%" }}
               transition={{ duration: 0.65, ease: EASE }}
@@ -74,18 +68,12 @@ export function SelectedWorksSection() {
             </motion.div>
 
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20%" }}
               transition={{ duration: 0.65, ease: EASE }}
             >
-              <div className="grid gap-14 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-8">
-                <WorksPreviewStackedColumnFeature feature={GOLDILOX_WORK} />
-                <WorksPreviewStackedColumnFeature
-                  feature={VEJLE_WORK}
-                  className="mt-0 lg:mt-32"
-                />
-              </div>
+              <WorksPreviewMediaFirstRow feature={GOLDILOX_WORK} />
             </motion.div>
           </div>
         </div>

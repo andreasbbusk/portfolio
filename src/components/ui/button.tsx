@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Slot as SlotPrimitive } from "radix-ui";
+import { Button as ButtonPrimitive } from "@ui-sdk/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/utils/cn";
@@ -42,17 +42,13 @@ function Button({
   className,
   variant,
   size,
-  asChild = false,
   ...props
-}: React.ComponentProps<"button"> &
+}: Omit<React.ComponentProps<typeof ButtonPrimitive>, "className"> &
   VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
+    className?: string;
   }) {
-  const Comp = asChild ? SlotPrimitive.Slot : "button";
-
   return (
-    <Comp
-      data-slot="button"
+    <ButtonPrimitive
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />

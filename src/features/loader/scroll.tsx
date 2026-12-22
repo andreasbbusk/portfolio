@@ -1,24 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { useScrollController } from "@/features/loader/scroll-controller";
 
-interface SmoothScrollProps {
-  disabled?: boolean;
-}
-
-// Extend Window interface for Lenis
-declare global {
-  interface Window {
-    lenis?: Lenis;
-  }
-}
-
-export function SmoothScroll({ disabled = false }: SmoothScrollProps) {
+export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const animationFrameRef = useRef<number | null>(null);
   const scrollController = useScrollController();
+  const pathname = usePathname();
+
+  // Lenis keeps gliding after the wheel stops and would write the old page's
+  // position over the scroll-to-top (or back/forward restore) of the new one.
+  useLayoutEffect(() => {
+    lenisRef.current?.reset();
+  }, [pathname]);
 
   useEffect(() => {
     // Check if user prefers reduced motion
@@ -26,8 +23,8 @@ export function SmoothScroll({ disabled = false }: SmoothScrollProps) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    // Don't initialize Lenis if user prefers reduced motion or if disabled
-    if (prefersReducedMotion || disabled) {
+    // Don't initialize Lenis if user prefers reduced motion
+    if (prefersReducedMotion) {
       return;
     }
 
@@ -62,7 +59,7 @@ export function SmoothScroll({ disabled = false }: SmoothScrollProps) {
       lenisRef.current = null;
       scrollController.setLenisInstance(null);
     };
-  }, [disabled, scrollController]);
+  }, [scrollController]);
 
   return null;
 }

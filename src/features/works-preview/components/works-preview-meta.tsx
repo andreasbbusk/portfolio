@@ -3,7 +3,6 @@ import type { ProjectMetaProps } from "@/features/works-preview/types";
 import { cn } from "@/utils/cn";
 
 export function WorksPreviewMeta({
-  ctaLabel,
   description,
   primaryLink,
   secondaryLink,
@@ -11,8 +10,11 @@ export function WorksPreviewMeta({
   title,
 }: ProjectMetaProps) {
   return (
-    <div className={cn("grid content-start gap-0")}>
-      <h3 className="mb-6 text-4xl leading-[0.95] tracking-[-0.035em] font-normal text-neutral-950 sm:text-5xl">
+    <div className="grid content-start gap-0">
+      <h3
+        id={primaryLink.href}
+        className="mb-6 text-4xl leading-[0.95] tracking-[-0.035em] font-normal text-neutral-950 sm:text-5xl"
+      >
         {title}
       </h3>
 
@@ -35,10 +37,7 @@ export function WorksPreviewMeta({
         </div>
       ) : null}
 
-      <WorksPreviewLink
-        {...primaryLink}
-        label={ctaLabel ?? primaryLink.label}
-      />
+      <WorksPreviewLink {...primaryLink} />
     </div>
   );
 }

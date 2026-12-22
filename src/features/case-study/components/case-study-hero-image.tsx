@@ -2,14 +2,13 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import type { CaseStudyImage } from "@/features/case-study/types";
 import { BLUR_DATA_URL } from "@/utils/image-placeholder";
+import { useHydratedReducedMotion } from "@/utils/use-reduced-motion";
 
 type CaseStudyHeroImageProps = {
   image: CaseStudyImage;
-  /** Which side the geometric container bleeds toward */
-  bleed?: "left" | "right";
 };
 
 /**
@@ -17,12 +16,9 @@ type CaseStudyHeroImageProps = {
  *
  * Primary project image with a subtle parallax scroll effect.
  */
-export function CaseStudyHeroImage({
-  image,
-  bleed = "right",
-}: CaseStudyHeroImageProps) {
+export function CaseStudyHeroImage({ image }: CaseStudyHeroImageProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useHydratedReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -39,6 +35,7 @@ export function CaseStudyHeroImage({
       <div className="mx-auto max-w-[1280px]">
         <div className="relative aspect-16/10 w-full overflow-hidden rounded-sm bg-white">
           <motion.div
+            key={String(prefersReducedMotion)} // Motion keeps the last values when style goes away
             className="absolute -top-5 right-0 -bottom-5 left-0"
             style={
               prefersReducedMotion ? undefined : { y: imageY }
@@ -48,7 +45,7 @@ export function CaseStudyHeroImage({
               src={image.src}
               alt={image.alt}
               fill
-              priority
+              preload
               placeholder="blur"
               blurDataURL={BLUR_DATA_URL}
               sizes="(max-width: 768px) 100vw, (max-width: 1440px) 92vw, 1400px"

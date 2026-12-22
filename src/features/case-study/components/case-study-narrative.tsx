@@ -1,13 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { CaseStudyNarrativeBlock } from "@/features/case-study/types";
+import { EASE } from "@/features/styles";
 
 type CaseStudyNarrativeProps = {
   blocks: CaseStudyNarrativeBlock[];
 };
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Structured Columns — The Narrative Content
@@ -31,8 +30,6 @@ const BAUHAUS_MARKERS = [
 ];
 
 export function CaseStudyNarrative({ blocks }: CaseStudyNarrativeProps) {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section className="py-[clamp(64px,8vw,128px)]">
       <div className="mx-auto w-full max-w-[1680px] px-6 md:px-12">
@@ -40,11 +37,7 @@ export function CaseStudyNarrative({ blocks }: CaseStudyNarrativeProps) {
           {blocks.map((block, i) => (
             <motion.div
               key={block.number}
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, y: 24 }
-              }
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-25%" }}
               transition={{
@@ -57,11 +50,11 @@ export function CaseStudyNarrative({ blocks }: CaseStudyNarrativeProps) {
               {/* Left column: numbered heading with Bauhaus geometric marker */}
               <div className="flex items-start gap-3">
                 <span className="mt-[3px]">{BAUHAUS_MARKERS[i % 3]}</span>
-                <p className="font-mono text-[13px] font-medium uppercase tracking-[0.12em] text-[#7e8087]">
+                <h2 className="font-mono text-[13px] font-medium uppercase tracking-[0.12em] text-[#7e8087]">
                   <span className="text-[#09090a]">{block.number}</span>
                   <span className="mx-2 text-[#09090a]/25">/</span>
                   {block.heading}
-                </p>
+                </h2>
               </div>
 
               {/* Right column: body copy */}

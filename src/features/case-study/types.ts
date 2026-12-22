@@ -4,8 +4,8 @@ export type CaseStudyMeta = {
   year: string;
   liveUrl?: string;
   liveLabel?: string;
-  sourceUrl?: string;
-  sourceLabel?: string;
+  productionUrl?: string;
+  productionLabel?: string;
 };
 
 export type CaseStudyNarrativeBlock = {
@@ -45,7 +45,9 @@ export type CaseStudyLiveDemo = {
 export type CaseStudy = {
   slug: string;
   title: string;
-  subtitle?: string;
+  subtitle: string;
+  /** Search result and link preview text, about 155 characters. */
+  description: string;
   pullQuote?: string;
   meta: CaseStudyMeta;
   heroImage: CaseStudyImage;

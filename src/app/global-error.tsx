@@ -2,18 +2,21 @@
 
 import { useEffect } from "react";
 
+import "./globals.css";
+
 interface GlobalErrorPageProps {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }
 
-export default function GlobalError({ error, reset }: GlobalErrorPageProps) {
+export default function GlobalError({ error, retry }: GlobalErrorPageProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
     <html lang="en">
+      <title>Something went wrong</title>
       <body className="min-h-screen bg-background text-foreground">
         <section className="min-h-screen w-full flex flex-col items-center justify-center gap-4 px-6 text-center">
           <h1 className="text-3xl font-semibold tracking-tight">
@@ -24,7 +27,7 @@ export default function GlobalError({ error, reset }: GlobalErrorPageProps) {
           </p>
           <button
             type="button"
-            onClick={() => reset()}
+            onClick={() => retry()}
             className="rounded-xl bg-orange px-5 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90"
           >
             Reload

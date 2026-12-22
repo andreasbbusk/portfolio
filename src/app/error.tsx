@@ -4,10 +4,10 @@ import { useEffect } from "react";
 
 interface ErrorPageProps {
   error: Error & { digest?: string };
-  reset: () => void;
+  retry: () => void;
 }
 
-export default function Error({ error, reset }: ErrorPageProps) {
+export default function Error({ error, retry }: ErrorPageProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -22,7 +22,7 @@ export default function Error({ error, reset }: ErrorPageProps) {
       </p>
       <button
         type="button"
-        onClick={() => reset()}
+        onClick={() => retry()}
         className="rounded-xl bg-orange px-5 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90"
       >
         Try again

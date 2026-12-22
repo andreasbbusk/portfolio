@@ -1,20 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type {
   CaseStudyCodeBlock,
   CaseStudyImage,
 } from "@/features/case-study/types";
 import { BLUR_DATA_URL } from "@/utils/image-placeholder";
 import { cn } from "@/utils/cn";
+import { EASE } from "@/features/styles";
 
 type CaseStudyVisualsProps = {
   images?: CaseStudyImage[];
   codeBlocks?: CaseStudyCodeBlock[];
 };
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Visual Presentation & Code Blocks
@@ -29,7 +28,6 @@ export function CaseStudyVisuals({
   images,
   codeBlocks,
 }: CaseStudyVisualsProps) {
-  const prefersReducedMotion = useReducedMotion();
   const hasImages = images && images.length > 0;
   const hasCode = codeBlocks && codeBlocks.length > 0;
 
@@ -52,11 +50,7 @@ export function CaseStudyVisuals({
               {images.map((image, i) => (
                 <motion.div
                   key={image.src}
-                  initial={
-                    prefersReducedMotion
-                      ? false
-                      : { opacity: 0, y: 32 }
-                  }
+                  initial={{ opacity: 0, y: 32 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-25%" }}
                   transition={{
@@ -105,9 +99,9 @@ export function CaseStudyVisuals({
         <section className="bg-[#09090a] py-[clamp(64px,8vw,128px)]">
           <div className="mx-auto w-full max-w-[1680px] px-6 md:px-12">
             {/* Eyebrow label */}
-            <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 md:mb-12">
+            <h2 className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 md:mb-12">
               Source Code
-            </p>
+            </h2>
 
             {codeBlocks.map((block) => (
               <div

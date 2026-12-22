@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Check, Copy } from "lucide-react";
-import { Slot as SlotPrimitive } from "radix-ui";
+import { Button } from "@ui-sdk/react/button";
 
 import { cn } from "@/utils/cn";
 
@@ -55,8 +55,13 @@ function emitMiniConfetti(origin: HTMLElement) {
   container.style.width = "0";
   container.style.height = "0";
   container.style.pointerEvents = "none";
-  container.style.zIndex = "120";
+  // The top layer keeps it above an open dialog.
+  container.popover = "manual";
+  container.style.overflow = "visible";
+  container.style.background = "none";
+  container.style.border = "0";
   document.body.appendChild(container);
+  container.showPopover?.();
 
   const colors = ["#111111", "#6b7280", "#a1a1aa", "#d4d4d8"];
   const particleCount = 12;
@@ -64,7 +69,8 @@ function emitMiniConfetti(origin: HTMLElement) {
 
   for (let index = 0; index < particleCount; index += 1) {
     const particle = document.createElement("span");
-    const angle = ((Math.PI * 2) / particleCount) * index + (Math.random() - 0.5) * 0.35;
+    const angle =
+      ((Math.PI * 2) / particleCount) * index + (Math.random() - 0.5) * 0.35;
     const distance = 16 + Math.random() * 22;
     const dx = Math.cos(angle) * distance;
     const dy = Math.sin(angle) * distance - 6;
@@ -80,7 +86,8 @@ function emitMiniConfetti(origin: HTMLElement) {
     particle.style.width = `${3 + Math.random() * 3}px`;
     particle.style.height = `${2 + Math.random() * 2}px`;
     particle.style.borderRadius = "999px";
-    particle.style.background = colors[Math.floor(Math.random() * colors.length)] ?? "#111111";
+    particle.style.background =
+      colors[Math.floor(Math.random() * colors.length)] ?? "#111111";
     particle.style.opacity = "0";
     particle.style.transform = "translate3d(0,0,0)";
     container.appendChild(particle);
@@ -203,12 +210,10 @@ function InlineCopyLink({
 }
 
 type InlineCopyLinkAnchorProps = React.ComponentProps<"a"> & {
-  asChild?: boolean;
   hrefPrefix?: string;
 };
 
 function InlineCopyLinkAnchor({
-  asChild = false,
   children,
   className,
   href,
@@ -216,10 +221,9 @@ function InlineCopyLinkAnchor({
   ...props
 }: InlineCopyLinkAnchorProps) {
   const { value } = useInlineCopyLinkContext("InlineCopyLinkAnchor");
-  const Comp = asChild ? SlotPrimitive.Slot : "a";
 
   return (
-    <Comp
+    <a
       data-slot="inline-copy-link-anchor"
       className={cn(
         "group/inline-copy-anchor order-2 min-w-0 text-[14px] leading-relaxed transition-colors duration-320 ease-[cubic-bezier(0.2,0.9,0.28,1)] hover:text-black focus-visible:text-black focus-visible:outline-none motion-reduce:transition-none",
@@ -235,38 +239,39 @@ function InlineCopyLinkAnchor({
           className="pointer-events-none absolute left-0 bottom-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-500 ease-out group-hover/inline-copy-anchor:scale-x-100 group-focus-visible/inline-copy-anchor:scale-x-100 group-hover/inline-copy:scale-x-100 motion-reduce:transition-none"
         />
       </span>
-    </Comp>
+    </a>
   );
 }
 
-type InlineCopyLinkButtonProps = React.ComponentProps<"button"> & {
-  asChild?: boolean;
+type InlineCopyLinkButtonProps = Omit<
+  React.ComponentProps<typeof Button>,
+  "children" | "className" | "onClick"
+> & {
+  children?: React.ReactNode;
+  className?: string;
+  onClick?: React.MouseEventHandler<HTMLElement>;
   copyAriaLabel?: string;
 };
 
 function InlineCopyLinkButton({
-  asChild = false,
   children,
   className,
   onClick,
-  type,
   copyAriaLabel = "Copy value",
   ...props
 }: InlineCopyLinkButtonProps) {
   const { copied, copyLabel, copiedLabel, interactionActive, onCopy } =
     useInlineCopyLinkContext("InlineCopyLinkButton");
-  const Comp = asChild ? SlotPrimitive.Slot : "button";
 
   return (
-    <Comp
-      data-slot="inline-copy-link-button"
+    <Button
       aria-label={copyAriaLabel}
       aria-hidden={!interactionActive}
       className={cn(
         "peer/inline-copy-button order-1 inline-flex h-5 max-w-0 shrink-0 items-center justify-start gap-0.5 overflow-hidden whitespace-nowrap text-[12px] leading-none font-medium text-black/55 opacity-0 pointer-events-none after:inline-block after:w-0 after:shrink-0 after:content-[''] transition-[max-width,opacity,color] duration-320 ease-[cubic-bezier(0.2,0.9,0.28,1)] after:transition-[width] after:duration-320 after:ease-[cubic-bezier(0.2,0.9,0.28,1)] hover:text-black focus-visible:max-w-[88px] focus-visible:opacity-100 focus-visible:pointer-events-auto focus-visible:text-black focus-visible:outline-none focus-visible:after:w-1 group-hover/inline-copy:max-w-[88px] group-hover/inline-copy:opacity-100 group-hover/inline-copy:pointer-events-auto group-hover/inline-copy:after:w-1 motion-reduce:transition-none motion-reduce:after:transition-none",
         className,
       )}
-      onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
+      onClick={(event) => {
         onClick?.(event);
 
         if (event.defaultPrevented) {
@@ -283,7 +288,6 @@ function InlineCopyLinkButton({
         })();
       }}
       tabIndex={interactionActive ? 0 : -1}
-      type={type ?? "button"}
       {...props}
     >
       {children ?? (
@@ -296,7 +300,7 @@ function InlineCopyLinkButton({
           <span>{copied ? copiedLabel : copyLabel}</span>
         </>
       )}
-    </Comp>
+    </Button>
   );
 }
 

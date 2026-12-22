@@ -68,7 +68,7 @@ export function CaseStudyLiveDemo({ demo }: CaseStudyLiveDemoProps) {
               src={demo.posterImage.src}
               alt={demo.posterImage.alt}
               fill
-              priority
+              preload
               placeholder="blur"
               blurDataURL={BLUR_DATA_URL}
               sizes="(max-width: 768px) 100vw, (max-width: 1440px) 92vw, 1520px"
