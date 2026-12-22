@@ -5,13 +5,11 @@ import { EASE, homepageShellClass } from "@/features/styles";
 import {
   WorksPreviewMediaFirstRow,
   WorksPreviewMetaFirstRow,
-  WorksPreviewStackedColumnFeature,
 } from "@/features/works-preview/components/works-preview-layouts";
 import {
   GOLDILOX_WORK,
   RANK_TRACKER_WORK,
   VERTO_WORK,
-  VEJLE_WORK,
 } from "@/features/works-preview/data";
 
 export function SelectedWorksSection() {
@@ -75,13 +73,7 @@ export function SelectedWorksSection() {
               viewport={{ once: true, margin: "-20%" }}
               transition={{ duration: 0.65, ease: EASE }}
             >
-              <div className="grid gap-14 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-8">
-                <WorksPreviewStackedColumnFeature feature={GOLDILOX_WORK} />
-                <WorksPreviewStackedColumnFeature
-                  feature={VEJLE_WORK}
-                  className="mt-0 lg:mt-32"
-                />
-              </div>
+              <WorksPreviewMediaFirstRow feature={GOLDILOX_WORK} />
             </motion.div>
           </div>
         </div>

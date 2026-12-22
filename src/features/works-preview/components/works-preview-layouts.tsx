@@ -45,27 +45,3 @@ export function WorksPreviewMetaFirstRow({
     </div>
   );
 }
-
-export function WorksPreviewStackedColumnFeature({
-  feature,
-  className,
-}: {
-  feature: WorksPreviewFeature;
-  className?: string;
-}) {
-  return (
-    <div className={cn("grid content-start gap-7", className)}>
-      <SafariPlaceholderFrame
-        className={feature.mediaClassName}
-        href={feature.meta.primaryLink.href}
-        titleId={feature.meta.primaryLink.href}
-        imageSrc={feature.previewImageSrc}
-        url={feature.url}
-      />
-
-      <div className={feature.metaClassName}>
-        <WorksPreviewMeta {...feature.meta} />
-      </div>
-    </div>
-  );
-}

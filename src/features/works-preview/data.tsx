@@ -70,25 +70,3 @@ export const GOLDILOX_WORK: WorksPreviewFeature = {
     primaryLink: { href: "/works/goldilox-paradox", label: "Read Case Study" },
   },
 };
-
-export const VEJLE_WORK: WorksPreviewFeature = {
-  url: "",
-  previewImageSrc: "/images/works/vmh-1.webp",
-  meta: {
-    title: (
-      <>
-        Vejle mod hudcancer{" "}
-        <span className="text-[0.5em] italic text-[#7e8087]">
-          (in progress)
-        </span>
-      </>
-    ),
-    description:
-      "Website for the Danish non-profit Vejle mod hudcancer with CMS-driven project and gallery content. Dynamic pages and a motion layer that stays readable.",
-    stack: "Next.js · Sanity · Tailwind · Framer Motion",
-    primaryLink: {
-      href: "/works/vejle-mod-hudcancer",
-      label: "Read Case Study",
-    },
-  },
-};
