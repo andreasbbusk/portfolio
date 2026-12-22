@@ -79,6 +79,7 @@ export function HeaderMenu({ navItems }: { navItems: NavItem[] }) {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab or window
     e.preventDefault();
     pendingHrefRef.current = href === pathname ? null : href;
     setIsOpen(false);

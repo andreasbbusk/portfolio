@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
 import {
   CONTACT_EMAIL,
   CONTACT_LINKS,
@@ -24,10 +25,6 @@ import {
 import { HeaderRoll } from "@/features/navigation/components/header-roll";
 import { useScrollController } from "@/features/loader/scroll-controller";
 import { EASE } from "@/features/styles";
-
-/* ------------------------------------------------------------------ */
-/*  Animation constants                                                */
-/* ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------ */
 /*  CTA link card                                                      */
@@ -84,10 +81,18 @@ function ContactCtaLink({
 
 export function HeaderContact() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const [lastPathname, setLastPathname] = useState(pathname);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const scrollController = useScrollController();
   const prefersReducedMotion = Boolean(useReducedMotion());
+
+  // Browser back/forward while the dialog is open: close it.
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setIsOpen(false);
+  }
 
   useLayoutEffect(() => {
     if (isOpen) {
