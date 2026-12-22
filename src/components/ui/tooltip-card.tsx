@@ -217,6 +217,7 @@ export const Tooltip = ({
   return (
     <span
       ref={containerRef}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- inline text; the tooltip is up for the redesign
       role="button"
       tabIndex={0}
       aria-expanded={isVisible}

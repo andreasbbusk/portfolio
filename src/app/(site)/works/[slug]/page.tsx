@@ -68,7 +68,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
       {study.liveDemo ? (
         <CaseStudyLiveDemo demo={study.liveDemo} />
       ) : (
-        <CaseStudyHeroImage image={study.heroImage} bleed="right" />
+        <CaseStudyHeroImage image={study.heroImage} />
       )}
 
       {/* 3. The Narrative Content: Structured Columns */}
