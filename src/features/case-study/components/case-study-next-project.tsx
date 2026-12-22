@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowIcon } from "@/components/icons/arrow-icon";
+import { EASE } from "@/features/styles";
 
 type ProjectLink = {
   slug: string;
@@ -13,8 +14,6 @@ type CaseStudyProjectNavProps = {
   previousProject?: ProjectLink;
   nextProject?: ProjectLink;
 };
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * The Project Footer: Dual Navigation

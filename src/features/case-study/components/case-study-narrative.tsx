@@ -2,12 +2,11 @@
 
 import { motion } from "motion/react";
 import type { CaseStudyNarrativeBlock } from "@/features/case-study/types";
+import { EASE } from "@/features/styles";
 
 type CaseStudyNarrativeProps = {
   blocks: CaseStudyNarrativeBlock[];
 };
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
  * Structured Columns — The Narrative Content

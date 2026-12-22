@@ -4,25 +4,13 @@ export type WorksPreviewFeature = {
   mediaClassName?: string;
   meta: ProjectMetaProps;
   metaClassName?: string;
-  previewImageAlt: string;
   previewImageSrc: string;
-  url: string;
-};
-
-export type WorksPreviewPortfolioFeature = {
-  body: string;
-  href: string;
-  label: string;
-  stack: string;
-  title: string;
   url: string;
 };
 
 export const VERTO_WORK: WorksPreviewFeature = {
   url: "verto-zeta.vercel.app",
   previewImageSrc: "/images/works/verto-thumbnail.svg",
-  previewImageAlt:
-    "Verto branded thumbnail with logo and yellow background",
   meta: {
     title: "Verto",
     description:
@@ -35,8 +23,6 @@ export const VERTO_WORK: WorksPreviewFeature = {
 export const RANK_TRACKER_WORK: WorksPreviewFeature = {
   url: "rank-tracker-flax.vercel.app",
   previewImageSrc: "/images/works/rank-tracker-thumbnail.svg",
-  previewImageAlt:
-    "Rank Tracker branded thumbnail with logo and blue background",
   mediaClassName: "lg:mt-16",
   metaClassName: "lg:mt-12",
   meta: {
@@ -76,8 +62,6 @@ export const RANK_TRACKER_WORK: WorksPreviewFeature = {
 export const GOLDILOX_WORK: WorksPreviewFeature = {
   url: "",
   previewImageSrc: "/images/works/goldilox-1.webp",
-  previewImageAlt:
-    "Goldilox Paradox Earth chapter preview with atmospheric glow and starfield",
   meta: {
     title: "Goldilox Paradox",
     description:
@@ -90,8 +74,6 @@ export const GOLDILOX_WORK: WorksPreviewFeature = {
 export const VEJLE_WORK: WorksPreviewFeature = {
   url: "",
   previewImageSrc: "/images/works/vmh-1.webp",
-  previewImageAlt:
-    "Vejle mod hudcancer homepage preview with hero, statistics, and event section",
   meta: {
     title: (
       <>
@@ -109,13 +91,4 @@ export const VEJLE_WORK: WorksPreviewFeature = {
       label: "Read Case Study",
     },
   },
-};
-
-export const PORTFOLIO_WORK: WorksPreviewPortfolioFeature = {
-  url: "portfolio.andreas.dev",
-  title: "Portfolio",
-  body: "My personal portfolio-in-progress, focused on interaction systems: nav behavior, loader flow, and smooth-scroll foundations.",
-  stack: "Next.js · TypeScript · Motion · GSAP · Tailwind",
-  href: "https://github.com/andreasbbusk",
-  label: "View Source",
 };

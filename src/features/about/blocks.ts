@@ -6,7 +6,7 @@ export type AboutEditorialBlock = {
   lines: string[];
 };
 
-export type AboutAccordionItem = {
+type AboutAccordionItem = {
   detail: string;
   summary: string;
 };

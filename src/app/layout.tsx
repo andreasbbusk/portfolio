@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { DM_Sans, DM_Mono } from "next/font/google";
 import SiteHeader from "@/features/navigation/header";
 import { NAV_ITEMS } from "@/features/navigation/nav-items";
-// import { BackToTop } from "@/components/ui/back-to-top";
 import { PageLoader } from "@/features/loader/loader";
 import { SmoothScroll } from "@/features/loader/scroll";
 import { ScrollControllerProvider } from "@/features/loader/scroll-controller";
@@ -87,7 +86,6 @@ export default function RootLayout({
             <main id="main-content" tabIndex={-1}>
               <PageTransition>{children}</PageTransition>
             </main>
-            {/* <BackToTop /> */}
           </div>
         </ScrollControllerProvider>
         <SpeedInsights />

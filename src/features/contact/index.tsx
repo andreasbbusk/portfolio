@@ -6,15 +6,13 @@ import {
   CONTACT_LINKS,
   CONTACT_MESSAGE,
 } from "@/features/contact/content";
-import { homepageSansFontClass, homepageShellClass } from "@/features/styles";
+import { EASE, homepageSansFontClass, homepageShellClass } from "@/features/styles";
 import {
   InlineCopyLink,
   InlineCopyLinkAnchor,
   InlineCopyLinkButton,
 } from "@/components/ui/inline-copy-link";
 import { cn } from "@/utils/cn";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ContactFooterSection() {
   return (
