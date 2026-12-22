@@ -99,13 +99,13 @@ export const useStudyProgressStore = create<StudyProgressState>()(
     pullQuote:
       "A dense, operator-grade interface handling thousands of keywords — with every filter composable into a single pipeline.",
     meta: {
-      role: "Frontend Developer (Intern)",
+      role: "Frontend Developer",
       stack: "Next.js 15, TypeScript, MongoDB, Mongoose, TanStack Table, Zustand, Recharts, Tailwind CSS",
       year: "2024\u20132025",
       liveUrl: "https://rank-tracker-flax.vercel.app",
       liveLabel: "rank-tracker-flax.vercel.app",
-      sourceUrl: "https://hub.conversio.dk",
-      sourceLabel: "hub.conversio.dk",
+      productionUrl: "https://hub.conversio.dk",
+      productionLabel: "hub.conversio.dk",
     },
     heroImage: {
       src: "/images/works/rank-tracker-thumbnail.svg",
@@ -115,7 +115,7 @@ export const useStudyProgressStore = create<StudyProgressState>()(
       {
         number: "01",
         heading: "The Constraint",
-        body: "The first version was built during my internship at Conversio, laying the groundwork for the operator UI. After the internship I rebuilt the project as a standalone portfolio piece with its own data layer. The challenge: create a dense, operator-grade interface that handles thousands of keywords across multiple domains, with inline charts, composable filters, and a modular report builder — all backed by a multi-tenant sandbox so every visitor gets an isolated demo session with seeded data.",
+        body: "The first version was built while I was working at Conversio, laying the groundwork for the operator UI. Afterwards I rebuilt the project as a standalone portfolio piece with its own data layer. The challenge: create a dense, operator-grade interface that handles thousands of keywords across multiple domains, with inline charts, composable filters, and a modular report builder — all backed by a multi-tenant sandbox so every visitor gets an isolated demo session with seeded data.",
       },
       {
         number: "02",

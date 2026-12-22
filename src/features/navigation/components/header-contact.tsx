@@ -276,7 +276,7 @@ export function HeaderContact() {
         {/* ──────────────────────────────────────────────── */}
         {/*  CTA links grid                                  */}
         {/* ──────────────────────────────────────────────── */}
-        <div className="mt-10 grid gap-4 px-6 text-sm text-black/72 sm:mt-14 sm:grid-cols-2 sm:px-10 lg:px-12">
+        <div className="mt-10 grid gap-4 px-6 text-sm text-black/72 sm:mt-14 sm:grid-cols-3 sm:px-10 lg:px-12">
           {CONTACT_LINKS.map((link, index) => (
             <ContactCtaLink
               key={link.label}

@@ -4,8 +4,8 @@ export type CaseStudyMeta = {
   year: string;
   liveUrl?: string;
   liveLabel?: string;
-  sourceUrl?: string;
-  sourceLabel?: string;
+  productionUrl?: string;
+  productionLabel?: string;
 };
 
 export type CaseStudyNarrativeBlock = {

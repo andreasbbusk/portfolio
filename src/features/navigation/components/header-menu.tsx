@@ -366,7 +366,7 @@ export function HeaderMenu({ navItems }: { navItems: NavItem[] }) {
             {/* Location */}
             <div className="inline-flex items-center gap-2.5 justify-self-start sm:justify-self-end">
               <p className="text-left sm:text-right">
-                Aarhus, DK {"\u2014"} 2026
+                Aarhus, DK {"\u2014"} 2027
               </p>
               {/* Bauhaus circle marker — Kandinsky blue */}
               <svg

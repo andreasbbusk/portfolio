@@ -155,7 +155,7 @@ export function ContactFooterSection() {
 
               <div className="inline-flex items-center gap-2.5 justify-self-start sm:justify-self-end">
                 <p className="text-left sm:text-right">
-                  Aarhus, DK <span aria-hidden="true">{"\u2014"}</span> 2026
+                  Aarhus, DK <span aria-hidden="true">{"\u2014"}</span> 2027
                 </p>
                 {/* Bauhaus circle marker — Kandinsky blue */}
                 <svg
