@@ -110,38 +110,28 @@ export function HeaderContact() {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <button
-          ref={triggerRef}
-          type="button"
-          aria-controls="contact-dialog"
-          aria-expanded={isOpen}
-          aria-haspopup="dialog"
-          className="inline-flex items-center gap-2.5 text-black/68 justify-self-end"
+      <DialogTrigger
+        ref={triggerRef}
+        className="inline-flex items-center gap-2.5 text-black/68 justify-self-end"
+      >
+        <HeaderRoll
+          text="Contact"
+          className="font-mono text-[11px] leading-none font-medium tracking-[0.14em] uppercase sm:text-[12px]"
+        />
+        {/* Bauhaus circle marker — Kandinsky blue */}
+        <svg
+          aria-hidden="true"
+          width="8"
+          height="8"
+          viewBox="0 0 8 8"
+          className="shrink-0"
         >
-          <HeaderRoll
-            text="Contact"
-            className="font-mono text-[11px] leading-none font-medium tracking-[0.14em] uppercase sm:text-[12px]"
-          />
-          {/* Bauhaus circle marker — Kandinsky blue */}
-          <svg
-            aria-hidden="true"
-            width="8"
-            height="8"
-            viewBox="0 0 8 8"
-            className="shrink-0"
-          >
-            <circle cx="4" cy="4" r="4" fill="#264491" opacity="0.68" />
-          </svg>
-        </button>
+          <circle cx="4" cy="4" r="4" fill="#264491" opacity="0.68" />
+        </svg>
       </DialogTrigger>
       <DialogContent
-        id="contact-dialog"
         originRef={triggerRef}
-        onOpenAutoFocus={(event) => {
-          event.preventDefault();
-          closeRef.current?.focus();
-        }}
+        initialFocus={() => closeRef.current}
         className="w-[min(92vw,720px)] max-w-[min(92vw,720px)] overflow-hidden rounded-[26px] border border-black/12 bg-[#f4f4f4]/95 p-0 shadow-[0_34px_70px_-26px_rgba(0,0,0,0.35)] sm:max-w-[min(92vw,720px)]"
       >
         {/* ──────────────────────────────────────────────── */}
@@ -175,9 +165,7 @@ export function HeaderContact() {
             {/* Section label with Bauhaus square marker */}
             <motion.span
               className="inline-flex items-center gap-2.5"
-              initial={
-                prefersReducedMotion ? false : { opacity: 0, x: -8 }
-              }
+              initial={prefersReducedMotion ? false : { opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{
                 duration: 0.5,
@@ -196,35 +184,34 @@ export function HeaderContact() {
             </motion.span>
 
             {/* Close button — matches menu overlay's HeaderRoll + circle marker style */}
-            <DialogClose asChild>
-              <motion.button
-                ref={closeRef}
-                type="button"
-                className="inline-flex items-center gap-2.5 text-black/62 transition-colors duration-200 hover:text-black"
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, x: 8 }
-                }
-                animate={{ opacity: 1, x: 0 }}
-                transition={{
-                  duration: 0.5,
-                  delay: 0.2,
-                  ease: EASE,
-                }}
-              >
-                <HeaderRoll
-                  text="Close"
-                  className="font-mono text-[11px] leading-none font-medium tracking-[0.14em] uppercase sm:text-[12px]"
+            <DialogClose
+              ref={closeRef}
+              render={
+                <motion.button
+                  className="inline-flex items-center gap-2.5 text-black/62 transition-colors duration-200 hover:text-black"
+                  initial={prefersReducedMotion ? false : { opacity: 0, x: 8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.2,
+                    ease: EASE,
+                  }}
                 />
-                <svg
-                  aria-hidden="true"
-                  width="8"
-                  height="8"
-                  viewBox="0 0 8 8"
-                  className="shrink-0"
-                >
-                  <circle cx="4" cy="4" r="4" fill="#264491" opacity="0.68" />
-                </svg>
-              </motion.button>
+              }
+            >
+              <HeaderRoll
+                text="Close"
+                className="font-mono text-[11px] leading-none font-medium tracking-[0.14em] uppercase sm:text-[12px]"
+              />
+              <svg
+                aria-hidden="true"
+                width="8"
+                height="8"
+                viewBox="0 0 8 8"
+                className="shrink-0"
+              >
+                <circle cx="4" cy="4" r="4" fill="#264491" opacity="0.68" />
+              </svg>
             </DialogClose>
           </div>
         </div>
