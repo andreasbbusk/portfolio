@@ -38,17 +38,17 @@ export function CaseStudyHero({ title, subtitle, meta }: CaseStudyHeroProps) {
     });
   }
 
-  if (meta.sourceUrl) {
+  if (meta.productionUrl) {
     metaEntries.push({
-      label: "Source",
+      label: "Production",
       value: (
         <a
-          href={meta.sourceUrl}
+          href={meta.productionUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="underline underline-offset-4 decoration-[#09090a]/25 transition-colors duration-200 hover:decoration-[#09090a]"
         >
-          {meta.sourceLabel ?? "Repository"}
+          {meta.productionLabel ?? meta.productionUrl}
         </a>
       ),
     });

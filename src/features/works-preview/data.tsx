@@ -38,7 +38,7 @@ export const RANK_TRACKER_WORK: WorksPreviewFeature = {
       <>
         <p>
           The SEO operations tool inside Conversio Hub. I built the first
-          version during my internship at Conversio, laying the groundwork for
+          version while working at Conversio, laying the groundwork for
           the operator UI: dense tables, filtering, and in depth analysis.
         </p>
         <p>
