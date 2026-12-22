@@ -7,16 +7,19 @@ export function SafariPlaceholderFrame({
   className,
   href,
   imageSrc,
+  titleId,
   url,
 }: {
   className?: string;
   href: string;
   imageSrc: string;
+  /** Element that names the project, so each preview link has its own name. */
+  titleId: string;
   url: string;
 }) {
   return (
     <div className={cn("relative", className)}>
-      <Link href={href} aria-label="Open case study">
+      <Link href={href} aria-labelledby={titleId}>
         <Safari
           url={url}
           imageSrc={imageSrc}

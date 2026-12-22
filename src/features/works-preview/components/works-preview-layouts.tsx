@@ -12,6 +12,7 @@ export function WorksPreviewMediaFirstRow({
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1.78fr)_minmax(320px,0.9fr)] lg:items-center lg:gap-16">
       <SafariPlaceholderFrame
         href={feature.meta.primaryLink.href}
+        titleId={feature.meta.primaryLink.href}
         imageSrc={feature.previewImageSrc}
         url={feature.url}
       />
@@ -37,6 +38,7 @@ export function WorksPreviewMetaFirstRow({
       <SafariPlaceholderFrame
         className={feature.mediaClassName}
         href={feature.meta.primaryLink.href}
+        titleId={feature.meta.primaryLink.href}
         imageSrc={feature.previewImageSrc}
         url={feature.url}
       />
@@ -56,6 +58,7 @@ export function WorksPreviewStackedColumnFeature({
       <SafariPlaceholderFrame
         className={feature.mediaClassName}
         href={feature.meta.primaryLink.href}
+        titleId={feature.meta.primaryLink.href}
         imageSrc={feature.previewImageSrc}
         url={feature.url}
       />

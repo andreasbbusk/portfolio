@@ -51,7 +51,7 @@ export const RANK_TRACKER_WORK: WorksPreviewFeature = {
     ),
     stack: "Next.js · TypeScript · MongoDB · TanStack Table · Recharts",
     secondaryLink: {
-      href: "http://hub.conversio.dk",
+      href: "https://hub.conversio.dk",
       label: "hub.conversio.dk",
       external: true,
     },

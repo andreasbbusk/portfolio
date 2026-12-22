@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "@/config/metadata";
 import {
   getCaseStudyBySlug,
   getAllCaseStudySlugs,
@@ -33,13 +34,11 @@ export async function generateMetadata({
     return { title: "Not Found" };
   }
 
-  return {
+  return pageMetadata({
     title: study.title,
     description: `Case study: ${study.title}${study.subtitle ? ` — ${study.subtitle}` : ""}. ${study.meta.role}, ${study.meta.year}.`,
-    alternates: {
-      canonical: `/works/${study.slug}`,
-    },
-  };
+    path: `/works/${study.slug}`,
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {

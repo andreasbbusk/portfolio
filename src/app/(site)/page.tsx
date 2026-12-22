@@ -1,18 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 import { AboutSection } from "@/features/about";
 import { ContactFooterSection } from "@/features/contact";
 import { HeroSection } from "@/features/hero";
 import { SelectedWorksSection } from "@/features/works-preview";
 import { SkillsSection } from "@/features/skills";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Portfolio",
   description:
     "Frontend projects, architecture decisions, and interaction design built with modern React and Next.js.",
-  alternates: {
-    canonical: "/",
-  },
-};
+  path: "/",
+});
 
 export default function HomePage() {
   return (
