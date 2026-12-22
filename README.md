@@ -37,20 +37,17 @@ bun run start
 ```txt
 src/
   app/                # Next.js routes
-  features/
-    home/             # Homepage sections (hero/about/skills/contact/works preview)
-    works/            # /works route (future case-study route support lives here)
-    navigation/       # Header + header-specific components
-    loader/           # Loader, transition, smooth scroll, storage
-  ui/                 # Global reusable primitives/components
-  icons/              # Global icons
+  components/
+    ui/               # Reusable components
+    icons/
+  features/           # One folder per page section, plus navigation and loader
   utils/              # Small helpers
   config/             # App config
 ```
 
 ## Notes
 
-- `ui/` is for global reusable primitives/components.
+- `components/ui/` is for global reusable primitives/components.
 - `features/*/components/` is for feature-specific pieces only.
 - `/about` and `/contact` are intentionally homepage sections, not routes.
 - Experimental/archive code is kept outside this repo in `/Users/andreasmikkelsen/Documents/GitHub/tmp/portfolio-archive/`.
