@@ -5,7 +5,7 @@ export const PAPER = "#e7e9e7";
 
 /**
  * Both sides of the line draw in the same 1600 x 900 space, so they match at the line.
- * Phones show the same drawing larger, with `focus` (an x value) on the line.
+ * Upright screens show the same drawing larger, with `focus` (an x value) on the line.
  */
 export function Drawing({
   children,
@@ -21,7 +21,7 @@ export function Drawing({
       viewBox="0 0 1600 900"
       preserveAspectRatio="xMidYMax slice"
       style={{ "--focus": focus, "--zoom": zoom } as CSSProperties}
-      className="absolute inset-0 size-full max-sm:inset-auto max-sm:bottom-16 max-sm:left-[calc(58vw-var(--focus)*var(--zoom)*1px)] max-sm:h-auto max-sm:w-[calc(var(--zoom)*1600px)] max-sm:max-w-none max-sm:overflow-visible"
+      className="absolute inset-0 size-full portrait:inset-auto portrait:bottom-16 portrait:left-[calc(58vw-var(--focus)*var(--zoom)*1px)] portrait:h-auto portrait:w-[calc(var(--zoom)*1600px)] portrait:max-w-none portrait:overflow-visible"
     >
       {children}
     </svg>

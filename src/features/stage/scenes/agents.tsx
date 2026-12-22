@@ -1,4 +1,3 @@
-import { cn } from "@/utils/cn";
 import { Drawing, INK, PAPER } from "../drawing";
 import { CHANGES } from "../stories";
 
@@ -25,9 +24,7 @@ const layerPath = (y: number, layer: number) =>
     .join("") +
   "V1100H0Z";
 
-type SceneProps = { step: number; onPick: (step: number) => void };
-
-export function AgentsPicture({ step, onPick }: SceneProps) {
+export function AgentsPicture({ step }: { step: number }) {
   return (
     <Drawing focus={900} zoom={0.6}>
       {LAYERS.map(({ y }, layer) => (
@@ -35,21 +32,20 @@ export function AgentsPicture({ step, onPick }: SceneProps) {
           key={y}
           d={layerPath(y, layer)}
           fill={COLORS[layer]}
-          onClick={() => onPick(layer)}
-          className={cn("cursor-pointer transition-[filter] duration-300", layer !== step && "brightness-90")}
+          className={layer === step ? undefined : "brightness-90"}
         />
       ))}
     </Drawing>
   );
 }
 
-export function AgentsWorkings({ step, onPick }: SceneProps) {
+export function AgentsWorkings({ step }: { step: number }) {
   return (
     <Drawing focus={900} zoom={0.6}>
       {LAYERS.map(({ y, height }, layer) => {
         const isPicked = layer === step;
         return (
-          <g key={y} onClick={() => onPick(layer)} className="cursor-pointer">
+          <g key={y}>
             <path d={layerPath(y, layer)} fill={isPicked ? INK : PAPER} stroke={INK} strokeWidth={1.4} />
             {isPicked && (
               <text
@@ -59,6 +55,7 @@ export function AgentsWorkings({ step, onPick }: SceneProps) {
                 fontSize={26}
                 fontWeight={600}
               >
+                <tspan className="max-sm:hidden">{CHANGES[layer].title}, </tspan>
                 {CHANGES[layer].lines.toLocaleString("en")} lines
               </text>
             )}

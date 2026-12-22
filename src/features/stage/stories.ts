@@ -1,16 +1,17 @@
-export type StoryId = "atlas" | "first-look" | "dashboards" | "agents";
+export type StoryId = "atlas" | "first-look" | "engredo" | "agents";
 
 export type Story = {
   id: StoryId;
   name: string;
   question: string;
-  /** One line under the question. The rest belongs in the bar's details. */
+  /** One line under the question. */
   line: string;
+  /** Shown below the picture. */
   details: string;
   tags: string[];
   background: string;
-  /** What the arrows in the bar step through. */
-  steps: string[];
+  /** What the arrows in the bar step through, for stories that have them. */
+  steps?: string[];
   firstStep: number;
 };
 
@@ -23,15 +24,26 @@ export const WORLDS = [
   { name: "Neptune", distance: 30.07, radius: 0.406, tilt: 12 },
 ];
 
-/** Sample data: search words, and which two neighbours swap places each week. */
-export const WORDS = [
-  "rye bread",
-  "sourdough",
-  "cinnamon buns",
-  "cardamom",
-  "croissant",
-  "oat rolls",
-  "focaccia",
+/** Sample data: raw batches, and which products each one went into. */
+export const LOTS = [
+  { name: "Magnesium", products: [0] },
+  { name: "Collagen", products: [1, 2] },
+  { name: "Vitamin C", products: [0, 2] },
+  { name: "Glass jars", products: [1] },
+  { name: "Zinc", products: [2] },
+];
+
+export const PRODUCTS = ["Night capsules", "Joint powder", "Daily mix"];
+
+/** Sample data: who received what. `product` points into PRODUCTS. */
+export const DELIVERIES = [
+  { customer: "Pharmacy", product: 1, amount: 240 },
+  { customer: "Web shop", product: 0, amount: 600 },
+  { customer: "Gym chain", product: 2, amount: 180 },
+  { customer: "Health store", product: 1, amount: 96 },
+  { customer: "Clinic", product: 2, amount: 48 },
+  { customer: "Hotel", product: 0, amount: 120 },
+  { customer: "Supermarket", product: 2, amount: 960 },
 ];
 
 /** The pull requests that rebuilt this site: title and lines changed. */
@@ -72,19 +84,18 @@ export const STORIES: Story[] = [
       "It shows what appears, in which order, and what each part waited for. On my last portfolio it found a headline that stayed hidden for 1.9 seconds. I’m still building it. The bakery is made up.",
     tags: ["React", "Node", "TypeScript"],
     background: "#c63a1e",
-    steps: ["Normal server", "Slow server"],
     firstStep: 0,
   },
   {
-    id: "dashboards",
-    name: "Dashboards",
-    question: "Which row should you care about?",
-    line: "Dashboards, the work I’ve done the most.",
+    id: "engredo",
+    name: "Engredo Hub",
+    question: "One bad batch. Who received it?",
+    line: "Engredo Hub, the app I’ve put the most work into.",
     details:
-      "Tables, filters and charts for people who use them all day. The job is to make one row stand out when it matters and stay quiet when it doesn’t. These numbers are samples.",
-    tags: ["React", "TanStack Table", "Next.js"],
+      "It runs stock, production and shipping in one place. Every delivery stays tied to the raw batches it was made from, so a recall starts with one search. The batches and customers here are made up.",
+    tags: ["React", "TanStack", "Postgres"],
     background: "#0b3b30",
-    steps: WORDS,
+    steps: LOTS.map((lot) => lot.name),
     firstStep: 1,
   },
   {
@@ -96,7 +107,6 @@ export const STORIES: Story[] = [
       "Each layer is one real pull request, and a thicker layer changed more lines. Coding agents did much of the typing. Every change was built and tested on its own before it was merged.",
     tags: ["Claude Code", "GitHub", "Playwright"],
     background: "#2a1420",
-    steps: CHANGES.map((change) => change.title),
     firstStep: 2,
   },
 ];

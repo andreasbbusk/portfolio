@@ -12,7 +12,7 @@ const BREADS = [
   { x: 950, at: 1.7 },
 ];
 
-/** Fades its children in when the replay reaches `at`. */
+/** Fades its children in when the replay reaches `at`. The replay waits until the story is on screen. */
 function Appears({
   at,
   isActive,
@@ -24,7 +24,10 @@ function Appears({
 }) {
   return (
     <g
-      className={cn(isActive && "motion-safe:animate-[load-in_0.25s_both]")}
+      className={cn(
+        "motion-safe:animate-[load-in_0.25s_both]",
+        !isActive && "[animation-play-state:paused]!",
+      )}
       style={{ animationDelay: `${at * PLAYBACK}s` } as CSSProperties}
     >
       {children}

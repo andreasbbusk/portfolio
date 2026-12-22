@@ -10,8 +10,6 @@ import { CONTACT_EMAIL, CONTACT_LINKS } from "@/features/contact/content";
 import { cn } from "@/utils/cn";
 import { STORIES, type Story } from "./stories";
 
-type Panel = "menu" | "details";
-
 type BarProps = {
   /** The section on screen: a story, "start" or "contact". */
   current: string;
@@ -27,37 +25,25 @@ const DESTINATIONS = [
 ];
 
 /**
- * One bar for the whole page. It changes with the section behind it and opens
- * in place, so the pictures don't need controls or paragraphs of their own.
+ * One bar for the whole page. It holds the one control the section behind it
+ * needs, and the logo opens the menu.
  */
 export function Bar({ current, story, step, onStep }: BarProps) {
-  const [panel, setPanel] = useState<Panel | null>(null);
-  // Keeps the text in place while the panel closes.
-  const [lastPanel, setLastPanel] = useState<Panel>("menu");
+  const [isOpen, setIsOpen] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  const show = (next: Panel | null) => {
-    setPanel(next);
-    if (next) setLastPanel(next);
-  };
-  const toggle = (next: Panel) => show(panel === next ? null : next);
-
-  // Details belong to a story, so they close where there is none.
-  if (panel === "details" && !story) setPanel(null);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setPanel("menu");
-        setLastPanel("menu");
+        setIsOpen(true);
         menuButtonRef.current?.focus();
       }
-      if (event.key === "Escape") setPanel(null);
+      if (event.key === "Escape") setIsOpen(false);
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!barRef.current?.contains(event.target as Node)) setPanel(null);
+      if (!barRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("pointerdown", onPointerDown);
@@ -67,50 +53,38 @@ export function Bar({ current, story, step, onStep }: BarProps) {
     };
   }, []);
 
-  const width = panel ? 460 : story ? 420 : current === "contact" ? 460 : 300;
-
   return (
     <Collapsible
       ref={barRef}
-      open={panel !== null}
-      onOpenChange={(open) => !open && setPanel(null)}
-      style={{ width }}
+      open={isOpen}
+      onOpenChange={setIsOpen}
+      style={{ width: current === "contact" ? 460 : 340 }}
       className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-30 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 overflow-hidden rounded-2xl bg-white text-[#19211e] shadow-[0_8px_36px_#0004] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
     >
       <CollapsiblePanel
         id="bar-panel"
         className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-starting-style:h-0"
       >
-        {lastPanel === "details" && story ? (
-          <Details story={story} />
-        ) : (
-          <MenuList current={current} onPick={() => show(null)} />
-        )}
+        <MenuList current={current} onPick={() => setIsOpen(false)} />
       </CollapsiblePanel>
       <div className="flex h-14 items-center gap-1 p-1.5">
         <Button
           ref={menuButtonRef}
           variant="ghost"
           aria-label="Menu"
-          aria-expanded={panel === "menu"}
+          aria-expanded={isOpen}
           aria-controls="bar-panel"
-          onClick={() => toggle("menu")}
+          onClick={() => setIsOpen(!isOpen)}
           className="size-11 rounded-xl p-0"
         >
           <Logo className="size-5" />
         </Button>
         <div
-          key={story ? "story" : current}
+          key={current}
           className="flex min-w-0 flex-1 animate-in items-center gap-1 fade-in duration-300 motion-reduce:animate-none"
         >
           {story ? (
-            <StoryControls
-              story={story}
-              step={step}
-              onStep={onStep}
-              isOpen={panel === "details"}
-              onToggle={() => toggle("details")}
-            />
+            <StoryControl story={story} step={step} onStep={onStep} />
           ) : current === "contact" ? (
             <ContactControls />
           ) : (
@@ -124,26 +98,44 @@ export function Bar({ current, story, step, onStep }: BarProps) {
   );
 }
 
-function StoryControls({
-  story,
+function StoryControl({
+  story: { id, steps },
   step,
   onStep,
-  isOpen,
-  onToggle,
 }: {
   story: Story;
   step: number;
   onStep: (step: number) => void;
-  isOpen: boolean;
-  onToggle: () => void;
 }) {
-  const count = story.steps.length;
+  if (id === "agents") {
+    return (
+      <BarLink
+        href="https://github.com/andreasbbusk/portfolio/pulls?q=is%3Apr+is%3Amerged"
+        target="_blank"
+        className="ml-auto"
+      >
+        See the pull requests
+      </BarLink>
+    );
+  }
+  if (!steps) {
+    return (
+      <Button
+        variant="ghost"
+        aria-pressed={step === 1}
+        onClick={() => onStep(1 - step)}
+        className="ml-auto h-11 rounded-xl px-4 text-[15px] font-semibold aria-pressed:bg-[#19211e] aria-pressed:text-white"
+      >
+        Slow the server
+      </Button>
+    );
+  }
   return (
     <>
       <Button
         variant="ghost"
         aria-label="Previous"
-        onClick={() => onStep((step + count - 1) % count)}
+        onClick={() => onStep((step + steps.length - 1) % steps.length)}
         className="size-11 rounded-xl p-0"
       >
         <ChevronLeft className="size-5" aria-hidden />
@@ -152,27 +144,15 @@ function StoryControls({
         aria-live="polite"
         className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold"
       >
-        {story.steps[step]}
+        {steps[step]}
       </p>
       <Button
         variant="ghost"
         aria-label="Next"
-        onClick={() => onStep((step + 1) % count)}
+        onClick={() => onStep((step + 1) % steps.length)}
         className="size-11 rounded-xl p-0"
       >
         <ChevronRight className="size-5" aria-hidden />
-      </Button>
-      <Button
-        variant="ghost"
-        aria-expanded={isOpen}
-        aria-controls="bar-panel"
-        onClick={onToggle}
-        className={cn(
-          "h-11 rounded-xl bg-[#19211e]/6 px-4 text-[15px] font-semibold",
-          isOpen && "bg-[#19211e] text-white hover:bg-[#19211e] hover:text-white",
-        )}
-      >
-        Details
       </Button>
     </>
   );
@@ -206,18 +186,6 @@ function BarLink({
     >
       {children}
     </a>
-  );
-}
-
-function Details({ story }: { story: Story }) {
-  return (
-    <div className="px-5 pt-5 pb-3">
-      <p className="text-xl font-semibold tracking-tight">{story.name}</p>
-      <p className="mt-2 text-[15px] leading-relaxed text-pretty text-[#4d5753]">
-        {story.details}
-      </p>
-      <p className="mt-3 text-[15px] font-semibold">{story.tags.join(", ")}</p>
-    </div>
   );
 }
 
