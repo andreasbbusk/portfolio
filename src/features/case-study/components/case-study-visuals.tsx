@@ -99,9 +99,9 @@ export function CaseStudyVisuals({
         <section className="bg-[#09090a] py-[clamp(64px,8vw,128px)]">
           <div className="mx-auto w-full max-w-[1680px] px-6 md:px-12">
             {/* Eyebrow label */}
-            <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 md:mb-12">
+            <h2 className="mb-8 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 md:mb-12">
               Source Code
-            </p>
+            </h2>
 
             {codeBlocks.map((block) => (
               <div

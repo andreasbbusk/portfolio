@@ -5,6 +5,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "verto",
     title: "Verto",
     subtitle: "Flashcard learning platform",
+    description:
+      "Verto is a flashcard platform built with Next.js, TypeScript and Supabase. Fast card creation, bulk import and a study mode that works from the keyboard.",
     pullQuote:
       "Every interaction had to feel like typing in a document, not filling out a form.",
     meta: {
@@ -96,6 +98,8 @@ export const useStudyProgressStore = create<StudyProgressState>()(
     slug: "rank-tracker",
     title: "Rank Tracker",
     subtitle: "Conversio Hub",
+    description:
+      "Rank Tracker is an SEO tool first built for Conversio Hub: dense keyword tables, composable filters and a report builder in Next.js and TypeScript.",
     pullQuote:
       "A dense, operator-grade interface handling thousands of keywords — with every filter composable into a single pipeline.",
     meta: {
@@ -149,6 +153,8 @@ export const useStudyProgressStore = create<StudyProgressState>()(
     slug: "goldilox-paradox",
     title: "Goldilox Paradox",
     subtitle: "WebGL scrollytelling experience",
+    description:
+      "Goldilox Paradox is a WebGL story about why Earth is habitable, told by scrolling. Ray-traced planets in Three.js and custom GLSL shaders.",
     pullQuote:
       "The scroll position is the narrative cursor. No clicks, no menus, no pagination.",
     meta: {

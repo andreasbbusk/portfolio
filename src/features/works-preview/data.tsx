@@ -16,7 +16,11 @@ export const VERTO_WORK: WorksPreviewFeature = {
     description:
       "A flashcard learning platform with a public marketing site and authenticated app: creation and editing flows, bulk import, reordering, and a study session built for keyboard navigation.",
     stack: "Next.js · TypeScript · Supabase · TanStack · Tailwind",
-    primaryLink: { href: "/works/verto", label: "Read Case Study" },
+    primaryLink: {
+      href: "/works/verto",
+      label: "Read Case Study",
+      project: "Verto",
+    },
   },
 };
 
@@ -55,7 +59,11 @@ export const RANK_TRACKER_WORK: WorksPreviewFeature = {
       label: "hub.conversio.dk",
       external: true,
     },
-    primaryLink: { href: "/works/rank-tracker", label: "Read Case Study" },
+    primaryLink: {
+      href: "/works/rank-tracker",
+      label: "Read Case Study",
+      project: "Rank Tracker",
+    },
   },
 };
 
@@ -67,6 +75,10 @@ export const GOLDILOX_WORK: WorksPreviewFeature = {
     description:
       "A single-page WebGL scrollytelling experience about planetary habitability. Ray-traced planets via custom GLSL shaders, scroll-driven chapters, no backend.",
     stack: "Astro · Three.js · GLSL · SCSS",
-    primaryLink: { href: "/works/goldilox-paradox", label: "Read Case Study" },
+    primaryLink: {
+      href: "/works/goldilox-paradox",
+      label: "Read Case Study",
+      project: "Goldilox Paradox",
+    },
   },
 };

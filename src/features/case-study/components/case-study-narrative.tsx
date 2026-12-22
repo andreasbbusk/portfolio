@@ -50,11 +50,11 @@ export function CaseStudyNarrative({ blocks }: CaseStudyNarrativeProps) {
               {/* Left column: numbered heading with Bauhaus geometric marker */}
               <div className="flex items-start gap-3">
                 <span className="mt-[3px]">{BAUHAUS_MARKERS[i % 3]}</span>
-                <p className="font-mono text-[13px] font-medium uppercase tracking-[0.12em] text-[#7e8087]">
+                <h2 className="font-mono text-[13px] font-medium uppercase tracking-[0.12em] text-[#7e8087]">
                   <span className="text-[#09090a]">{block.number}</span>
                   <span className="mx-2 text-[#09090a]/25">/</span>
                   {block.heading}
-                </p>
+                </h2>
               </div>
 
               {/* Right column: body copy */}
