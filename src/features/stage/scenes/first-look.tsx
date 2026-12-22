@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/utils/cn";
-import { Drawing, INK } from "../drawing";
+import { Drawing, INK, PICKED } from "../drawing";
+import type { SceneProps } from ".";
 
 /** Seconds in the replay are 1.6 times as long as real ones, so the eye can follow. */
 const PLAYBACK = 1.6;
@@ -12,13 +13,16 @@ const BREADS = [
   { x: 950, at: 1.7 },
 ];
 
-/** Fades its children in when the replay reaches `at`. The replay waits until the story is on screen. */
+/** Fades its children in, with a time tag, when the replay reaches `at`. The replay waits until the story is on screen. */
 function Appears({
   at,
+  tag,
   isActive,
   children,
 }: {
   at: number;
+  /** The top right corner of the time tag. */
+  tag: { x: number; y: number };
   isActive: boolean;
   children: ReactNode;
 }) {
@@ -31,23 +35,27 @@ function Appears({
       style={{ animationDelay: `${at * PLAYBACK}s` } as CSSProperties}
     >
       {children}
+      <g transform={`translate(${tag.x} ${tag.y})`}>
+        <rect x={-92} width={92} height={42} rx={8} fill={INK} />
+        <text x={-46} y={30} textAnchor="middle" fill={PICKED} fontSize={25} fontWeight={650}>
+          {at.toFixed(1)} s
+        </text>
+      </g>
     </g>
   );
 }
 
-type SceneProps = { step: number; isActive: boolean };
-
-export function FirstLookPicture({ step, isActive }: SceneProps) {
+export function FirstLookScene({ step, isActive }: SceneProps) {
   return (
-    <Drawing focus={620} zoom={0.55}>
+    <Drawing focus={525} zoom={0.55}>
       <rect x={190} y={430} width={1220} height={900} rx={14} fill="#fff" />
       <g key={`${step}-${isActive}`} fill="#2a1712">
-        <Appears at={0.2} isActive={isActive}>
+        <Appears at={0.2} tag={{ x: 510, y: 453 }} isActive={isActive}>
           <text x={240} y={482} fontSize={24} fontWeight={700}>
             Rundstykker
           </text>
         </Appears>
-        <Appears at={1.3} isActive={isActive}>
+        <Appears at={1.3} tag={{ x: 1280, y: 558 }} isActive={isActive}>
           <text x={240} y={600} fontSize={78} fontWeight={640} letterSpacing={-3}>
             Baked at five, gone by nine
           </text>
@@ -56,6 +64,7 @@ export function FirstLookPicture({ step, isActive }: SceneProps) {
           <Appears
             key={bread.x}
             at={bread.at + step * SLOWER}
+            tag={{ x: bread.x + 314, y: 676 }}
             isActive={isActive}
           >
             <g transform={`translate(${bread.x} 660)`}>
@@ -108,86 +117,3 @@ const LOAVES = [
     />
   </g>,
 ];
-
-function Part({
-  x,
-  y,
-  width,
-  height,
-  color,
-  at,
-  labelX = x + 20,
-  isActive,
-}: {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  color: string;
-  at: number;
-  labelX?: number;
-  isActive: boolean;
-}) {
-  const box = { x, y, width, height, rx: 8 };
-  return (
-    <>
-      <rect {...box} fill="none" stroke={INK} strokeOpacity={0.2} strokeWidth={2} />
-      <Appears at={at} isActive={isActive}>
-        <rect
-          {...box}
-          fill={color}
-          fillOpacity={0.1}
-          stroke={color}
-          strokeWidth={3}
-        />
-        <text
-          x={labelX}
-          y={y + Math.min(height / 2 + 14, 56)}
-          fill={color}
-          fontSize={40}
-          fontWeight={600}
-          letterSpacing={-1}
-        >
-          {at.toFixed(1)} s
-        </text>
-      </Appears>
-    </>
-  );
-}
-
-export function FirstLookWorkings({ step, isActive }: SceneProps) {
-  return (
-    <Drawing focus={620} zoom={0.55}>
-      <rect
-        x={190}
-        y={430}
-        width={1220}
-        height={900}
-        rx={14}
-        fill="none"
-        stroke={INK}
-        strokeWidth={3}
-      />
-      <g key={`${step}-${isActive}`}>
-        <g className="max-sm:hidden">
-          <Part x={226} y={530} width={1054} height={100} color="#7a2391" at={1.3} labelX={970} isActive={isActive} />
-        </g>
-        <g className="sm:hidden">
-          <Part x={226} y={530} width={1054} height={100} color="#7a2391" at={1.3} labelX={650} isActive={isActive} />
-        </g>
-        {BREADS.map((bread) => (
-          <Part
-            key={bread.x}
-            x={bread.x}
-            y={660}
-            width={330}
-            height={420}
-            color="#1c4ed0"
-            at={bread.at + step * SLOWER}
-            isActive={isActive}
-          />
-        ))}
-      </g>
-    </Drawing>
-  );
-}

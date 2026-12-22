@@ -1,35 +1,61 @@
-import Image from "next/image";
-import { globePath, INK } from "../drawing";
+import type { CSSProperties } from "react";
+import { Drawing } from "../drawing";
+import { STORIES } from "../stories";
 
-/** Traced from the horizon in sunrise.webp. */
-const EARTH = { x: 812, y: 1932, radius: 1330 };
-const GRID = globePath(EARTH, { tilt: -62, turn: 0, step: 5 });
+export const OPENING_BACKGROUND = "#f5b5c5";
+const COLUMNS = [130, 600, 1080];
+/** Each story's place, top to bottom, at each column. */
+const PLACES = [
+  [0, 2, 0],
+  [3, 0, 1],
+  [1, 3, 2],
+  [2, 1, 3],
+];
 
-export function OpeningPicture() {
+const placeY = (place: number) => 485 + place * 92;
+
+const ribbonPath = (places: number[]) =>
+  `M-1200 ${placeY(places[0])}H${COLUMNS[0]}` +
+  places
+    .slice(1)
+    .map((place, index) => {
+      const middle = (COLUMNS[index] + COLUMNS[index + 1]) / 2;
+      return `C${middle} ${placeY(places[index])} ${middle} ${placeY(place)} ${COLUMNS[index + 1]} ${placeY(place)}`;
+    })
+    .join("") +
+  "H2800";
+
+/** One ribbon per story, in that story's colour. */
+export function OpeningScene() {
   return (
-    <Image
-      src="/images/stage/sunrise.webp"
-      alt="The Sun rising over the night side of Earth, with green aurora along the horizon"
-      fill
-      preload
-      sizes="(max-aspect-ratio: 16/9) 178vh, 100vw"
-      className="object-cover object-bottom"
-    />
-  );
-}
-
-export function OpeningWorkings() {
-  return (
-    <svg
-      viewBox="0 0 1600 900"
-      preserveAspectRatio="xMidYMax slice"
-      className="absolute inset-0 size-full"
-    >
-      <g fill="none" stroke={INK}>
-        <path d={GRID} strokeOpacity={0.35} />
-        <circle cx={EARTH.x} cy={EARTH.y} r={EARTH.radius} strokeWidth={3} />
-        <circle cx={725} cy={419} r={24} strokeWidth={3} />
-      </g>
-    </svg>
+    <Drawing focus={1210} zoom={0.68}>
+      {STORIES.map((story, index) => {
+        const line = {
+          d: ribbonPath(PLACES[index]),
+          pathLength: 1,
+          strokeDasharray: 1,
+          fill: "none",
+          className: "motion-safe:animate-[draw_1.3s_cubic-bezier(0.65,0,0.35,1)_both]",
+          style: { animationDelay: `${index * 0.12}s` } as CSSProperties,
+        };
+        return (
+          <a key={story.id} href={`#${story.id}`} className="group outline-none">
+            <path {...line} stroke={OPENING_BACKGROUND} strokeWidth={82} />
+            <path {...line} stroke={story.background} strokeWidth={68} />
+            <text
+              x={1110}
+              y={placeY(PLACES[index][2]) + 13}
+              fill="#fff"
+              fontSize={38}
+              fontWeight={600}
+              letterSpacing={-1}
+              className="underline-offset-8 group-hover:underline group-focus-visible:underline motion-safe:animate-[load-in_0.4s_1.2s_both]"
+            >
+              {story.name}
+            </text>
+          </a>
+        );
+      })}
+    </Drawing>
   );
 }

@@ -1,4 +1,4 @@
-import { Drawing, INK, PAPER } from "../drawing";
+import { Drawing, INK } from "../drawing";
 
 const EGGS = [
   { x: 420, r: 150 },
@@ -13,15 +13,14 @@ const eggPath = ({ x, r }: { x: number; r: number }) => {
 };
 
 /** A barbell with fried eggs for plates: the gym and the kitchen. */
-export function ContactDrawing({ isOutline = false }: { isOutline?: boolean }) {
-  const line = isOutline ? { stroke: INK, strokeWidth: 2.5 } : {};
+export function ContactScene() {
   return (
-    <Drawing focus={800} zoom={0.42}>
-      <rect x={150} y={588} width={1300} height={24} rx={12} fill={isOutline ? "none" : INK} {...line} />
+    <Drawing focus={800} zoom={0.28}>
+      <rect x={150} y={588} width={1300} height={24} rx={12} fill={INK} />
       {EGGS.map((egg) => (
         <g key={egg.x}>
-          <path d={eggPath(egg)} fill={isOutline ? PAPER : "#fff"} {...line} />
-          <circle cx={egg.x} cy={600} r={egg.r * 0.42} fill={isOutline ? "none" : "#f28a1c"} {...line} />
+          <path d={eggPath(egg)} fill="#fff" />
+          <circle cx={egg.x} cy={600} r={egg.r * 0.42} fill="#f28a1c" />
         </g>
       ))}
     </Drawing>

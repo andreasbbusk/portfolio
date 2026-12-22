@@ -247,20 +247,9 @@ html:has([data-stage]) {
   scroll-behavior: smooth;
 }
 
-/* The picture starts whole, then uncovers how it works as it scrolls in. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    [data-uncover] {
-      animation: uncover linear both;
-      animation-timeline: view();
-      animation-range: entry 35% entry 100%;
-    }
-  }
-}
-
-@keyframes uncover {
+@keyframes draw {
   from {
-    clip-path: inset(0);
+    stroke-dashoffset: 1;
   }
 }
 

@@ -1,125 +1,119 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { useHydratedReducedMotion } from "@/utils/use-reduced-motion";
-import { Drawing, globePath, INK } from "../drawing";
+import type { ReactNode } from "react";
+import { Drawing, PICKED } from "../drawing";
 import { WORLDS } from "../stories";
+import type { SceneProps } from ".";
 
-const GLOBE = { x: 900, y: 620, radius: 250 };
-const STARS = Array.from({ length: 140 }, (_, i) => ({
-  x: (i * 7919) % 1600,
-  y: (i * i * 37 + i * 131) % 900,
-  r: 0.7 + (i % 5) * 0.3,
-}));
+const SUN = { x: 440, y: 625, radius: 165 };
 
-export function AtlasPicture({ step }: { step: number }) {
-  const world = WORLDS[step];
-  const size = GLOBE.radius / world.radius;
-
-  return (
-    <Drawing focus={GLOBE.x} zoom={0.56}>
-      <g fill="#fff" opacity={0.6}>
-        {STARS.map((star) => (
-          <circle key={star.x} cx={star.x} cy={star.y} r={star.r} />
-        ))}
+/** Flat planets around 0,0 with a radius of 210, in the order of WORLDS. */
+const PLANETS: { color: string; marks: ReactNode; isRinged?: boolean }[] = [
+  {
+    color: "#4b9be0",
+    marks: (
+      <g fill="#7cc98d">
+        <path d="M-230-120C-150-190-40-190-10-130S-60-50-90-20-60 60-110 70-190-10-230 0Z" />
+        <path d="M30-10C80-60 190-50 230-20V120C170 150 130 110 110 160S40 150 50 90 0 40 30-10Z" />
       </g>
-      <image
-        key={world.name}
-        href={`/images/stage/${world.name.toLowerCase()}.webp`}
-        x={GLOBE.x - size / 2}
-        y={GLOBE.y - size / 2}
-        width={size}
-        height={size}
-        className="animate-in fade-in duration-500"
+    ),
+  },
+  {
+    color: "#e2734a",
+    marks: (
+      <>
+        <path d="M-230 20C-140-30-40 40 40 0S170-40 230-10V70C130 50 70 110-30 90S-170 110-230 90Z" fill="#b94d2d" />
+        <ellipse cy={-206} rx={95} ry={32} fill="#fff" />
+      </>
+    ),
+  },
+  {
+    color: "#f3e6d0",
+    marks: (
+      <path
+        d="M-220-90C-90-150 40-40 220-60M-210-70C-60 20 60 60 130 200M-160 170C-60 60 40-20 90-210M-60-220C-90-90-30 60-110 210M-220 60C-120 90 60 10 220 90"
+        fill="none"
+        stroke="#c0704a"
+        strokeWidth={6}
       />
-    </Drawing>
-  );
-}
+    ),
+  },
+  {
+    color: "#efc274",
+    marks: (
+      <g fill="#d99f4c">
+        <rect x={-230} y={-110} width={460} height={42} />
+        <rect x={-230} y={60} width={460} height={62} />
+      </g>
+    ),
+    isRinged: true,
+  },
+  {
+    color: "#6f9bff",
+    marks: (
+      <>
+        <rect x={-230} y={-60} width={460} height={34} fill="#8db2ff" />
+        <ellipse cx={-50} cy={60} rx={62} ry={26} fill="#4d74dc" />
+      </>
+    ),
+  },
+];
 
-function formatSunlight(distance: number) {
-  const percent = 100 / distance ** 2;
-  return `${percent.toLocaleString("en", { maximumSignificantDigits: 2 })}%`;
-}
+const formatSunlight = (distance: number) =>
+  `${(100 / distance ** 2).toLocaleString("en", { maximumSignificantDigits: 2 })}%`;
 
-export function AtlasWorkings({
-  step,
-  isActive,
-}: {
-  step: number;
-  isActive: boolean;
-}) {
+export function AtlasScene({ step }: SceneProps) {
   const world = WORLDS[step];
-  const gridRef = useRef<SVGPathElement>(null);
-  const isStill = useHydratedReducedMotion();
-  const { tilt } = world;
-
-  useEffect(() => {
-    if (!isActive || isStill) return;
-    let frame = requestAnimationFrame(function turn(time) {
-      const grid = globePath(GLOBE, { tilt, turn: (time / 180) % 360, step: 15 });
-      gridRef.current?.setAttribute("d", grid);
-      frame = requestAnimationFrame(turn);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [isActive, isStill, tilt]);
+  const planet = PLANETS[step];
+  const ring = <ellipse rx={320} ry={70} fill="none" stroke="#f7e3b8" strokeWidth={30} />;
 
   return (
-    <Drawing focus={GLOBE.x} zoom={0.56}>
-      <g fill="none" stroke={INK}>
-        <path
-          ref={gridRef}
-          d={globePath(GLOBE, { tilt, turn: 0, step: 15 })}
-          strokeOpacity={0.35}
-          strokeWidth={1.3}
-        />
-        {world.name === "Saturn" && (
-          <g transform={`rotate(-20 ${GLOBE.x} ${GLOBE.y})`} strokeWidth={1.6}>
-            {[1.35, 1.9, 2.33].map((ring) => (
-              <ellipse
-                key={ring}
-                cx={GLOBE.x}
-                cy={GLOBE.y}
-                rx={GLOBE.radius * ring}
-                ry={GLOBE.radius * ring * 0.36}
-              />
-            ))}
-          </g>
-        )}
-        <circle cx={GLOBE.x} cy={GLOBE.y} r={GLOBE.radius} strokeWidth={3} />
-      </g>
+    <Drawing focus={795} zoom={0.345}>
       <circle
-        cx={GLOBE.x}
-        cy={GLOBE.y}
-        r={GLOBE.radius}
-        fill="#ffb000"
-        className="transition-transform duration-500 ease-out"
+        cx={SUN.x}
+        cy={SUN.y}
+        r={SUN.radius}
+        fill={PICKED}
+        className="transition-transform duration-500 ease-out motion-reduce:transition-none"
         style={{
-          transformOrigin: `${GLOBE.x}px ${GLOBE.y}px`,
+          transformOrigin: `${SUN.x}px ${SUN.y}px`,
           transform: `scale(${1 / world.distance})`,
         }}
       />
-      <g fill={INK} className="max-sm:hidden">
-        <text x={1215} y={640} fontSize={96} fontWeight={600} letterSpacing={-5}>
+      <g fill="#fff" className="text-[24px] portrait:text-[38px]">
+        <text x={SUN.x} y={845} textAnchor="middle">
+          The Sun from {world.name}
+        </text>
+        <text x={640} y={640} fontWeight={600} letterSpacing={-4} className="text-[88px]">
           {formatSunlight(world.distance)}
         </text>
-        <text x={1220} y={680} fontSize={24}>
-          of Earth’s sunlight
+        <text x={644} y={690}>
+          of Earth’s
+          <tspan x={644} dy="1.2em">
+            sunlight
+          </tspan>
         </text>
       </g>
-      <text
-        x={945}
-        y={300}
-        fill={INK}
-        fontSize={34}
-        fontWeight={600}
-        className="sm:hidden"
-      >
-        {formatSunlight(world.distance)}
-        <tspan fontSize={24} fontWeight={400}>
-          {" "}
-          sunlight
-        </tspan>
-      </text>
+      <g key={world.name} transform={`translate(1150 625)${planet.isRinged ? " rotate(-16) scale(.78)" : ""}`}>
+        <clipPath id="planet">
+          <circle r={210} />
+        </clipPath>
+        <g className="animate-in duration-300 fade-in motion-reduce:animate-none">
+          {planet.isRinged && ring}
+          <g clipPath="url(#planet)">
+            <circle r={210} fill={planet.color} />
+            {planet.marks}
+            {/* The side that faces away from the Sun. */}
+            <path d="M40-230A340 340 0 0 1 40 230H230V-230Z" fill="#1b2a6b" fillOpacity={0.3} />
+          </g>
+          {planet.isRinged && (
+            <>
+              <clipPath id="ring-front">
+                <rect x={-400} width={800} height={120} />
+              </clipPath>
+              <g clipPath="url(#ring-front)">{ring}</g>
+            </>
+          )}
+        </g>
+      </g>
     </Drawing>
   );
 }

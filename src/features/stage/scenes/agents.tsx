@@ -1,5 +1,6 @@
-import { Drawing, INK, PAPER } from "../drawing";
+import { Drawing, INK, PICKED } from "../drawing";
 import { CHANGES } from "../stories";
+import type { SceneProps } from ".";
 
 const COLORS = ["#f4b942", "#e8743b", "#c7402d", "#8e2f4f", "#5a2f6d", "#f7d9b0", "#35548f", "#2f7f9e", "#58ab9a", "#a8cf8e", "#e9e2b2", "#f09a5b"];
 
@@ -10,7 +11,7 @@ const LAYERS = (() => {
   let top = 410;
   return weights.map((weight) => {
     const y = top;
-    top += 20 + (weight / total) * 170;
+    top += 22 + (weight / total) * 150;
     return { y, height: top - y };
   });
 })();
@@ -22,46 +23,33 @@ const layerPath = (y: number, layer: number) =>
   Array.from({ length: 16 }, (_, i) => (i + 1) * 100)
     .map((x) => `L${x} ${(y + waveAt(x, layer)).toFixed(1)}`)
     .join("") +
-  "V1100H0Z";
+  "V1300H0Z";
 
-export function AgentsPicture({ step }: { step: number }) {
+export function AgentsScene({ step, onStep }: SceneProps) {
+  const { y, height } = LAYERS[step];
   return (
-    <Drawing focus={900} zoom={0.6}>
-      {LAYERS.map(({ y }, layer) => (
+    <Drawing focus={790} zoom={0.72}>
+      {LAYERS.map((layer, index) => (
         <path
-          key={y}
-          d={layerPath(y, layer)}
-          fill={COLORS[layer]}
-          className={layer === step ? undefined : "brightness-90"}
+          key={layer.y}
+          d={layerPath(layer.y, index)}
+          fill={index === step ? PICKED : COLORS[index]}
+          onClick={() => onStep(index)}
+          onPointerEnter={() => onStep(index)}
+          className="cursor-pointer transition-[fill] duration-150"
         />
       ))}
-    </Drawing>
-  );
-}
-
-export function AgentsWorkings({ step }: { step: number }) {
-  return (
-    <Drawing focus={900} zoom={0.6}>
-      {LAYERS.map(({ y, height }, layer) => {
-        const isPicked = layer === step;
-        return (
-          <g key={y}>
-            <path d={layerPath(y, layer)} fill={isPicked ? INK : PAPER} stroke={INK} strokeWidth={1.4} />
-            {isPicked && (
-              <text
-                x={960}
-                y={y + height / 2 + 9 + waveAt(960, layer)}
-                fill="#ffd34d"
-                fontSize={26}
-                fontWeight={600}
-              >
-                <tspan className="max-sm:hidden">{CHANGES[layer].title}, </tspan>
-                {CHANGES[layer].lines.toLocaleString("en")} lines
-              </text>
-            )}
-          </g>
-        );
-      })}
+      <text
+        x={800}
+        y={y + height / 2 + 8 + waveAt(800, step)}
+        textAnchor="middle"
+        fill={INK}
+        fontSize={24}
+        fontWeight={650}
+        className="pointer-events-none"
+      >
+        {CHANGES[step].title}, {CHANGES[step].lines.toLocaleString("en")} lines
+      </text>
     </Drawing>
   );
 }

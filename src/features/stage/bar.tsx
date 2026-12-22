@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Collapsible, CollapsiblePanel } from "@ui-sdk/react/collapsible";
@@ -13,22 +14,26 @@ import { STORIES, type Story } from "./stories";
 type BarProps = {
   /** The section on screen: a story, "start" or "contact". */
   current: string;
-  story: Story | undefined;
-  step: number;
-  onStep: (step: number) => void;
+  /** The story whose picture the bar controls. */
+  story?: Story;
+  step?: number;
+  onStep?: (step: number) => void;
 };
 
+const BAR_LINK =
+  "flex h-11 items-center rounded-xl px-4 text-[15px] font-semibold transition-colors hover:bg-[#19211e]/6";
+
 const DESTINATIONS = [
-  { id: "start", name: "Start" },
-  ...STORIES,
-  { id: "contact", name: "Contact" },
+  { id: "start", name: "Start", href: "/#start" },
+  ...STORIES.map(({ id, name }) => ({ id, name, href: `/${id}` })),
+  { id: "contact", name: "Contact", href: "/#contact" },
 ];
 
 /**
  * One bar for the whole page. It holds the one control the section behind it
  * needs, and the logo opens the menu.
  */
-export function Bar({ current, story, step, onStep }: BarProps) {
+export function Bar({ current, story, step = 0, onStep }: BarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const barRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -83,14 +88,18 @@ export function Bar({ current, story, step, onStep }: BarProps) {
           key={current}
           className="flex min-w-0 flex-1 animate-in items-center gap-1 fade-in duration-300 motion-reduce:animate-none"
         >
-          {story ? (
+          {story && onStep ? (
             <StoryControl story={story} step={step} onStep={onStep} />
           ) : current === "contact" ? (
             <ContactControls />
-          ) : (
+          ) : current === "start" ? (
             <BarLink href={`#${STORIES[0].id}`} className="ml-auto">
               See the work
             </BarLink>
+          ) : (
+            <Link href={`/#${current}`} className={cn(BAR_LINK, "ml-auto")}>
+              Back to all work
+            </Link>
           )}
         </div>
       </div>
@@ -99,7 +108,7 @@ export function Bar({ current, story, step, onStep }: BarProps) {
 }
 
 function StoryControl({
-  story: { id, steps },
+  story: { steps },
   step,
   onStep,
 }: {
@@ -107,17 +116,6 @@ function StoryControl({
   step: number;
   onStep: (step: number) => void;
 }) {
-  if (id === "agents") {
-    return (
-      <BarLink
-        href="https://github.com/andreasbbusk/portfolio/pulls?q=is%3Apr+is%3Amerged"
-        target="_blank"
-        className="ml-auto"
-      >
-        See the pull requests
-      </BarLink>
-    );
-  }
   if (!steps) {
     return (
       <Button
@@ -178,10 +176,7 @@ function BarLink({
 }: { href: string; target?: string; children: ReactNode; className?: string }) {
   return (
     <a
-      className={cn(
-        "flex h-11 items-center rounded-xl px-4 text-[15px] font-semibold transition-colors hover:bg-[#19211e]/6",
-        className,
-      )}
+      className={cn(BAR_LINK, className)}
       {...props}
     >
       {children}
@@ -198,16 +193,16 @@ function MenuList({
 }) {
   return (
     <nav aria-label="Main" className="p-1.5">
-      {DESTINATIONS.map(({ id, name }) => (
-        <a
+      {DESTINATIONS.map(({ id, name, href }) => (
+        <Link
           key={id}
-          href={`#${id}`}
+          href={href}
           onClick={onPick}
           aria-current={id === current ? "location" : undefined}
           className="block rounded-xl px-4 py-2.5 text-lg font-semibold tracking-tight transition-colors hover:bg-[#19211e]/6 aria-[current]:text-[#c63a1e]"
         >
           {name}
-        </a>
+        </Link>
       ))}
       <p className="mt-1 flex gap-4 border-t border-[#19211e]/10 px-4 pt-3 pb-1 text-[15px]">
         {CONTACT_LINKS.map(({ label, href }) => (
