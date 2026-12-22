@@ -9,6 +9,7 @@ Personal portfolio site built with Next.js 16, React 19, and Tailwind CSS v4.
 - TypeScript
 - Tailwind CSS v4
 - Motion
+- UI SDK (`@ui-sdk/react`, beta, pinned)
 
 ## Getting Started
 

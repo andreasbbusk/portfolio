@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, DM_Mono } from "next/font/google";
 import SiteHeader from "@/features/navigation/header";
+import { NAV_ITEMS } from "@/features/navigation/nav-items";
 // import { BackToTop } from "@/components/ui/back-to-top";
 import { PageLoader } from "@/features/loader/loader";
 import { SmoothScroll } from "@/features/loader/scroll";
@@ -82,7 +83,7 @@ export default function RootLayout({
             <a href="#main-content" className="skip-link">
               Skip to main content
             </a>
-            <SiteHeader />
+            <SiteHeader navItems={NAV_ITEMS} />
             <main id="main-content" tabIndex={-1}>
               <PageTransition>{children}</PageTransition>
             </main>

@@ -5,9 +5,10 @@ import { memo } from "react";
 import { HeaderContact } from "@/features/navigation/components/header-contact";
 import { HeaderMenu } from "@/features/navigation/components/header-menu";
 import { HeaderRoll } from "@/features/navigation/components/header-roll";
+import type { NavItem } from "@/features/navigation/nav-items";
 import { useScrollDirection } from "@/features/navigation/use-scroll-direction";
 
-function Header() {
+function Header({ navItems }: { navItems: NavItem[] }) {
   const isVisible = useScrollDirection({ threshold: 100, delta: 5 });
 
   return (
@@ -45,7 +46,7 @@ function Header() {
             className="font-mono text-[11px] leading-none font-medium tracking-[0.14em] uppercase sm:text-[12px]"
           />
         </Link>
-        <HeaderMenu />
+        <HeaderMenu navItems={navItems} />
         <HeaderContact />
       </div>
     </header>

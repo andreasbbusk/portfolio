@@ -43,9 +43,8 @@ type AboutBlockPanelProps = {
 function AboutAccordionBody({ block }: { block: AboutAccordionBlock }) {
   return (
     <Accordion
-      type="single"
       collapsible
-      defaultValue={`${block.catalogLabel}-0`}
+      defaultValue={[`${block.catalogLabel}-0`]}
       className="w-full border-b border-black/10"
     >
       {block.items.map((item, lineIndex) => (
@@ -57,7 +56,7 @@ function AboutAccordionBody({ block }: { block: AboutAccordionBlock }) {
           <AccordionTrigger
             className={cn(
               homepageSansFontClass,
-              "rounded-none border-0 bg-transparent px-0 py-5 sm:py-6 text-[clamp(17px,1.35vw,25px)] leading-[1.3] tracking-[-0.01em] text-[#09090a] no-underline hover:no-underline focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-transparent [&>svg]:size-5 [&>svg]:text-black/40 [&[data-state=open]_.accordion-accent]:border-[#dd2f20] [&[data-state=open]_.accordion-accent]:bg-[#dd2f20]",
+              "rounded-none border-0 bg-transparent px-0 py-5 sm:py-6 text-[clamp(17px,1.35vw,25px)] leading-[1.3] tracking-[-0.01em] text-[#09090a] no-underline hover:no-underline focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-transparent [&>svg]:size-5 [&>svg]:text-black/40 [&[data-open]_.accordion-accent]:border-[#dd2f20] [&[data-open]_.accordion-accent]:bg-[#dd2f20]",
             )}
           >
             <span className="flex min-w-0 items-start gap-4 pr-4">
