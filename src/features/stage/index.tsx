@@ -8,9 +8,11 @@ import { HEADING } from "./styles";
 export function Stage() {
   return (
     <ViewTransition enter="page-in" exit="page-out" default="none">
-      <div>
-        <section id="start" data-place="start" className="flex min-h-svh flex-col overflow-clip">
-          <header className="depth-hero px-[4vw] pt-[10svh] pb-[8svh] max-sm:px-5">
+      <div id="start" data-place="start">
+        {/* Stays while the work slides over it. That is all the depth there is: moving things by the
+            scroll position trails the smooth scrolling by a frame, and it shows. */}
+        <section className="top-0 flex min-h-svh flex-col overflow-clip [@media(min-height:640px)]:sticky">
+          <header className="px-[4vw] pt-[10svh] pb-[8svh] max-sm:px-5">
             <h1 className={HEADING}>I design what you see and build what makes it work.</h1>
             <p className="mt-8 text-[clamp(1.15rem,1.6vw,1.6rem)] leading-snug tracking-[-0.01em]">
               Andreas Busk Mikkelsen, frontend developer in Aarhus.
@@ -20,7 +22,7 @@ export function Stage() {
             <OpeningScene />
           </div>
         </section>
-        <div id="work" className="grid grid-cols-1 gap-y-[16svh] pt-[10svh]">
+        <div id="work" className="relative grid grid-cols-1 gap-y-[16svh] bg-linear-to-b from-transparent from-[4rem] to-ground to-[4rem]">
           {STORIES.map((story) => (
             <section key={story.id} id={story.id} data-place={story.id} className="scroll-mt-[4svh]">
               <Card story={story} />

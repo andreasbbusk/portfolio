@@ -1,10 +1,15 @@
 import type { CSSProperties, ReactNode } from "react";
 
-export const INK = "#19211e";
+// The palette lives in globals.css.
+export const INK = "var(--color-ink)";
 /** The ground of every project. */
-export const DEEP = "#0b3b30";
-/** What is picked is always this yellow. */
-export const PICKED = "#ffd34d";
+export const DEEP = "var(--color-deep)";
+/** The one colour for what is picked. */
+export const PICKED = "var(--color-picked)";
+
+/** From the ground of the projects (0) to the lightest colour on it (100). */
+export const shade = (percent: number) =>
+  `color-mix(in oklab, var(--color-pale) ${percent}%, var(--color-deep))`;
 
 /**
  * Every picture is 1600 wide and starts at y 400. Upright screens show it at

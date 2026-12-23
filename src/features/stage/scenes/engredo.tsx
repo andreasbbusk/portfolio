@@ -1,9 +1,10 @@
-import { DEEP, Drawing, INK, PICKED } from "../drawing";
+import { DEEP, Drawing, INK, PICKED, shade } from "../drawing";
 import { DELIVERIES, LOTS, PRODUCTS } from "../stories";
 import type { SceneProps } from ".";
 
 const WIDTH = 37;
-const GREENS = ["#a9dcc6", "#5fae93", "#d7efe3", "#74bda3", "#8fd0b5"];
+const FADE = "transition-opacity duration-200";
+const SHADES = [82, 58, 100, 66, 74].map(shade);
 const LOT_X = 270;
 const PRODUCT_X = 660;
 const DELIVERY_X = 1040;
@@ -36,13 +37,13 @@ const RIBBONS = [
     path: curve(-1200, LOT_X, inputY(index), PRODUCT_X, slotY(INPUTS, index)),
     product,
     lot: lot as number | undefined,
-    color: GREENS[lot],
+    color: SHADES[lot],
   })),
   ...DELIVERIES.map(({ product }, index) => ({
     path: curve(PRODUCT_X, PRODUCT_X, slotY(DELIVERIES, index), DELIVERY_X, deliveryY(index)),
     product,
     lot: undefined,
-    color: GREENS[product + 1],
+    color: SHADES[product + 1],
   })),
 ];
 
@@ -50,28 +51,31 @@ export function EngredoScene({ step, onStep }: SceneProps) {
   // A batch reaches its own ribbons and everything made from it.
   const isReached = (product: number, lot = step) =>
     lot === step && LOTS[step].products.includes(product);
-  const ribbons = RIBBONS.map((ribbon) => ({
-    ...ribbon,
-    isLit: isReached(ribbon.product, ribbon.lot),
-  }));
-
   return (
     <Drawing focus={985} zoom={0.78}>
-      {[false, true].map((isLit) =>
-        ribbons
-          .filter((ribbon) => ribbon.isLit === isLit)
-          .map(({ path, color, lot }) => (
-            <g
-              key={path}
-              fill="none"
-              onClick={lot === undefined ? undefined : () => onStep(lot)}
-              className={lot === undefined ? undefined : "cursor-pointer"}
-            >
-              <path d={path} stroke={DEEP} strokeWidth={WIDTH + 9} />
-              <path d={path} stroke={isLit ? PICKED : color} strokeWidth={WIDTH} />
-            </g>
-          )),
-      )}
+      {RIBBONS.map(({ path, color, lot }) => (
+        <g
+          key={path}
+          fill="none"
+          onClick={lot === undefined ? undefined : () => onStep(lot)}
+          className={lot === undefined ? undefined : "cursor-pointer"}
+        >
+          <path d={path} stroke={DEEP} strokeWidth={WIDTH + 9} />
+          <path d={path} stroke={color} strokeWidth={WIDTH} />
+        </g>
+      ))}
+      {/* Every ribbon again, picked and on top, so a change of batch fades. */}
+      {RIBBONS.map(({ path, product, lot }) => (
+        <g
+          key={path}
+          fill="none"
+          opacity={isReached(product, lot) ? 1 : 0}
+          className={`pointer-events-none ${FADE}`}
+        >
+          <path d={path} stroke={DEEP} strokeWidth={WIDTH + 9} />
+          <path d={path} stroke={PICKED} strokeWidth={WIDTH} />
+        </g>
+      ))}
       {PRODUCTS.map((product, index) => (
         <rect
           key={product}
@@ -101,7 +105,15 @@ export function EngredoScene({ step, onStep }: SceneProps) {
               fontWeight={isLit ? 650 : 450}
               fillOpacity={isLit ? 1 : 0.6}
             >
-              {isLit && <rect x={-1} width={461} y={-WIDTH / 2} height={WIDTH} fill={PICKED} />}
+              <rect
+                x={-1}
+                width={461}
+                y={-WIDTH / 2}
+                height={WIDTH}
+                fill={PICKED}
+                opacity={isLit ? 1 : 0}
+                className={FADE}
+              />
               <text x={18} y={9}>
                 {customer}
               </text>

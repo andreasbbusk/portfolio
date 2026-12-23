@@ -1,4 +1,4 @@
-import { Drawing, INK } from "../drawing";
+import { Drawing, INK, PICKED } from "../drawing";
 
 const EGGS = [
   { x: 420, r: 150 },
@@ -20,7 +20,7 @@ export function ContactScene() {
       {EGGS.map((egg) => (
         <g key={egg.x}>
           <path d={eggPath(egg)} fill="#fff" />
-          <circle cx={egg.x} cy={600} r={egg.r * 0.42} fill="#f28a1c" />
+          <circle cx={egg.x} cy={600} r={egg.r * 0.42} fill={PICKED} />
         </g>
       ))}
     </Drawing>

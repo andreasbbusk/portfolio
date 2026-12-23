@@ -15,9 +15,9 @@ type DetailPageProps = {
   picture: ReactNode;
   rows: { title: string; text: string; drawing?: ReactNode }[];
   images?: Story["images"];
-  /** Projects are green. Everything else keeps the pink of the overview. */
+  /** Projects are deep. Everything else keeps the ground of the overview. */
   isProject?: boolean;
-  /** Follows the page itself, back on pink. */
+  /** Follows the page itself, back on the overview's ground. */
   next?: ReactNode;
 };
 
@@ -42,16 +42,16 @@ export function DetailPage({
           data-place={id}
           className={cn(
             "relative overflow-clip pb-[20svh]",
-            isProject && "bg-[#0b3b30] text-white",
+            isProject && "bg-deep text-white",
           )}
         >
           {isProject && (
             <ViewTransition name={`panel-${id}`} share="panel" default="none">
-              <div className="absolute inset-x-0 top-0 h-svh bg-[#0b3b30]" />
+              <div className="absolute inset-x-0 top-0 h-svh bg-deep" />
             </ViewTransition>
           )}
           <div className="relative">
-            <header className="depth-hero px-[4vw] py-[16svh] max-sm:px-5">
+            <header className="px-[4vw] py-[16svh] max-sm:px-5">
               <h1 className="text-[clamp(3.2rem,10vw,11rem)] leading-[0.96] font-[560] tracking-[-0.045em]">
                 {name}
               </h1>
@@ -89,11 +89,11 @@ export function DetailPage({
                 >
                   {drawing ? (
                     <>
-                      <div className="depth-text">
+                      <div>
                         <RowTitle>{title}</RowTitle>
                         <RowText className="mt-6">{text}</RowText>
                       </div>
-                      <div className="depth-picture">{drawing}</div>
+                      <div>{drawing}</div>
                     </>
                   ) : (
                     <>
@@ -106,7 +106,7 @@ export function DetailPage({
               {images && (
                 <div id="pictures" className="grid scroll-mt-[8svh] gap-y-[14svh] pt-[12svh]">
                   {images.map(({ caption, alt, ...image }) => (
-                    <figure key={image.src} className="depth-card">
+                    <figure key={image.src}>
                       <Image
                         {...image}
                         alt={alt}

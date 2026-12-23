@@ -35,7 +35,7 @@ const CONTACT: Place = {
 
 /** The whole site, as the menu shows it. */
 export const GROUPS = [
-  { label: "Work", places: PROJECTS },
+  { label: "Projects", places: PROJECTS },
   { label: "Me", places: [ABOUT, CONTACT] },
 ];
 

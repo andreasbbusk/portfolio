@@ -9,6 +9,7 @@ import { useScrollController } from "@/features/loader/scroll-controller";
 import { cn } from "@/utils/cn";
 import { Menu } from "./menu";
 import { STORIES } from "./stories";
+import { PRESS } from "./styles";
 
 /** The place across the middle of the screen: a story's id, "start", "about" or "contact". */
 function usePlace(pathname: string) {
@@ -69,31 +70,35 @@ export function Bar() {
   return (
     <nav
       aria-label="Main"
-      className="site-bar fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex h-14 w-max max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-0.5 rounded-2xl bg-white p-1.5 [font-family:var(--font-schibsted)] text-[15px] font-semibold text-[#19211e] shadow-[0_8px_36px_#0004]"
+      className="site-bar fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex h-14 w-max -translate-x-1/2 items-center gap-0.5 rounded-2xl bg-white p-1.5 [font-family:var(--font-schibsted)] text-[15px] font-semibold text-ink shadow-[0_8px_36px_#0004] short:right-2 short:bottom-2 short:left-auto short:translate-x-0"
     >
       <Link
         href="/"
         aria-label="Front page"
-        className="grid size-11 shrink-0 place-items-center rounded-xl transition-colors hover:bg-[#19211e]/6"
+        className={cn(
+          "grid size-11 shrink-0 place-items-center rounded-xl hover:bg-ink/6 max-[23rem]:hidden",
+          PRESS,
+        )}
       >
         <Logo className="size-5" />
       </Link>
-      {/* From inside a project, Work goes back to that project's card. */}
+      {/* From inside a project, Projects goes back to that project's card. */}
       <Tab href={isInside ? `/#${story.id}` : "/#work"} isCurrent={Boolean(story)} isProject>
-        <span className={cn(story && "max-sm:sr-only")}>Work</span>
-        <span
-          className={cn(
-            "grid transition-[grid-template-columns] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            story ? "grid-cols-[1fr]" : "grid-cols-[0fr]",
-          )}
-        >
-          <span className="overflow-hidden whitespace-nowrap">
-            {story && (
-              <span key={story.id} className="block animate-in duration-300 fade-in sm:pl-2 sm:text-[#ffd34d]">
-                {story.name}
-              </span>
-            )}
-          </span>
+        {story && <span className="sr-only">Projects</span>}
+        {/* All names share one spot, so the bar is as wide as the longest and never moves. */}
+        <span className="grid justify-items-center">
+          {[{ id: undefined, name: "Projects" }, ...STORIES].map(({ id, name }) => (
+            <span
+              key={name}
+              aria-hidden={id !== story?.id}
+              className={cn(
+                "col-start-1 row-start-1 transition-opacity duration-150",
+                id !== story?.id && "opacity-0",
+              )}
+            >
+              {name}
+            </span>
+          ))}
         </span>
       </Tab>
       <Tab href="/about" isCurrent={place === "about"}>
@@ -123,9 +128,10 @@ function Tab({
       href={href}
       aria-current={isCurrent ? "location" : undefined}
       className={cn(
-        "flex h-11 items-center rounded-xl px-3 transition-colors duration-300 sm:px-4",
-        !isCurrent && "hover:bg-[#19211e]/6",
-        isCurrent && (isProject ? "bg-[#0b3b30] text-white" : "bg-[#f5b5c5]"),
+        "flex h-11 shrink-0 items-center rounded-xl px-3 whitespace-nowrap max-[23rem]:px-2 sm:px-4",
+        PRESS,
+        !isCurrent && "hover:bg-ink/6",
+        isCurrent && (isProject ? "bg-deep text-white" : "bg-ground"),
       )}
     >
       {children}

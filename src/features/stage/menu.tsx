@@ -24,22 +24,26 @@ import { SCENES } from "./scenes";
 import { ContactScene } from "./scenes/contact";
 import { TimelineScene } from "./scenes/timeline";
 import { STORIES, type Story } from "./stories";
+import { PRESS } from "./styles";
 
 const ITEM =
-  "flex min-h-12 w-full cursor-pointer items-center gap-4 rounded-xl px-4 py-2 text-left outline-none data-highlighted:bg-[#19211e]/7";
+  "flex min-h-12 w-full cursor-pointer items-center gap-4 rounded-xl px-4 py-2 text-left outline-none data-highlighted:bg-ink/7";
 
 const isOutside = (href: string) => !href.startsWith("/") || href.endsWith(".pdf");
 
 /** Every place on the site, two levels deep, with a picture of the one that is highlighted. */
 export function Menu({ current }: { current: string }) {
   const [isOpen, setIsOpen] = useState(false);
+  /** Opened or closed with a key, which should answer at once. */
+  const [isInstant, setIsInstant] = useState(false);
   const scroll = useScrollController();
 
   return (
     <Dialog
       open={isOpen}
-      onOpenChange={(open) => {
+      onOpenChange={(open, { reason }) => {
         setIsOpen(open);
+        setIsInstant(reason === "shortcut" || reason === "escape-key");
         // Smooth scrolling would move the page behind the menu.
         if (open) scroll.stop();
         else scroll.start();
@@ -48,12 +52,27 @@ export function Menu({ current }: { current: string }) {
       <DialogTrigger
         shortcut="mod+k"
         aria-label="Menu"
-        className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl transition-colors hover:bg-[#19211e]/6"
+        className={cn(
+          "grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl hover:bg-ink/6",
+          PRESS,
+        )}
       >
         <MenuIcon className="size-5" aria-hidden />
       </DialogTrigger>
-      <DialogBackdrop className="fixed inset-0 z-40 bg-[#19211e]/45 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0" />
-      <DialogContent className="fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 mx-auto w-[min(60rem,calc(100vw-1.5rem))] origin-bottom overflow-hidden rounded-3xl bg-white [font-family:var(--font-schibsted)] text-[#19211e] shadow-[0_24px_80px_#0006] outline-none transition-[opacity,translate,scale] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:translate-y-6 data-ending-style:scale-[0.96] data-ending-style:opacity-0 data-ending-style:duration-200 data-starting-style:translate-y-10 data-starting-style:scale-[0.94] data-starting-style:opacity-0">
+      <DialogBackdrop
+        className={cn(
+          "fixed inset-0 z-40 bg-ink/45",
+          !isInstant &&
+            "transition-opacity duration-250 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0",
+        )}
+      />
+      <DialogContent
+        className={cn(
+          "fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 mx-auto w-[min(60rem,calc(100vw-1.5rem))] origin-bottom overflow-hidden rounded-3xl bg-white [font-family:var(--font-schibsted)] text-ink shadow-[0_24px_80px_#0006] outline-none",
+          !isInstant &&
+            "transition-[opacity,translate,scale] duration-250 ease-snap data-ending-style:translate-y-3 data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:translate-y-6 data-starting-style:scale-[0.96] data-starting-style:opacity-0",
+        )}
+      >
         <DialogTitle className="sr-only">Menu</DialogTitle>
         <Places
           current={current}
@@ -87,15 +106,18 @@ function Places({ current, onLeave }: { current: string; onLeave: () => void }) 
       onQueryChange={setQuery}
       value={highlighted}
       onValueChange={setHighlighted}
-      className="grid md:grid-cols-[1fr_1.05fr] [&_mark]:rounded-xs [&_mark]:bg-[#ffd34d]"
+      className="grid md:grid-cols-[1fr_1.05fr] [&_mark]:rounded-xs [&_mark]:bg-picked"
     >
       <div className="flex h-[min(37rem,calc(100svh-5rem))] min-w-0 flex-col">
-        <div className="flex items-center gap-1 border-b border-[#19211e]/10 p-2">
+        <div className="flex items-center gap-1 border-b border-ink/10 p-2">
           {open ? (
             <button
               type="button"
               onClick={() => controller.pop()}
-              className="flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-[#19211e]/7 px-3 font-semibold hover:bg-[#19211e]/12"
+              className={cn(
+                "flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-ink/7 px-3 font-semibold hover:bg-ink/12",
+                PRESS,
+              )}
             >
               <ArrowLeft className="size-4" aria-label="Back from" />
               {open.name}
@@ -106,7 +128,7 @@ function Places({ current, onLeave }: { current: string; onLeave: () => void }) 
           <CommandInput
             aria-label="Search the site"
             placeholder={open ? "Search here" : "Where to?"}
-            className="h-11 min-w-0 flex-1 bg-transparent px-2 text-lg outline-none placeholder:text-[#19211e]/60"
+            className="h-11 min-w-0 flex-1 bg-transparent px-2 text-lg outline-none placeholder:text-ink/60"
           />
         </div>
         <CommandEmpty className="text-lg data-empty:p-6">Nothing here is called “{query}”.</CommandEmpty>
@@ -121,7 +143,7 @@ function Places({ current, onLeave }: { current: string; onLeave: () => void }) 
                       <span className="block truncate text-[15px] opacity-75">{short}</span>
                     </span>
                     {id === current && (
-                      <span className="rounded-md bg-[#ffd34d] px-2 py-0.5 text-sm font-semibold">
+                      <span className="rounded-md bg-picked px-2 py-0.5 text-sm font-semibold">
                         You are here
                       </span>
                     )}
@@ -191,15 +213,15 @@ function Links({
   ));
 }
 
-/** Green for projects and pink for the rest, like the pages themselves. */
+/** On the same ground as the page itself. */
 function Preview({ place: { id, name, short } }: { place: Place }) {
   const story = STORIES.find((item) => item.id === id);
   return (
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none m-2 flex min-w-0 animate-in flex-col overflow-clip rounded-2xl p-7 duration-300 fade-in max-md:hidden",
-        story ? "bg-[#0b3b30] text-white" : "bg-[#f5b5c5]",
+        "pointer-events-none m-2 flex min-w-0 flex-col overflow-clip rounded-2xl p-7 max-md:hidden",
+        story ? "bg-deep text-white" : "bg-ground",
       )}
     >
       <p className="text-4xl leading-none font-[560] tracking-[-0.04em]">{name}</p>

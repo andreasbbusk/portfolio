@@ -22,11 +22,7 @@ export default function AboutPage() {
         ["Degree", "Bachelor in Web Development"],
       ]}
       action={{ label: "Download CV", href: "/cv.pdf" }}
-      picture={
-        <div className="depth-picture">
-          <TimelineScene />
-        </div>
-      }
+      picture={<TimelineScene />}
       rows={ABOUT_ROWS}
     />
   );

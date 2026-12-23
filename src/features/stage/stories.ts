@@ -55,20 +55,12 @@ export const DELIVERIES = [
   { customer: "Supermarket", product: 2, amount: 960 },
 ];
 
-/** The pull requests that rebuilt this site: title and lines changed. */
+/** Real changes to this site. `stoppedBy` counts the gates in the drawing; without it the change went live. */
 export const CHANGES = [
-  { title: "Upgrade every package", lines: 1087 },
-  { title: "Show the page before JavaScript", lines: 688 },
-  { title: "Radix out, UI SDK in", lines: 1291 },
-  { title: "ESLint out, Oxlint in", lines: 768 },
-  { title: "Trim the agent instructions", lines: 927 },
-  { title: "Shrink the CV", lines: 4 },
-  { title: "Remove dead code", lines: 429 },
-  { title: "Fix metadata and focus", lines: 178 },
-  { title: "Open new pages at the top", lines: 120 },
-  { title: "Rewrite the copy", lines: 33 },
-  { title: "Remove an old case", lines: 105 },
-  { title: "Improve search results", lines: 257 },
+  { name: "Security hole", title: "A package with a known security hole", stoppedBy: 0 },
+  { name: "Wrong section", title: "The bar names the wrong section", stoppedBy: 1 },
+  { name: "Halfway down", title: "A new page opens halfway down", stoppedBy: 2 },
+  { name: "Faster start", title: "The page shows before its scripts load", stoppedBy: -1 },
 ];
 
 export const STORIES: Story[] = [
@@ -103,32 +95,23 @@ export const STORIES: Story[] = [
   {
     id: "agents",
     name: "Agents",
-    short: "How I build with coding agents",
-    question: "Agents write code with me. Checks decide if it ships.",
-    line: "Twelve pull requests that rebuilt this site.",
+    short: "How I use AI and keep the mistakes out",
+    question: "AI writes the code. Who catches the mistakes?",
+    line: "Agents, how I use AI without trusting it blindly.",
     details:
-      "Each layer is one real pull request, and a thicker layer changed more lines. Coding agents did much of the typing.",
+      "AI agents wrote much of the code for this site. Every change passes three gates before you see it: the code is checked, the page is tested in a real browser, and I look at it myself. These are real changes, and where each one ended.",
     points: [
       {
         title: "One change at a time",
-        text: "Every change gets its own pull request, so it can be read, tested and undone alone.",
+        text: "Each change stands alone. It can be read, tested and taken out without touching the rest.",
       },
       {
-        title: "Nothing ships on trust",
-        text: "Each one was built and opened in a browser before it was merged.",
+        title: "The agent checks itself first",
+        text: "It opens the page in a browser and tries it before I look. I spend my time on what a test can’t see.",
       },
       {
         title: "I decide what stays",
-        text: "Agents suggest and type. I choose the direction, and I throw a lot away.",
-      },
-    ],
-    images: [
-      {
-        src: "/images/stories/agents.webp",
-        width: 1726,
-        height: 600,
-        alt: "Six merged pull requests on GitHub, each with both checks passed",
-        caption: "Six of the twelve on GitHub, each with its checks passed.",
+        text: "This site was pink. Every test passed, and I still said no.",
       },
     ],
     source: {
@@ -138,7 +121,7 @@ export const STORIES: Story[] = [
     year: "2026",
     role: "Direction, review and final say",
     tags: ["Claude Code", "GitHub", "Playwright"],
-    steps: CHANGES.map((_, index) => `${index + 1} of ${CHANGES.length}`),
+    steps: CHANGES.map((change) => change.name),
     firstStep: 2,
   },
   {
@@ -152,7 +135,7 @@ export const STORIES: Story[] = [
     points: [
       {
         title: "It names the cause",
-        text: "The biggest thing on a page can wait for the server, a script, a request or an animation. First Look says which, and for how long.",
+        text: "The biggest thing on a page can wait for the server, a script, a request or an animation. First Look says which. On an earlier version of this site it was an animation.",
       },
       {
         title: "It checks the cause",
@@ -161,16 +144,6 @@ export const STORIES: Story[] = [
       {
         title: "Coding agents can use it",
         text: "An agent reads the report, changes the code, records again and reads the new numbers, while you watch.",
-      },
-    ],
-    images: [
-      {
-        src: "/images/stories/first-look.webp",
-        width: 1600,
-        height: 900,
-        alt: "First Look saying that an animation held this site back, above a timeline of the load",
-        caption:
-          "First Look on an earlier version of this site. The largest text waited for an animation and came in after 408 ms. Now it takes 56 ms on the same computer.",
       },
     ],
     source: {

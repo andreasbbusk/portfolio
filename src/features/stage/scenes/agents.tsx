@@ -1,59 +1,90 @@
-import { DEEP, Drawing, INK, PICKED } from "../drawing";
+import { cn } from "@/utils/cn";
+import { Drawing, INK, PICKED, shade } from "../drawing";
 import { CHANGES } from "../stories";
 import type { SceneProps } from ".";
 
-/** From light down to almost the ground itself. */
-const COLORS = ["#d7efe3", "#bfe3d3", "#a9d6c3", "#92c8b2", "#7cb9a1", "#67aa90", "#549a80", "#438970", "#347861", "#276752", "#1b5644", "#124739"];
+const GATES = [
+  { x: 400, name: "Code check" },
+  { x: 800, name: "Browser test" },
+  { x: 1200, name: "My own look" },
+];
+const START = -1200;
+const END = 2800;
+const MIDDLE = 690;
 
-/** Square roots keep the four-line change visible beside the 1,291-line one. */
-const LAYERS = (() => {
-  const weights = CHANGES.map((change) => Math.sqrt(change.lines));
-  const total = weights.reduce((sum, weight) => sum + weight, 0);
-  let top = 410;
-  return weights.map((weight) => {
-    const y = top;
-    top += 22 + (weight / total) * 150;
-    return { y, height: top - y };
-  });
-})();
+/** A change runs from the left until a gate stops it. */
+export function AgentsScene({ step }: SceneProps) {
+  const { title, stoppedBy } = CHANGES[step];
+  const end = GATES[stoppedBy]?.x ?? END;
+  const isLive = end === END;
 
-const FLOOR = LAYERS[LAYERS.length - 1].y + LAYERS[LAYERS.length - 1].height;
-
-const waveAt = (x: number, layer: number) => Math.sin(x / 260 + layer * 0.35) * 7;
-
-const layerPath = (y: number, layer: number) =>
-  `M0 ${(y + waveAt(0, layer)).toFixed(1)}` +
-  Array.from({ length: 16 }, (_, i) => (i + 1) * 100)
-    .map((x) => `L${x} ${(y + waveAt(x, layer)).toFixed(1)}`)
-    .join("") +
-  "V900H0Z";
-
-export function AgentsScene({ step, onStep }: SceneProps) {
-  const { y, height } = LAYERS[step];
   return (
-    <Drawing focus={790} zoom={0.72}>
-      {LAYERS.map((layer, index) => (
-        <path
-          key={layer.y}
-          d={layerPath(layer.y, index)}
-          fill={index === step ? PICKED : COLORS[index]}
-          onClick={() => onStep(index)}
-          onPointerEnter={() => onStep(index)}
-          className="cursor-pointer transition-[fill] duration-150"
-        />
-      ))}
-      {/* The ground, so the last layer ends too. */}
-      <path d={layerPath(FLOOR, LAYERS.length)} fill={DEEP} />
+    <Drawing focus={800} zoom={0.25} bottom={960}>
       <text
-        x={800}
-        y={y + height / 2 + 8 + waveAt(800, step)}
+        x={100}
+        y={452}
+        fill="#fff"
+        fontWeight={600}
+        letterSpacing={-1.5}
+        className="text-[52px] portrait:text-[76px]"
+      >
+        {title}
+      </text>
+      <rect x={START} y={MIDDLE - 55} width={END - START} height={110} fill={shade(16)} />
+      <rect
+        x={START}
+        y={MIDDLE - 55}
+        width={END - START}
+        height={110}
+        fill={PICKED}
+        className="transition-transform duration-500 ease-glide"
+        style={{
+          transformOrigin: `${START}px 0`,
+          transform: `scaleX(${(end - START) / (END - START)})`,
+        }}
+      />
+      {GATES.map(({ x, name }, index) => {
+        const isClosed = index === stoppedBy;
+        return (
+          <g key={name} fill="#fff">
+            {[-1, 1].map((side) => (
+              <rect
+                key={side}
+                x={x - 13}
+                y={side < 0 ? MIDDLE - 118 : MIDDLE}
+                width={26}
+                height={side < 0 ? 119 : 118}
+                className="transition-transform duration-300 ease-snap"
+                style={{ transform: `translateY(${isClosed ? 0 : side * 66}px)` }}
+              />
+            ))}
+            <text
+              x={x}
+              y={936}
+              textAnchor="middle"
+              fontWeight={600}
+              className={cn(
+                "text-[30px] transition-opacity duration-200 portrait:text-[52px]",
+                !isClosed && "opacity-65",
+              )}
+            >
+              {name}
+            </text>
+          </g>
+        );
+      })}
+      <text
+        x={1420}
+        y={MIDDLE + 16}
         textAnchor="middle"
         fill={INK}
-        fontSize={24}
         fontWeight={650}
-        className="pointer-events-none"
+        className={cn(
+          "text-[42px] transition-opacity duration-200 portrait:text-[60px]",
+          !isLive && "opacity-0",
+        )}
       >
-        {CHANGES[step].title}, {CHANGES[step].lines.toLocaleString("en")} lines
+        Live
       </text>
     </Drawing>
   );

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/utils/cn";
 import { DEEP, Drawing, PICKED } from "../drawing";
 import { WORLDS } from "../stories";
 import type { SceneProps } from ".";
@@ -46,10 +47,10 @@ const PLANETS: { color: string; marks: ReactNode; isRinged?: boolean }[] = [
   },
 ];
 
+const RING = <ellipse rx={320} ry={70} fill="none" stroke="#f7e3b8" strokeWidth={30} />;
+
 export function AtlasScene({ step }: SceneProps) {
   const world = WORLDS[step];
-  const planet = PLANETS[step];
-  const ring = <ellipse rx={320} ry={70} fill="none" stroke="#f7e3b8" strokeWidth={30} />;
 
   return (
     <Drawing focus={780} zoom={0.345}>
@@ -58,7 +59,7 @@ export function AtlasScene({ step }: SceneProps) {
         cy={SUN.y}
         r={SUN.radius}
         fill={PICKED}
-        className="transition-transform duration-500 ease-out motion-reduce:transition-none"
+        className="transition-transform duration-500 ease-glide"
         style={{
           transformOrigin: `${SUN.x}px ${SUN.y}px`,
           transform: `scale(${1 / world.distance})`,
@@ -77,27 +78,33 @@ export function AtlasScene({ step }: SceneProps) {
           </text>
         ))}
       </g>
-      <g key={world.name} transform={`translate(1150 625)${planet.isRinged ? " rotate(-16) scale(.78)" : ""}`}>
+      <g transform="translate(1150 625)">
         <clipPath id="planet">
           <circle r={210} />
         </clipPath>
-        <g className="animate-in duration-300 fade-in motion-reduce:animate-none">
-          {planet.isRinged && ring}
-          <g clipPath="url(#planet)">
-            <circle r={210} fill={planet.color} />
-            {planet.marks}
-            {/* The side that faces away from the Sun. */}
-            <path d="M40-230A340 340 0 0 1 40 230H230V-230Z" fill={DEEP} fillOpacity={0.35} />
+        <clipPath id="ring-front">
+          <rect x={-400} width={800} height={120} />
+        </clipPath>
+        {PLANETS.map(({ color, marks, isRinged }, index) => (
+          <g
+            key={color}
+            className={cn(
+              "transition-[opacity,scale] duration-300 ease-snap",
+              index !== step && "scale-[0.94] opacity-0",
+            )}
+          >
+            <g transform={isRinged ? "rotate(-16) scale(.78)" : undefined}>
+              {isRinged && RING}
+              <g clipPath="url(#planet)">
+                <circle r={210} fill={color} />
+                {marks}
+                {/* The side that faces away from the Sun. */}
+                <path d="M40-230A340 340 0 0 1 40 230H230V-230Z" fill={DEEP} fillOpacity={0.35} />
+              </g>
+              {isRinged && <g clipPath="url(#ring-front)">{RING}</g>}
+            </g>
           </g>
-          {planet.isRinged && (
-            <>
-              <clipPath id="ring-front">
-                <rect x={-400} width={800} height={120} />
-              </clipPath>
-              <g clipPath="url(#ring-front)">{ring}</g>
-            </>
-          )}
-        </g>
+        ))}
       </g>
     </Drawing>
   );

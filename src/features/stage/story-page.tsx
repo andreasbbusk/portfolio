@@ -1,7 +1,7 @@
 import { Card } from "./card";
 import { DetailPage } from "./detail-page";
 import { Picture } from "./picture";
-import { RULES } from "./scenes/rules";
+import { ROWS } from "./scenes/rows";
 import { STORIES, type StoryId } from "./stories";
 
 export function StoryPage({ id }: { id: StoryId }) {
@@ -20,11 +20,7 @@ export function StoryPage({ id }: { id: StoryId }) {
       ]}
       action={story.source}
       picture={<Picture id={id} />}
-      rows={
-        id === "engredo-hub"
-          ? story.points.map((point, row) => ({ ...point, drawing: RULES[row] }))
-          : story.points
-      }
+      rows={story.points.map((point, row) => ({ ...point, drawing: ROWS[id]?.[row] }))}
       images={story.images}
       isProject
       next={

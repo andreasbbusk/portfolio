@@ -6,7 +6,7 @@ import { ContactScene } from "./scenes/contact";
 export function Contact() {
   return (
     <section id="contact" data-place="contact" className="overflow-clip pt-[22svh] pb-[26svh]">
-      <div className="depth-text px-[4vw] max-sm:px-5">
+      <div className="px-[4vw] max-sm:px-5">
         <h2 className={HEADING}>Need both sides in one person?</h2>
         <p className="mt-8 max-w-[44ch] text-[clamp(1.15rem,1.6vw,1.6rem)] leading-snug tracking-[-0.01em] text-pretty">
           Write to me. If I’m slow to answer, I’m at the gym or cooking.
@@ -28,7 +28,7 @@ export function Contact() {
           ))}
         </div>
       </div>
-      <div className="depth-picture">
+      <div>
         <ContactScene />
       </div>
     </section>

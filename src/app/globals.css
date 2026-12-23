@@ -2,6 +2,22 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* The new pages: two grounds, one colour for what is picked, and two curves. */
+@theme {
+  --color-ground: #c8d2bf;
+  --color-deep: #18362c;
+  --color-pale: #cfe6cf;
+  --color-picked: #ecb84f;
+  --color-ink: #19211e;
+  /* For what arrives or answers. */
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
+  /* For what moves from one place to another. */
+  --ease-glide: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* A phone on its side. */
+@custom-variant short (@media (max-height: 500px));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -178,6 +194,26 @@
     background-color: color-mix(in oklab, var(--border) 85%, var(--foreground));
   }
 
+  html:has(.site-bar) {
+    /* Shows when the page is pulled past its ends. */
+    background-color: var(--color-ground);
+    -webkit-tap-highlight-color: transparent;
+
+    & ::selection {
+      background-color: var(--color-picked);
+      color: var(--color-ink);
+    }
+
+    & .bg-deep :focus-visible {
+      outline-color: var(--color-picked);
+    }
+
+    /* Text and controls grow with very wide screens, as the pictures do. */
+    @media (min-width: 1920px) {
+      font-size: max(100%, 0.8333vw);
+    }
+  }
+
   /* Dialog lock: keep scrollbar geometry stable, blend strip into backdrop */
   html.overflow-hidden {
     background-color: var(--dialog-backdrop);
@@ -243,72 +279,6 @@
 }
 
 /*
- * Depth. Text, pictures and cards move at different speeds while you scroll.
- * Browsers without scroll timelines show everything in place.
- */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .depth-card {
-      animation:
-        card-rise linear backwards,
-        card-sink linear forwards;
-      animation-timeline: view();
-      animation-range: entry, exit;
-    }
-
-    .depth-picture {
-      animation: picture-drift linear both;
-      animation-timeline: view();
-    }
-
-    .depth-text {
-      animation: text-rise linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-
-    .depth-hero {
-      animation: hero-sink linear forwards;
-      animation-timeline: scroll(root);
-      animation-range: 0 100svh;
-    }
-  }
-}
-
-@keyframes card-rise {
-  from {
-    transform: translateY(10svh) scale(0.86);
-  }
-}
-
-@keyframes card-sink {
-  to {
-    transform: translateY(8svh) scale(0.93);
-  }
-}
-
-@keyframes picture-drift {
-  from {
-    transform: translateY(9svh);
-  }
-  to {
-    transform: translateY(-5svh);
-  }
-}
-
-@keyframes text-rise {
-  from {
-    transform: translateY(12svh);
-  }
-}
-
-@keyframes hero-sink {
-  to {
-    transform: translateY(24svh);
-  }
-}
-
-/*
  * Page changes. A project's card and the top of its page share a name, so the
  * browser grows one into the other. The bar stays still on top.
  */
@@ -336,8 +306,13 @@
 }
 
 ::view-transition-group(.panel) {
-  animation-duration: 0.7s;
-  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-glide);
+}
+
+/* On the way back the card lands on the overview, not under it. */
+::view-transition-group(.panel-card) {
+  z-index: 1;
 }
 
 ::view-transition-image-pair(.panel) {
@@ -346,36 +321,49 @@
 
 ::view-transition-old(.panel),
 ::view-transition-new(.panel) {
-  animation-duration: 0.35s;
+  animation-duration: 0.25s;
 }
 
 ::view-transition-old(.page-out) {
-  animation: page-out 0.3s ease-in both;
+  animation: page-out 0.18s var(--ease-snap) both;
 }
 
 ::view-transition-new(.page-in) {
-  animation: page-in 0.6s 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: page-in 0.5s 0.12s var(--ease-snap) both;
 }
 
 @keyframes page-out {
   to {
     opacity: 0;
-    transform: translateY(-3svh);
+    transform: translateY(-2svh);
   }
 }
 
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(8svh);
+    transform: translateY(5svh);
   }
 }
 
+/* The pages still fade, but nothing moves. */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+  ::view-transition-group(*) {
+    animation: none;
+  }
+
+  ::view-transition-old(.page-out) {
+    animation: load-out 0.15s both;
+  }
+
+  ::view-transition-new(.page-in) {
+    animation: load-in 0.2s 0.1s both;
+  }
+}
+
+@keyframes load-out {
+  to {
+    opacity: 0;
   }
 }
 
