@@ -42,13 +42,16 @@ function measureBar(panel: HTMLElement | null) {
 /** Every place on the site, with a picture of the one that is highlighted. */
 export function Menu({ current }: { current: string }) {
   const [isOpen, setIsOpen] = useState(false);
+  /** Opened with ⌘K, which should feel quicker than a click. */
+  const [isQuick, setIsQuick] = useState(false);
   const scroll = useScrollController();
 
   return (
     <Dialog
       open={isOpen}
-      onOpenChange={(open) => {
+      onOpenChange={(open, { reason }) => {
         setIsOpen(open);
+        if (open) setIsQuick(reason === "shortcut");
         // Smooth scrolling would move the page behind the menu.
         if (open) scroll.stop();
         else scroll.start();
@@ -69,7 +72,11 @@ export function Menu({ current }: { current: string }) {
       />
       <DialogContent
         ref={measureBar}
-        className="fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 mx-auto w-[min(60rem,calc(100vw-1rem))] overflow-hidden rounded-3xl bg-white [font-family:var(--font-schibsted)] text-ink outline-none group/panel [clip-path:inset(0_round_1.5rem)] [transition:clip-path_420ms_var(--ease-glide),opacity_100ms_ease] data-ending-style:opacity-0 data-ending-style:[clip-path:var(--bar)] data-ending-style:[transition:clip-path_280ms_var(--ease-glide),opacity_60ms_ease_220ms] data-starting-style:opacity-0 data-starting-style:[clip-path:var(--bar)]"
+        // Everything about the morph follows this one duration. Closing takes two thirds of it.
+        className={cn(
+          "fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 mx-auto w-[min(60rem,calc(100vw-1rem))] overflow-hidden rounded-3xl bg-white [font-family:var(--font-schibsted)] text-ink outline-none group/panel [clip-path:inset(0_round_1.5rem)] [transition:clip-path_var(--open)_var(--ease-glide),opacity_100ms_ease] data-ending-style:opacity-0 data-ending-style:[clip-path:var(--bar)] data-ending-style:[transition:clip-path_calc(var(--open)*2/3)_var(--ease-glide),opacity_60ms_ease_calc(var(--open)*2/3-60ms)] data-starting-style:opacity-0 data-starting-style:[clip-path:var(--bar)]",
+          isQuick ? "[--open:250ms]" : "[--open:420ms]",
+        )}
       >
         <DialogTitle className="sr-only">Menu</DialogTitle>
         <Places
@@ -97,7 +104,7 @@ function Places({ current, onLeave }: { current: string; onLeave: () => void }) 
       onQueryChange={setQuery}
       value={highlighted}
       onValueChange={setHighlighted}
-      className="grid transition-opacity delay-160 duration-200 group-data-ending-style/panel:opacity-0 group-data-ending-style/panel:delay-0 group-data-ending-style/panel:duration-100 group-data-starting-style/panel:opacity-0 md:grid-cols-[1fr_1.05fr] [&_mark]:rounded-xs [&_mark]:bg-picked"
+      className="grid transition-opacity delay-[calc(var(--open)*0.38)] duration-[calc(var(--open)*0.48)] group-data-ending-style/panel:opacity-0 group-data-ending-style/panel:delay-0 group-data-ending-style/panel:duration-100 group-data-starting-style/panel:opacity-0 md:grid-cols-[1fr_1.05fr] [&_mark]:rounded-xs [&_mark]:bg-picked"
     >
       <div className="flex h-[min(40rem,calc(100svh-5rem))] min-w-0 flex-col">
         <div className="flex items-center gap-1 border-b border-ink/10 p-2">
