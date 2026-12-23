@@ -3,6 +3,7 @@ import { DetailPage } from "@/features/stage/detail-page";
 import { TimelineScene } from "@/features/stage/scenes/timeline";
 import { ABOUT_ROWS } from "@/features/stage/stories";
 import { PANEL } from "@/features/stage/styles";
+import { TextRows } from "@/features/stage/text-rows";
 
 export const metadata = pageMetadata({
   title: "About",
@@ -31,17 +32,9 @@ export default function AboutPage() {
         </h2>
         <TimelineScene />
       </div>
-      <dl className="px-[4vw] pt-[clamp(4rem,11svh,7rem)] max-sm:px-5">
-        {ABOUT_ROWS.map(({ title, text }) => (
-          <div
-            key={title}
-            className="grid gap-x-[4vw] gap-y-2 border-t-2 border-ink/15 py-7 md:grid-cols-[1fr_1.6fr]"
-          >
-            <dt className="text-2xl leading-tight font-semibold tracking-[-0.02em]">{title}</dt>
-            <dd className="max-w-[58ch] text-lg leading-normal text-pretty">{text}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="px-[4vw] pt-[clamp(4rem,11svh,7rem)] max-sm:px-5">
+        <TextRows rows={ABOUT_ROWS} />
+      </div>
     </DetailPage>
   );
 }

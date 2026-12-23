@@ -7,6 +7,10 @@ export const BUTTON = `inline-flex h-12 items-center rounded-xl bg-ink px-5 text
 export const HEADING =
   "text-[clamp(2.6rem,min(6vw,11svh),6.5rem)] leading-none font-semibold tracking-[-0.03em] text-balance";
 
+/** Opens a section further down a page. */
+export const TITLE =
+  "text-[clamp(2.25rem,min(4.2vw,9svh),4.5rem)] leading-[1.02] font-semibold tracking-[-0.03em] text-balance";
+
 export const LEAD =
   "mt-5 text-[clamp(1.125rem,1.55vw,1.5rem)] leading-[1.4] tracking-[-0.005em] text-pretty";
 

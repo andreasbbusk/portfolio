@@ -12,15 +12,17 @@ export type Story = {
   /** Opens the story's own page. */
   details: string;
   points: { title: string; text: string }[];
+  /** How it works or gets made, in order. */
+  steps: { title: string; text: string }[];
   /** Real pictures of the finished thing, shown on the story's own page. */
   images?: { src: string; width: number; height: number; alt: string; caption: string }[];
   source?: { label: string; href: string };
   year: string;
   role: string;
   tags: string[];
-  /** What the arrows in the bar step through, for stories that have them. */
-  steps?: string[];
-  firstStep: number;
+  /** What the picture's arrows go through, for pictures that have them. */
+  choices?: string[];
+  firstChoice: number;
 };
 
 /**
@@ -87,11 +89,33 @@ export const STORIES: Story[] = [
         text: "The app suggests the batch that expires first.",
       },
     ],
+    steps: [
+      {
+        title: "Goods arrive",
+        text: "Each delivery gets a batch number, a price and an expiry date. The price is locked, so a new exchange rate doesn’t change what the stock cost.",
+      },
+      {
+        title: "Something gets made",
+        text: "The app takes the raw materials out of stock and remembers which batches went into each product.",
+      },
+      {
+        title: "Goods are sent",
+        text: "Every shipment points back to its batches. That’s how the app knows who received what.",
+      },
+      {
+        title: "The month is closed",
+        text: "The app adds up what the stock is worth and locks the month.",
+      },
+      {
+        title: "The hard part",
+        text: "Paperwork is sometimes late. So the app lets stock go below zero for a while and shows a warning, but the month can’t be closed until the numbers add up.",
+      },
+    ],
     year: "2026 to now",
     role: "Web developer at Engredo ApS",
     tags: ["React", "TypeScript", "TanStack", "Postgres"],
-    steps: LOTS.map((lot) => lot.name),
-    firstStep: 1,
+    choices: LOTS.map((lot) => lot.name),
+    firstChoice: 1,
   },
   {
     id: "agents",
@@ -108,11 +132,33 @@ export const STORIES: Story[] = [
       },
       {
         title: "AI tests its own work",
-        text: "It opens the page in a browser and tries it before I look.",
+        text: "AI opens the page in a browser and tries it before I look.",
       },
       {
         title: "I have the final say",
         text: "This site used to be pink. It worked, but I didn’t like it.",
+      },
+    ],
+    steps: [
+      {
+        title: "I describe the result",
+        text: "I write what should change and why. For a new look, I ask for a few drafts and pick one.",
+      },
+      {
+        title: "AI builds it",
+        text: "It works in a separate copy of the code, so the live site isn’t touched.",
+      },
+      {
+        title: "The checks run",
+        text: "A code check looks for mistakes and unsafe packages. Then a browser opens the pages on several screen sizes and clicks through them.",
+      },
+      {
+        title: "I try it",
+        text: "I use the page myself and say what’s wrong. Then it goes round again, or it goes live.",
+      },
+      {
+        title: "What makes it work",
+        text: "A short file in the project says what AI has to know about it. It reads that file every time.",
       },
     ],
     source: {
@@ -122,8 +168,8 @@ export const STORIES: Story[] = [
     year: "2026",
     role: "Direction, review and final say",
     tags: ["Claude Code", "GitHub", "Playwright"],
-    steps: CHANGES.map((change) => change.name),
-    firstStep: 2,
+    choices: CHANGES.map((change) => change.name),
+    firstChoice: 2,
   },
   {
     id: "first-look",
@@ -147,6 +193,28 @@ export const STORIES: Story[] = [
         text: "It reads the result, changes the code and measures again.",
       },
     ],
+    steps: [
+      {
+        title: "Runs beside your app",
+        text: "You start it with one command. It opens a copy of the page and records it, whatever framework the page is built with.",
+      },
+      {
+        title: "One timeline",
+        text: "Requests, drawing, animations and things that jump are shown together, so you can see what waited for what.",
+      },
+      {
+        title: "The wait, taken apart",
+        text: "It splits the time until the largest text or image shows into server, code, requests and animation.",
+      },
+      {
+        title: "Safe to use",
+        text: "The copy can only read. Requests that would change data are stopped.",
+      },
+      {
+        title: "What’s missing",
+        text: "It isn’t on npm yet, and it works best in Chrome.",
+      },
+    ],
     source: {
       label: "See the code",
       href: "https://github.com/andreasbbusk/firstlook",
@@ -154,7 +222,7 @@ export const STORIES: Story[] = [
     year: "2026",
     role: "Idea, design and development",
     tags: ["React", "Node", "TypeScript"],
-    firstStep: 0,
+    firstChoice: 0,
   },
   {
     id: "atlas",
@@ -176,6 +244,24 @@ export const STORIES: Story[] = [
       {
         title: "Smooth on slower computers",
         text: "If the picture takes too long to draw, the resolution goes down.",
+      },
+    ],
+    steps: [
+      {
+        title: "The film waits for you",
+        text: "You never watch for more than about 40 seconds before there’s something to do. Cut the parachute, take a picture, bring the water back.",
+      },
+      {
+        title: "Real missions",
+        text: "It follows three real spacecraft: Venera 13, Perseverance and Cassini.",
+      },
+      {
+        title: "The hard part",
+        text: "Drawing every pixel of every picture is too slow. So it draws about half of them and fills in the rest from the pictures before.",
+      },
+      {
+        title: "What it needs",
+        text: "A browser with WebGPU. There is no simpler version for older browsers.",
       },
     ],
     images: [
@@ -215,13 +301,13 @@ export const STORIES: Story[] = [
     year: "2026",
     role: "Story, design and development",
     tags: ["WebGPU", "Vue", "TypeScript"],
-    steps: WORLDS.map((world) => world.name),
-    firstStep: 0,
+    choices: WORLDS.map((world) => world.name),
+    firstChoice: 0,
   },
 ];
 
 /** The rows on the About page. */
-export const ABOUT_ROWS = [
+export const ABOUT_ROWS: Story["steps"] = [
   {
     title: "Engredo ApS",
     text: "Web developer since March 2026. I build Engredo Hub, their system for stock, production and shipping.",

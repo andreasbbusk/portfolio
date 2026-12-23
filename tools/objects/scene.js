@@ -3,12 +3,12 @@
  * and render again. Runs in a browser with three@0.170, three-gpu-pathtracer@0.0.23,
  * three-mesh-bvh@0.7.8 and Schibsted Grotesk as "Sch".
  *
- * 1. shoot({ w: 2880, h: 1440, only: 0, t: { 0: 0.5 }, crop }) renders one frame of one object.
- *    t goes from 0 (at rest) to 1 (it has done its thing), in 14 frames. `left` and `width` in
- *    src/features/stage/objects.ts give the crop. Close-ups: { w: 2400, h: 1200, focus: 0 }.
+ * 1. shoot({ w: 2400, h: 1200, focus: 0, only: 0, crop: [1160, 24, 1080, 1140] }) renders one object
+ *    in the frame the site uses. `keep: "cap"` renders one moving part alone, `drop: ["cap"]` the rest.
+ *    The parts are named cap, stamp, hand, sector and planet. The planet is rendered at t: { 3: 0.5 }.
  * 2. The same call with only: -1 gives the empty table, and with mask: true the outline.
- * 3. Denoise (Open Image Denoise), take the table out so only object and shadow are left, and
- *    lay the 14 frames out seven to a row.
+ * 3. Denoise (Open Image Denoise), take the table out so only object and shadow are left, and trim.
+ *    What was left of each part goes in `box` in src/features/stage/objects.ts, which also moves them.
  */
 import * as T from "three";
 import {WebGLPathTracer,GradientEquirectTexture} from "three-gpu-pathtracer";
@@ -40,11 +40,11 @@ const OBJ={
  jar(o,t){const b=m(C.red,plastic);
   add(lathe([[0,.03],[.6,.03],...arc(.74,.1,.09,-90,0),[.83,1.62],...arc(.63,1.62,.2,0,72,14),[.52,1.86],[.5,1.88],[.5,2.02],[.44,2.02],[.44,1.5],[0,1.5]]),b,o);
   const g=new T.CylinderGeometry(.835,.835,1.16,128,1,true);add(g,m("#ffffff",{map:label,roughness:.62}),o,0,.88,0).rotation.y=-Math.PI/2+(window.face??.1);
-  const cap=new T.Group();const l=1-(1-t)**2;cap.position.set(.0,1.9+l*.42,0);cap.rotation.y=l*2.2;cap.rotation.z=-l*.1;o.add(cap);const w=m(C.light,{roughness:.5});
+  const cap=new T.Group();cap.name="cap";const l=1-(1-t)**2;cap.position.set(.0,1.9+l*.42,0);cap.rotation.y=l*2.2;cap.rotation.z=-l*.1;o.add(cap);const w=m(C.light,{roughness:.5});
   add(lathe([[0,.0],[.6,0],[.625,.025],[.625,.36],...arc(.575,.38,.05,0,90),[.5,.43],[.47,.415],[0,.415]]),w,cap);ribs(cap,.625,.19,.31,84,w,.022);
   const pills=[[.62,1.12,.35],[1.13,.86,-.75],[.16,1.42,-.18]];for(const[x,z,a]of pills){const c=new T.Group();c.position.set(x,.105,z);c.rotation.set(0,a,Math.PI/2);o.add(c);const s={roughness:.28};
    add(lathe([[0,-.3],...arc(0,-.2,.098,-90,0,10),[.098,.02],[0,.02]],48),m(C.light,s),c);add(lathe([[.098,-.05],[.105,-.045],...arc(0,.2,.105,0,90,10)],48),m(C.ochre,s),c)}},
- stamp(o,t){const s=new T.Group();
+ stamp(o,t){const s=new T.Group();s.name="stamp";
   // up, over to the paper, down, and back
   const k=(a,b)=>{const u=Math.min(1,Math.max(0,(t-a)/(b-a)));return u*u*(3-2*u)};const over=k(.08,.36)-k(.62,.95),up=k(0,.22)-k(.32,.46)+k(.54,.7)-k(.82,1);
   s.position.set(over*.3,up*.75+over*.02,over*1.42);s.rotation.y=-.42+over*.3;o.add(s);
@@ -55,15 +55,15 @@ const OBJ={
  watch(o,t){const f=new T.Group();f.position.set(0,1.0,0);f.rotation.x=-.2;o.add(f);const metal=m(C.dark,{roughness:.36});
   const body=add(lathe([[0,-.17],[.82,-.17],...arc(.86,-.07,.1,-90,0),...arc(.86,.1,.1,0,90),[.88,.19],[.86,.14],[0,.14]]),metal,f);body.rotation.x=Math.PI/2;
   add(new T.CircleGeometry(.865,128),m("#ffffff",{map:face,roughness:.7}),f,0,0,.15);
-  const a=(.33+t*.5)*Math.PI*2;const sh=new T.Shape();sh.moveTo(0,0);sh.absarc(0,0,.44,Math.PI/2,Math.PI/2-Math.min(a,6.28),true);sh.lineTo(0,0);add(new T.ShapeGeometry(sh,96),m(C.ochre,{roughness:.7}),f,0,0,.153);
-  const hand=new T.Group();hand.rotation.z=-a;hand.position.z=.185;f.add(hand);const hs=new T.Shape();hs.moveTo(-.028,-.17);hs.lineTo(.028,-.17);hs.lineTo(.011,.76);hs.lineTo(-.011,.76);hs.closePath();add(new T.ExtrudeGeometry(hs,{depth:.014,bevelEnabled:false}),m(C.red,{roughness:.5}),hand);
-  const hub=add(new T.CylinderGeometry(.058,.058,.05,48),m(C.red),f,0,0,.2);hub.rotation.x=Math.PI/2;
+  const a=(.33+t*.5)*Math.PI*2;const sh=new T.Shape();sh.moveTo(0,0);sh.absarc(0,0,.44,Math.PI/2,Math.PI/2-Math.min(Math.max(a,.01),6.28),true);sh.lineTo(0,0);add(new T.ShapeGeometry(sh,96),m(C.ochre,{roughness:.7}),f,0,0,.153).name="sector";
+  const hand=new T.Group();hand.name="hand";hand.rotation.z=-a;hand.position.z=.185;f.add(hand);const hs=new T.Shape();hs.moveTo(-.028,-.17);hs.lineTo(.028,-.17);hs.lineTo(.011,.76);hs.lineTo(-.011,.76);hs.closePath();add(new T.ExtrudeGeometry(hs,{depth:.014,bevelEnabled:false}),m(C.red,{roughness:.5}),hand);
+  const hub=add(new T.CylinderGeometry(.058,.058,.05,48),m(C.red),f,0,0,.2);hub.rotation.x=Math.PI/2;hub.name="hand";
   const press=Math.sin(Math.min(1,t*5)*Math.PI)*.05;add(new T.CylinderGeometry(.12,.15,.12,48),metal,f,0,1.0,.02);add(new T.CylinderGeometry(.075,.075,.2,32),m(C.steel,{metalness:1,roughness:.3}),f,0,1.1,.02);
   const cr=new T.Group();cr.position.set(0,1.24-press,.02);f.add(cr);add(lathe([[0,-.09],[.17,-.09],[.185,-.075],[.185,.07],[.165,.09],[0,.09]]),m(C.red,plastic),cr);ribs(cr,.185,0,.13,36,m(C.red,plastic),.018);
   const sd=new T.Group();sd.rotation.z=-.72;f.add(sd);add(new T.CylinderGeometry(.05,.05,.16,32),m(C.steel,{metalness:1,roughness:.3}),sd,0,1.02,.02);add(new T.CylinderGeometry(.085,.085,.1,40),metal,sd,0,1.12,.02);
   // a foot behind, so it doesn't balance on its edge
   add(new RoundedBoxGeometry(.7,.1,.7,4,.03),metal,o,0,.05,-.28)},
- planet(o,t){const e=t*t*(3-2*t);const tilt=new T.Group();tilt.position.y=1.38;tilt.rotation.set(.3-e*.05,0,-.36+e*.5);o.add(tilt);
+ planet(o,t){const e=t*t*(3-2*t);const tilt=new T.Group();tilt.name="planet";tilt.position.y=1.38;tilt.rotation.set(.3-e*.05,0,-.36+e*.5);o.add(tilt);
   add(new T.SphereGeometry(.78,128,96),m("#ffffff",{map:saturn,roughness:.55}),tilt);
   for(const[a,b,c]of[[.98,1.16,C.light],[1.175,1.25,C.steel],[1.29,1.48,C.red]])add(lathe([[a,-.012],[b,-.012],[b,.012],[a,.012],[a,-.012]],200),m(c,{roughness:.5}),tilt);
   const k=m(C.dark,{roughness:.36});add(lathe([[0,0],...arc(.5,.04,.04,-90,90),[.2,.11],[.09,.16],[.05,.28],[.045,.66],[0,.66]]),k,o)}
@@ -78,12 +78,12 @@ const X={wide:[[-4.35,0],[-1.55,0],[1.45,0],[4.3,0],null],tall:[[-1.25,-2.6],[1.
 
 let pt;
 /** Renders one picture and returns it as a data URL. */
-window.shoot=async({mask,w,h,n=60,view="wide",focus,only,t={},crop,k})=>{
+window.shoot=async({mask,keep,drop,w,h,n=60,view="wide",focus,only,t={},crop,k})=>{
  window.face=focus===undefined?.02:-.14;const s=new T.Scene();const env=new GradientEquirectTexture();env.topColor.set(0xffffff);env.bottomColor.set(0xdfe8ee);env.update();s.environment=env;s.environmentIntensity=.82;s.background=new T.Color(C.ground);
  const l=new T.RectAreaLight(0xffffff,34,3.2,3.2);l.position.set(-7,8.5,6.5);l.lookAt(0,.8,0);s.add(l);
  const pts=[[14,0]];for(let i=0;i<=40;i++){const a=i/40*Math.PI/2;pts.push([-7-3*Math.sin(a),3-3*Math.cos(a)])}pts.push([-10,30]);const v=[],ix=[];pts.forEach(([z,y],i)=>{v.push(-40,y,z,40,y,z);if(i)ix.push(2*i-2,2*i-1,2*i,2*i-1,2*i+1,2*i)});const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(v,3));g.setAttribute("uv",new T.Float32BufferAttribute(new Float32Array(v.length/3*2),2));g.setIndex(ix);g.computeVertexNormals();s.add(new T.Mesh(g,m(C.ground,{roughness:.95})));
  const P=focus!==undefined?NAMES.map((_,i)=>i===focus?[0,0]:null):X[view],K=focus===undefined&&view==="tall"?.78:1;
- NAMES.forEach((name,i)=>{if(!P[i]||(only!==undefined&&only!==i))return;const o=new T.Group();o.position.set(P[i][0],0,P[i][1]);o.scale.setScalar(K);OBJ[name](o,t[i]||0);s.add(o)});
+ NAMES.forEach((name,i)=>{if(!P[i]||(only!==undefined&&only!==i))return;const o=new T.Group();o.position.set(P[i][0],0,P[i][1]);o.scale.setScalar(K);OBJ[name](o,t[i]||0);if(keep==="hand")o.children[0].children.filter(c=>c.name!=="hand").forEach(c=>c.parent.remove(c)),o.children.slice(1).forEach(c=>o.remove(c));else if(keep)o.children.filter(c=>c.name!==keep).forEach(c=>o.remove(c));if(drop)[...o.children,...o.children.flatMap(c=>c.children)].filter(c=>drop.includes(c.name)).forEach(c=>c.parent.remove(c));s.add(o)});
  const cam=new T.PerspectiveCamera(24,w/h,.1,100);
  if(focus!==undefined){const right=w>h?1.55:0;cam.position.set(-right,2.9,w>h?9.6:11.5);cam.lookAt(-right,w>h?1.12:1.9,0)}else if(view==="tall"){cam.fov=30;cam.position.set(0,13,21);cam.lookAt(0,2.2,0)}else{cam.position.set(0,4.8,18.6);cam.lookAt(0,2.12,0)}
  if(crop)cam.setViewOffset(w,h,...crop);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);s.updateMatrixWorld(true);

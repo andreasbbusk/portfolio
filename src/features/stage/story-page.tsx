@@ -3,12 +3,13 @@ import { DetailPage } from "./detail-page";
 import { Picture } from "./picture";
 import { ROWS } from "./scenes/rows";
 import { STORIES, type StoryId } from "./stories";
-import { HEADING, PANEL } from "./styles";
+import { HEADING, PANEL, TITLE } from "./styles";
+import { TextRows } from "./text-rows";
 import { ThingLink } from "./thing";
 
 export function StoryPage({ id }: { id: StoryId }) {
   const index = STORIES.findIndex((story) => story.id === id);
-  const { name, line, details, year, role, tags, source, points, images } = STORIES[index];
+  const { name, line, details, year, role, tags, source, points, steps, images } = STORIES[index];
   const next = STORIES[(index + 1) % STORIES.length];
 
   return (
@@ -57,6 +58,12 @@ export function StoryPage({ id }: { id: StoryId }) {
           ))}
         </div>
       )}
+      <section className="px-[4vw] pt-[clamp(6rem,16svh,10rem)] max-sm:px-5">
+        <h2 className={`${TITLE} mb-[clamp(2rem,5svh,3.5rem)]`}>
+          {id === "agents" ? "How a change is made" : "How it works"}
+        </h2>
+        <TextRows rows={steps} />
+      </section>
       <div className="px-[4vw] pt-[clamp(6rem,16svh,10rem)] max-sm:px-5">
         <ThingLink
           id={next.id}
