@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 
 export const INK = "#19211e";
+/** The ground of every project. */
+export const DEEP = "#0b3b30";
 /** What is picked is always this yellow. */
 export const PICKED = "#ffd34d";
 

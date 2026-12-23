@@ -2,7 +2,8 @@ import type { CSSProperties } from "react";
 import { Drawing } from "../drawing";
 import { STORIES } from "../stories";
 
-export const OPENING_BACKGROUND = "#f5b5c5";
+const BACKGROUND = "#f5b5c5";
+const GREENS = ["#0b3b30", "#2c6b59", "#17493c", "#417f6c"];
 const COLUMNS = [130, 600, 1080];
 /** Each story's place, top to bottom, at each column. */
 const PLACES = [
@@ -25,7 +26,7 @@ const ribbonPath = (places: number[]) =>
     .join("") +
   "H2800";
 
-/** One ribbon per story, in that story's colour. */
+/** One ribbon per project, in the green of the projects. */
 export function OpeningScene() {
   return (
     <Drawing focus={1210} zoom={0.68}>
@@ -40,8 +41,8 @@ export function OpeningScene() {
         };
         return (
           <a key={story.id} href={`#${story.id}`} className="group outline-none">
-            <path {...line} stroke={OPENING_BACKGROUND} strokeWidth={82} />
-            <path {...line} stroke={story.background} strokeWidth={68} />
+            <path {...line} stroke={BACKGROUND} strokeWidth={82} />
+            <path {...line} stroke={GREENS[index]} strokeWidth={68} />
             <text
               x={1110}
               y={placeY(PLACES[index][2]) + 13}

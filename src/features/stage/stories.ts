@@ -3,6 +3,8 @@ export type StoryId = "engredo-hub" | "agents" | "first-look" | "atlas";
 export type Story = {
   id: StoryId;
   name: string;
+  /** A few words for the menu. */
+  short: string;
   question: string;
   /** One line under the question. */
   line: string;
@@ -15,7 +17,6 @@ export type Story = {
   year: string;
   role: string;
   tags: string[];
-  background: string;
   /** What the arrows in the bar step through, for stories that have them. */
   steps?: string[];
   firstStep: number;
@@ -74,6 +75,7 @@ export const STORIES: Story[] = [
   {
     id: "engredo-hub",
     name: "Engredo Hub",
+    short: "Stock, production and shipping in one app",
     question: "One bad batch. Who received it?",
     line: "Engredo Hub, the app I’ve put the most work into.",
     details:
@@ -93,15 +95,15 @@ export const STORIES: Story[] = [
       },
     ],
     year: "2026 to now",
-    role: "Web developer at Engredo A/S",
+    role: "Web developer at Engredo ApS",
     tags: ["React", "TypeScript", "TanStack", "Postgres"],
-    background: "#0b3b30",
     steps: LOTS.map((lot) => lot.name),
     firstStep: 1,
   },
   {
     id: "agents",
     name: "Agents",
+    short: "How I build with coding agents",
     question: "Agents write code with me. Checks decide if it ships.",
     line: "Twelve pull requests that rebuilt this site.",
     details:
@@ -120,6 +122,15 @@ export const STORIES: Story[] = [
         text: "Agents suggest and type. I choose the direction, and I throw a lot away.",
       },
     ],
+    images: [
+      {
+        src: "/images/stories/agents.webp",
+        width: 1726,
+        height: 600,
+        alt: "Six merged pull requests on GitHub, each with both checks passed",
+        caption: "Six of the twelve on GitHub, each with its checks passed.",
+      },
+    ],
     source: {
       label: "See the pull requests",
       href: "https://github.com/andreasbbusk/portfolio/pulls?q=is%3Apr+is%3Amerged",
@@ -127,13 +138,13 @@ export const STORIES: Story[] = [
     year: "2026",
     role: "Direction, review and final say",
     tags: ["Claude Code", "GitHub", "Playwright"],
-    background: "#2a1420",
     steps: CHANGES.map((_, index) => `${index + 1} of ${CHANGES.length}`),
     firstStep: 2,
   },
   {
     id: "first-look",
     name: "First Look",
+    short: "Shows what a page was waiting for",
     question: "Why does this page feel slow?",
     line: "First Look, a tool that shows what a page was waiting for.",
     details:
@@ -169,12 +180,12 @@ export const STORIES: Story[] = [
     year: "2026",
     role: "Idea, design and development",
     tags: ["React", "Node", "TypeScript"],
-    background: "#c63a1e",
     firstStep: 0,
   },
   {
     id: "atlas",
     name: "Atlas",
+    short: "An interactive film in the browser",
     question: "Why did Earth keep its oceans?",
     line: "Atlas, an interactive film set on Venus, Mars and Saturn.",
     details:
@@ -230,13 +241,30 @@ export const STORIES: Story[] = [
     year: "2026",
     role: "Story, design and development",
     tags: ["WebGPU", "Vue", "TypeScript"],
-    background: "#1b2a6b",
     steps: WORLDS.map((world) => world.name),
     firstStep: 0,
   },
 ];
 
-export const CONTACT_SECTION = {
-  heading: "Need both sides in one person?",
-  background: "#ffc93d",
-};
+/** The rows on the About page. */
+export const ABOUT_ROWS = [
+  {
+    title: "Engredo ApS",
+    text: "Web developer since March 2026. I build Engredo Hub, their system for stock, production and shipping.",
+  },
+  {
+    title: "Web Development",
+    text: "Bachelor’s degree from Business Academy Aarhus, August 2025 to January 2027.",
+  },
+  {
+    title: "Multimedia Design",
+    text: "Business Academy Aarhus, August 2023 to June 2025. Interface design, interaction and frontend.",
+  },
+  {
+    title: "What I work with",
+    text: "React, Next.js, TypeScript and Tailwind CSS for interfaces. Postgres, Prisma, tRPC and TanStack Query for data. WebGPU, Three.js and Motion for graphics. Playwright and Claude Code to build and check it.",
+  },
+];
+
+/** The id of a row on its page, so the menu can link to it. */
+export const rowId = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");

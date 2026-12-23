@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Drawing, PICKED } from "../drawing";
+import { DEEP, Drawing, PICKED } from "../drawing";
 import { WORLDS } from "../stories";
 import type { SceneProps } from ".";
 
@@ -87,7 +87,7 @@ export function AtlasScene({ step }: SceneProps) {
             <circle r={210} fill={planet.color} />
             {planet.marks}
             {/* The side that faces away from the Sun. */}
-            <path d="M40-230A340 340 0 0 1 40 230H230V-230Z" fill="#1b2a6b" fillOpacity={0.3} />
+            <path d="M40-230A340 340 0 0 1 40 230H230V-230Z" fill={DEEP} fillOpacity={0.35} />
           </g>
           {planet.isRinged && (
             <>

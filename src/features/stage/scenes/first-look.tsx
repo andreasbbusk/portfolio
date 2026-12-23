@@ -77,7 +77,7 @@ export function FirstLookScene({ step }: SceneProps) {
                     width={330}
                     height={290}
                     rx={10}
-                    fill={["#f2c14e", "#2f6f8f", "#f0b9a6"][index]}
+                    fill={["#ffd34d", "#8fd0b5", "#f5b5c5"][index]}
                   />
                   <g transform="translate(0 28)">{LOAVES[index]}</g>
                 </g>

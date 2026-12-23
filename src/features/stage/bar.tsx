@@ -1,205 +1,134 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Collapsible, CollapsiblePanel } from "@ui-sdk/react/collapsible";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { Logo } from "@/components/icons/logo";
-import { Button } from "@/components/ui/button";
-import { CONTACT_LINKS } from "@/features/contact/content";
+import { useScrollController } from "@/features/loader/scroll-controller";
 import { cn } from "@/utils/cn";
-import { STORIES, type Story } from "./stories";
+import { Menu } from "./menu";
+import { STORIES } from "./stories";
 
-type BarProps = {
-  /** The section or page on screen: a story, "start", "about" or "contact". */
-  current: string;
-  /** The story whose picture the bar controls. */
-  story?: Story;
-  step?: number;
-  onStep?: (step: number) => void;
-};
-
-const BAR_LINK =
-  "flex h-11 items-center rounded-xl px-4 text-[15px] font-semibold transition-colors hover:bg-[#19211e]/6";
-
-const DESTINATIONS = [
-  { id: "start", name: "Start", href: "/#start" },
-  ...STORIES.map(({ id, name }) => ({ id, name, href: `/${id}` })),
-  { id: "about", name: "About", href: "/about" },
-  { id: "contact", name: "Contact", href: "/#contact" },
-];
-
-/** Shown whenever no picture needs the bar. */
-const SECTIONS = [
-  { id: "work", name: "Work", href: `/#${STORIES[0].id}` },
-  { id: "about", name: "About", href: "/about" },
-  { id: "contact", name: "Contact", href: "/#contact" },
-];
-
-/**
- * One bar for the whole page. It holds the one control the section behind it
- * needs, and the logo opens the menu.
- */
-export function Bar({ current, story, step = 0, onStep }: BarProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const barRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+/** The place across the middle of the screen: a story's id, "start", "about" or "contact". */
+function usePlace(pathname: string) {
+  const [seen, setSeen] = useState({ pathname: "", place: "" });
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setIsOpen(true);
-        menuButtonRef.current?.focus();
-      }
-      if (event.key === "Escape") setIsOpen(false);
+    const places = [...document.querySelectorAll<HTMLElement>("[data-place]")];
+    const update = () => {
+      // Measured, not read from the entries: a resize reports only what changed.
+      const middle = window.innerHeight / 2;
+      const element = places.findLast((item) => item.getBoundingClientRect().top <= middle);
+      if (element) setSeen({ pathname, place: element.dataset.place! });
     };
-    const onPointerDown = (event: PointerEvent) => {
-      if (!barRef.current?.contains(event.target as Node)) setIsOpen(false);
+    const observer = new IntersectionObserver(update, { rootMargin: "-50% 0px" });
+    for (const place of places) observer.observe(place);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  return seen.pathname === pathname ? seen.place : pathname.slice(1) || "start";
+}
+
+/** Links to a section of the page that is open glide there with the same weight as the wheel. */
+function useGlidingLinks() {
+  const { scrollTo, start } = useScrollController();
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const href = (event.target as Element).closest("a")?.getAttribute("href");
+      if (!href) return;
+      const url = new URL(href, location.href);
+      const target =
+        url.origin === location.origin &&
+        url.pathname === location.pathname &&
+        document.getElementById(url.hash.slice(1) || "start");
+      if (!target) return;
+      // Leaving the menu starts scrolling again, which would cut this glide short.
+      start();
+      if (!scrollTo(target, { force: true, duration: 1.4 })) return;
+      event.preventDefault();
+      target.focus({ preventScroll: true });
+      if (url.href !== location.href) history.pushState(null, "", url);
     };
-    window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("pointerdown", onPointerDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("pointerdown", onPointerDown);
-    };
-  }, []);
+    // Before the links' own handlers, which would jump.
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
+  }, [scrollTo, start]);
+}
+
+/** Says where you are and takes you elsewhere. It looks the same on every page. */
+export function Bar() {
+  const pathname = usePathname();
+  const place = usePlace(pathname);
+  useGlidingLinks();
+  const story = STORIES.find(({ id }) => id === place);
+  const isInside = story && pathname !== "/";
 
   return (
-    <Collapsible
-      ref={barRef}
-      open={isOpen}
-      onOpenChange={setIsOpen}
-      className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-30 w-[340px] max-w-[calc(100vw-1.5rem)] -translate-x-1/2 overflow-hidden rounded-2xl bg-white text-[#19211e] shadow-[0_8px_36px_#0004]"
+    <nav
+      aria-label="Main"
+      className="site-bar fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-30 flex h-14 w-max max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-0.5 rounded-2xl bg-white p-1.5 [font-family:var(--font-schibsted)] text-[15px] font-semibold text-[#19211e] shadow-[0_8px_36px_#0004]"
     >
-      <CollapsiblePanel
-        id="bar-panel"
-        className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:h-0 data-starting-style:h-0"
+      <Link
+        href="/"
+        aria-label="Front page"
+        className="grid size-11 shrink-0 place-items-center rounded-xl transition-colors hover:bg-[#19211e]/6"
       >
-        <MenuList current={current} onPick={() => setIsOpen(false)} />
-      </CollapsiblePanel>
-      <div className="flex h-14 items-center gap-1 p-1.5">
-        <Button
-          ref={menuButtonRef}
-          variant="ghost"
-          aria-label="Menu"
-          aria-expanded={isOpen}
-          aria-controls="bar-panel"
-          onClick={() => setIsOpen(!isOpen)}
-          className="size-11 rounded-xl p-0"
-        >
-          <Logo className="size-5" />
-        </Button>
-        <div
-          key={story?.id ?? "links"}
-          className="flex min-w-0 flex-1 animate-in items-center gap-1 fade-in duration-300 motion-reduce:animate-none"
-        >
-          {story && onStep ? (
-            <StoryControl story={story} step={step} onStep={onStep} />
-          ) : !STORIES.some(({ id }) => id === current) ? (
-            SECTIONS.map(({ id, name, href }) => (
-              <Link
-                key={id}
-                href={href}
-                aria-current={id === current ? "location" : undefined}
-                className={cn(BAR_LINK, "flex-1 justify-center aria-[current]:bg-[#19211e]/8")}
-              >
-                {name}
-              </Link>
-            ))
-          ) : (
-            <Link href={`/#${current}`} className={cn(BAR_LINK, "ml-auto")}>
-              Back to all work
-            </Link>
+        <Logo className="size-5" />
+      </Link>
+      {/* From inside a project, Work goes back to that project's card. */}
+      <Tab href={isInside ? `/#${story.id}` : "/#work"} isCurrent={Boolean(story)} isProject>
+        <span className={cn(story && "max-sm:sr-only")}>Work</span>
+        <span
+          className={cn(
+            "grid transition-[grid-template-columns] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            story ? "grid-cols-[1fr]" : "grid-cols-[0fr]",
           )}
-        </div>
-      </div>
-    </Collapsible>
-  );
-}
-
-function StoryControl({
-  story: { steps },
-  step,
-  onStep,
-}: {
-  story: Story;
-  step: number;
-  onStep: (step: number) => void;
-}) {
-  if (!steps) {
-    return (
-      <Button
-        variant="ghost"
-        aria-pressed={step === 1}
-        onClick={() => onStep(1 - step)}
-        className="ml-auto h-11 rounded-xl px-4 text-[15px] font-semibold aria-pressed:bg-[#19211e] aria-pressed:text-white"
-      >
-        Slow the server
-      </Button>
-    );
-  }
-  return (
-    <>
-      <Button
-        variant="ghost"
-        aria-label="Previous"
-        onClick={() => onStep((step + steps.length - 1) % steps.length)}
-        className="size-11 rounded-xl p-0"
-      >
-        <ChevronLeft className="size-5" aria-hidden />
-      </Button>
-      <p
-        aria-live="polite"
-        className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold"
-      >
-        {steps[step]}
-      </p>
-      <Button
-        variant="ghost"
-        aria-label="Next"
-        onClick={() => onStep((step + 1) % steps.length)}
-        className="size-11 rounded-xl p-0"
-      >
-        <ChevronRight className="size-5" aria-hidden />
-      </Button>
-    </>
-  );
-}
-
-function MenuList({
-  current,
-  onPick,
-}: {
-  current: string;
-  onPick: () => void;
-}) {
-  return (
-    <nav aria-label="Main" className="p-1.5">
-      {DESTINATIONS.map(({ id, name, href }) => (
-        <Link
-          key={id}
-          href={href}
-          onClick={onPick}
-          aria-current={id === current ? "location" : undefined}
-          className="block rounded-xl px-4 py-2.5 text-lg font-semibold tracking-tight transition-colors hover:bg-[#19211e]/6 aria-[current]:text-[#c63a1e]"
         >
-          {name}
-        </Link>
-      ))}
-      <p className="mt-1 flex gap-4 border-t border-[#19211e]/10 px-4 pt-3 pb-1 text-[15px]">
-        {CONTACT_LINKS.map(({ label, href }) => (
-          <a
-            key={label}
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-1.5 underline-offset-4 hover:underline"
-          >
-            {label}
-          </a>
-        ))}
-      </p>
+          <span className="overflow-hidden whitespace-nowrap">
+            {story && (
+              <span key={story.id} className="block animate-in duration-300 fade-in sm:pl-2 sm:text-[#ffd34d]">
+                {story.name}
+              </span>
+            )}
+          </span>
+        </span>
+      </Tab>
+      <Tab href="/about" isCurrent={place === "about"}>
+        About
+      </Tab>
+      <Tab href="#contact" isCurrent={place === "contact"}>
+        Contact
+      </Tab>
+      <Menu key={pathname} current={place} />
     </nav>
+  );
+}
+
+function Tab({
+  href,
+  isCurrent,
+  isProject,
+  children,
+}: {
+  href: string;
+  isCurrent: boolean;
+  isProject?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <Link
+      href={href}
+      aria-current={isCurrent ? "location" : undefined}
+      className={cn(
+        "flex h-11 items-center rounded-xl px-3 transition-colors duration-300 sm:px-4",
+        !isCurrent && "hover:bg-[#19211e]/6",
+        isCurrent && (isProject ? "bg-[#0b3b30] text-white" : "bg-[#f5b5c5]"),
+      )}
+    >
+      {children}
+    </Link>
   );
 }

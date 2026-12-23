@@ -1,8 +1,7 @@
-import { Drawing, INK, PICKED } from "../drawing";
-import { DELIVERIES, LOTS, PRODUCTS, STORIES } from "../stories";
+import { DEEP, Drawing, INK, PICKED } from "../drawing";
+import { DELIVERIES, LOTS, PRODUCTS } from "../stories";
 import type { SceneProps } from ".";
 
-const BACKGROUND = STORIES[0].background;
 const WIDTH = 37;
 const GREENS = ["#a9dcc6", "#5fae93", "#d7efe3", "#74bda3", "#8fd0b5"];
 const LOT_X = 270;
@@ -68,7 +67,7 @@ export function EngredoScene({ step, onStep }: SceneProps) {
               onClick={lot === undefined ? undefined : () => onStep(lot)}
               className={lot === undefined ? undefined : "cursor-pointer"}
             >
-              <path d={path} stroke={BACKGROUND} strokeWidth={WIDTH + 9} />
+              <path d={path} stroke={DEEP} strokeWidth={WIDTH + 9} />
               <path d={path} stroke={isLit ? PICKED : color} strokeWidth={WIDTH} />
             </g>
           )),

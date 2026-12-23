@@ -23,9 +23,5 @@ export async function generateMetadata(props: Props) {
 
 export default async function Page(props: Props) {
   const { id } = await findStory(props);
-  return (
-    <main id="main-content" tabIndex={-1} className="outline-none">
-      <StoryPage id={id} />
-    </main>
-  );
+  return <StoryPage id={id} />;
 }

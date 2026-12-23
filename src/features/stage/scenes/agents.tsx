@@ -1,8 +1,9 @@
-import { Drawing, INK, PICKED } from "../drawing";
+import { DEEP, Drawing, INK, PICKED } from "../drawing";
 import { CHANGES } from "../stories";
 import type { SceneProps } from ".";
 
-const COLORS = ["#f4b942", "#e8743b", "#c7402d", "#8e2f4f", "#5a2f6d", "#f7d9b0", "#35548f", "#2f7f9e", "#58ab9a", "#a8cf8e", "#e9e2b2", "#f09a5b"];
+/** From light down to almost the ground itself. */
+const COLORS = ["#d7efe3", "#bfe3d3", "#a9d6c3", "#92c8b2", "#7cb9a1", "#67aa90", "#549a80", "#438970", "#347861", "#276752", "#1b5644", "#124739"];
 
 /** Square roots keep the four-line change visible beside the 1,291-line one. */
 const LAYERS = (() => {
@@ -16,6 +17,8 @@ const LAYERS = (() => {
   });
 })();
 
+const FLOOR = LAYERS[LAYERS.length - 1].y + LAYERS[LAYERS.length - 1].height;
+
 const waveAt = (x: number, layer: number) => Math.sin(x / 260 + layer * 0.35) * 7;
 
 const layerPath = (y: number, layer: number) =>
@@ -23,7 +26,7 @@ const layerPath = (y: number, layer: number) =>
   Array.from({ length: 16 }, (_, i) => (i + 1) * 100)
     .map((x) => `L${x} ${(y + waveAt(x, layer)).toFixed(1)}`)
     .join("") +
-  "V1300H0Z";
+  "V900H0Z";
 
 export function AgentsScene({ step, onStep }: SceneProps) {
   const { y, height } = LAYERS[step];
@@ -39,6 +42,8 @@ export function AgentsScene({ step, onStep }: SceneProps) {
           className="cursor-pointer transition-[fill] duration-150"
         />
       ))}
+      {/* The ground, so the last layer ends too. */}
+      <path d={layerPath(FLOOR, LAYERS.length)} fill={DEEP} />
       <text
         x={800}
         y={y + height / 2 + 8 + waveAt(800, step)}

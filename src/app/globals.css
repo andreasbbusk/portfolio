@@ -242,9 +242,141 @@
   }
 }
 
-/* Home: the bar and the ribbons link to sections. */
-html:has([data-stage]) {
-  scroll-behavior: smooth;
+/*
+ * Depth. Text, pictures and cards move at different speeds while you scroll.
+ * Browsers without scroll timelines show everything in place.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .depth-card {
+      animation:
+        card-rise linear backwards,
+        card-sink linear forwards;
+      animation-timeline: view();
+      animation-range: entry, exit;
+    }
+
+    .depth-picture {
+      animation: picture-drift linear both;
+      animation-timeline: view();
+    }
+
+    .depth-text {
+      animation: text-rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .depth-hero {
+      animation: hero-sink linear forwards;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes card-rise {
+  from {
+    transform: translateY(10svh) scale(0.86);
+  }
+}
+
+@keyframes card-sink {
+  to {
+    transform: translateY(8svh) scale(0.93);
+  }
+}
+
+@keyframes picture-drift {
+  from {
+    transform: translateY(9svh);
+  }
+  to {
+    transform: translateY(-5svh);
+  }
+}
+
+@keyframes text-rise {
+  from {
+    transform: translateY(12svh);
+  }
+}
+
+@keyframes hero-sink {
+  to {
+    transform: translateY(24svh);
+  }
+}
+
+/*
+ * Page changes. A project's card and the top of its page share a name, so the
+ * browser grows one into the other. The bar stays still on top.
+ */
+.site-bar {
+  view-transition-name: site-bar;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-bar) {
+  z-index: 10;
+}
+
+::view-transition-group(site-bar),
+::view-transition-new(site-bar),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(site-bar),
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-group(.panel) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+::view-transition-image-pair(.panel) {
+  overflow: clip;
+}
+
+::view-transition-old(.panel),
+::view-transition-new(.panel) {
+  animation-duration: 0.35s;
+}
+
+::view-transition-old(.page-out) {
+  animation: page-out 0.3s ease-in both;
+}
+
+::view-transition-new(.page-in) {
+  animation: page-in 0.6s 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-3svh);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 @keyframes draw {
