@@ -43,11 +43,13 @@ src/
   features/           # One folder per page section, plus navigation and loader
   utils/              # Small helpers
   config/             # App config
+tools/                # Not shipped: the source of the 3D objects
 ```
 
 ## Notes
 
 - `components/ui/` is for global reusable primitives/components.
 - `features/*/components/` is for feature-specific pieces only.
-- `/about` and `/contact` are intentionally homepage sections, not routes.
+- The front page is a table with one object per project. Contact ends every page.
+- The objects are rendered pictures in `public/images/objects`. Their 3D source is `tools/objects/scene.js`.
 - Absolute imports use the `@/` alias mapped to `src/`.
