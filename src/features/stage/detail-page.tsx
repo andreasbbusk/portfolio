@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ViewTransition, type ReactNode } from "react";
 import { cn } from "@/utils/cn";
-import { rowId, type Story } from "./stories";
+import type { Story } from "./stories";
 import { BUTTON } from "./styles";
 
 type DetailPageProps = {
@@ -77,15 +77,14 @@ export function DetailPage({
                 </a>
               )}
             </header>
-            <div id="picture" className="relative scroll-mt-[16svh]">
+            <div id="picture" className="relative">
               {picture}
             </div>
             <div className="px-[4vw] pt-[20svh] max-sm:px-5">
               {rows.map(({ title, text, drawing }) => (
                 <section
                   key={title}
-                  id={rowId(title)}
-                  className="grid scroll-mt-[12svh] items-center gap-x-[4vw] gap-y-8 border-t border-current/20 py-[7svh] md:grid-cols-2"
+                  className="grid items-center gap-x-[4vw] gap-y-8 border-t border-current/20 py-[7svh] md:grid-cols-2"
                 >
                   {drawing ? (
                     <>
@@ -104,7 +103,7 @@ export function DetailPage({
                 </section>
               ))}
               {images && (
-                <div id="pictures" className="grid scroll-mt-[8svh] gap-y-[14svh] pt-[12svh]">
+                <div className="grid gap-y-[14svh] pt-[12svh]">
                   {images.map(({ caption, alt, ...image }) => (
                     <figure key={image.src}>
                       <Image

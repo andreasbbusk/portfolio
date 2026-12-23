@@ -239,6 +239,3 @@ export const ABOUT_ROWS = [
     text: "React, Next.js, TypeScript and Tailwind CSS for interfaces. Postgres, Prisma, tRPC and TanStack Query for data. WebGPU, Three.js and Motion for graphics. Playwright and Claude Code to build and check it.",
   },
 ];
-
-/** The id of a row on its page, so the menu can link to it. */
-export const rowId = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, "-");
