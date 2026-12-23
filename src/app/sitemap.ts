@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: siteUrl },
+    { url: `${siteUrl}/about` },
     ...STORIES.map(({ id }) => ({ url: `${siteUrl}/${id}` })),
     ...getAllCaseStudySlugs().map((slug) => ({
       url: `${siteUrl}/works/${slug}`,

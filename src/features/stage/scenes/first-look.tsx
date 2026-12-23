@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useInView } from "motion/react";
+import { useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/utils/cn";
 import { Drawing, INK, PICKED } from "../drawing";
 import type { SceneProps } from ".";
@@ -13,7 +14,7 @@ const BREADS = [
   { x: 950, at: 1.7 },
 ];
 
-/** Fades its children in, with a time tag, when the replay reaches `at`. The replay waits until the story is on screen. */
+/** Fades its children in, with a time tag, when the replay reaches `at`. The replay waits until the picture is on screen. */
 function Appears({
   at,
   tag,
@@ -45,41 +46,47 @@ function Appears({
   );
 }
 
-export function FirstLookScene({ step, isActive }: SceneProps) {
+export function FirstLookScene({ step }: SceneProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const isActive = useInView(ref, { amount: 0.4 });
   return (
-    <Drawing focus={525} zoom={0.55}>
-      <rect x={190} y={430} width={1220} height={900} rx={14} fill="#fff" />
-      <g key={`${step}-${isActive}`} fill="#2a1712">
-        <Appears at={0.2} tag={{ x: 510, y: 453 }} isActive={isActive}>
-          <text x={240} y={482} fontSize={24} fontWeight={700}>
-            Rundstykker
-          </text>
-        </Appears>
-        <Appears at={1.3} tag={{ x: 1280, y: 558 }} isActive={isActive}>
-          <text x={240} y={600} fontSize={78} fontWeight={640} letterSpacing={-3}>
-            Baked at five, gone by nine
-          </text>
-        </Appears>
-        {BREADS.map((bread, index) => (
-          <Appears
-            key={bread.x}
-            at={bread.at + step * SLOWER}
-            tag={{ x: bread.x + 314, y: 676 }}
-            isActive={isActive}
-          >
-            <g transform={`translate(${bread.x} 660)`}>
-              <rect
-                width={330}
-                height={420}
-                rx={10}
-                fill={["#f2c14e", "#2f6f8f", "#f0b9a6"][index]}
-              />
-              {LOAVES[index]}
-            </g>
-          </Appears>
-        ))}
-      </g>
-    </Drawing>
+    <div ref={ref}>
+      <Drawing focus={525} zoom={0.55} bottom={1000}>
+        <g transform="translate(40 0)">
+          <rect x={190} y={400} width={1140} height={600} rx={14} fill="#fff" />
+          <g key={`${step}-${isActive}`} fill="#2a1712">
+            <Appears at={0.2} tag={{ x: 510, y: 453 }} isActive={isActive}>
+              <text x={240} y={482} fontSize={24} fontWeight={700}>
+                Rundstykker
+              </text>
+            </Appears>
+            <Appears at={1.3} tag={{ x: 1280, y: 558 }} isActive={isActive}>
+              <text x={240} y={600} fontSize={78} fontWeight={640} letterSpacing={-3}>
+                Baked at five, gone by nine
+              </text>
+            </Appears>
+            {BREADS.map((bread, index) => (
+              <Appears
+                key={bread.x}
+                at={bread.at + step * SLOWER}
+                tag={{ x: bread.x + 314, y: 676 }}
+                isActive={isActive}
+              >
+                <g transform={`translate(${bread.x} 660)`}>
+                  <rect
+                    width={330}
+                    height={290}
+                    rx={10}
+                    fill={["#f2c14e", "#2f6f8f", "#f0b9a6"][index]}
+                  />
+                  <g transform="translate(0 28)">{LOAVES[index]}</g>
+                </g>
+              </Appears>
+            ))}
+          </g>
+        </g>
+      </Drawing>
+    </div>
   );
 }
 

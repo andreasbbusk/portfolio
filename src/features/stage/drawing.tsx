@@ -5,25 +5,25 @@ export const INK = "#19211e";
 export const PICKED = "#ffd34d";
 
 /**
- * Every picture is drawn in the same 1600 x 900 space, with the top 400 kept
- * clear for text. Upright screens show it at `zoom`, as measured on a 390 x 780 phone,
- * with `focus` (an x value) in the middle.
+ * Every picture is 1600 wide and starts at y 400. Upright screens show it at
+ * `zoom`, as measured on a phone 390 wide, with `focus` (an x value) in the middle.
  */
 export function Drawing({
   children,
   focus,
   zoom,
+  bottom = 900,
 }: {
   children: ReactNode;
   focus: number;
   zoom: number;
+  bottom?: number;
 }) {
   return (
     <svg
-      viewBox="0 0 1600 900"
-      preserveAspectRatio="xMidYMax slice"
+      viewBox={`0 400 1600 ${bottom - 400}`}
       style={{ "--focus": focus, "--zoom": zoom } as CSSProperties}
-      className="absolute inset-0 size-full portrait:inset-auto portrait:bottom-24 portrait:[--unit:calc(var(--zoom)*min(100vw,50svh)/390)] portrait:left-[calc(50%-var(--focus)*var(--unit))] portrait:h-auto portrait:w-[calc(1600*var(--unit))] portrait:max-w-none portrait:overflow-visible"
+      className="block w-full overflow-visible portrait:ml-[calc(50vw-var(--focus)*var(--unit))] portrait:w-[calc(1600*var(--unit))] portrait:max-w-none portrait:[--unit:calc(var(--zoom)*min(100vw,60svh)/390)]"
     >
       {children}
     </svg>

@@ -2,17 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
 import { Collapsible, CollapsiblePanel } from "@ui-sdk/react/collapsible";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Logo } from "@/components/icons/logo";
 import { Button } from "@/components/ui/button";
-import { CONTACT_EMAIL, CONTACT_LINKS } from "@/features/contact/content";
+import { CONTACT_LINKS } from "@/features/contact/content";
 import { cn } from "@/utils/cn";
 import { STORIES, type Story } from "./stories";
 
 type BarProps = {
-  /** The section on screen: a story, "start" or "contact". */
+  /** The section or page on screen: a story, "start", "about" or "contact". */
   current: string;
   /** The story whose picture the bar controls. */
   story?: Story;
@@ -26,6 +25,14 @@ const BAR_LINK =
 const DESTINATIONS = [
   { id: "start", name: "Start", href: "/#start" },
   ...STORIES.map(({ id, name }) => ({ id, name, href: `/${id}` })),
+  { id: "about", name: "About", href: "/about" },
+  { id: "contact", name: "Contact", href: "/#contact" },
+];
+
+/** Shown whenever no picture needs the bar. */
+const SECTIONS = [
+  { id: "work", name: "Work", href: `/#${STORIES[0].id}` },
+  { id: "about", name: "About", href: "/about" },
   { id: "contact", name: "Contact", href: "/#contact" },
 ];
 
@@ -63,8 +70,7 @@ export function Bar({ current, story, step = 0, onStep }: BarProps) {
       ref={barRef}
       open={isOpen}
       onOpenChange={setIsOpen}
-      style={{ width: current === "contact" ? 460 : 340 }}
-      className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-30 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 overflow-hidden rounded-2xl bg-white text-[#19211e] shadow-[0_8px_36px_#0004] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+      className="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] left-1/2 z-30 w-[340px] max-w-[calc(100vw-1.5rem)] -translate-x-1/2 overflow-hidden rounded-2xl bg-white text-[#19211e] shadow-[0_8px_36px_#0004]"
     >
       <CollapsiblePanel
         id="bar-panel"
@@ -85,17 +91,22 @@ export function Bar({ current, story, step = 0, onStep }: BarProps) {
           <Logo className="size-5" />
         </Button>
         <div
-          key={current}
+          key={story?.id ?? "links"}
           className="flex min-w-0 flex-1 animate-in items-center gap-1 fade-in duration-300 motion-reduce:animate-none"
         >
           {story && onStep ? (
             <StoryControl story={story} step={step} onStep={onStep} />
-          ) : current === "contact" ? (
-            <ContactControls />
-          ) : current === "start" ? (
-            <BarLink href={`#${STORIES[0].id}`} className="ml-auto">
-              See the work
-            </BarLink>
+          ) : !STORIES.some(({ id }) => id === current) ? (
+            SECTIONS.map(({ id, name, href }) => (
+              <Link
+                key={id}
+                href={href}
+                aria-current={id === current ? "location" : undefined}
+                className={cn(BAR_LINK, "flex-1 justify-center aria-[current]:bg-[#19211e]/8")}
+              >
+                {name}
+              </Link>
+            ))
           ) : (
             <Link href={`/#${current}`} className={cn(BAR_LINK, "ml-auto")}>
               Back to all work
@@ -153,34 +164,6 @@ function StoryControl({
         <ChevronRight className="size-5" aria-hidden />
       </Button>
     </>
-  );
-}
-
-function ContactControls() {
-  return (
-    <>
-      <BarLink href={`mailto:${CONTACT_EMAIL}`} className="min-w-0 flex-1 truncate">
-        {CONTACT_EMAIL}
-      </BarLink>
-      <BarLink href="/cv.pdf" target="_blank">
-        CV
-      </BarLink>
-    </>
-  );
-}
-
-function BarLink({
-  className,
-  children,
-  ...props
-}: { href: string; target?: string; children: ReactNode; className?: string }) {
-  return (
-    <a
-      className={cn(BAR_LINK, className)}
-      {...props}
-    >
-      {children}
-    </a>
   );
 }
 

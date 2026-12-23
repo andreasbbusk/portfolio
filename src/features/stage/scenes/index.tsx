@@ -7,7 +7,6 @@ import { FirstLookScene } from "./first-look";
 
 export type SceneProps = {
   step: number;
-  isActive: boolean;
   onStep: (step: number) => void;
 };
 

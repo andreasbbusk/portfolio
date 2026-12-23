@@ -242,7 +242,7 @@
   }
 }
 
-/* Home: one story per screen. The line and the bar stay put on top. */
+/* Home: the bar and the ribbons link to sections. */
 html:has([data-stage]) {
   scroll-behavior: smooth;
 }

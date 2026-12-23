@@ -3,10 +3,19 @@ import { Drawing, PICKED } from "../drawing";
 import { WORLDS } from "../stories";
 import type { SceneProps } from ".";
 
-const SUN = { x: 440, y: 625, radius: 165 };
+const SUN = { x: 400, y: 625, radius: 130 };
 
 /** Flat planets around 0,0 with a radius of 210, in the order of WORLDS. */
 const PLANETS: { color: string; marks: ReactNode; isRinged?: boolean }[] = [
+  {
+    color: "#f3dfb0",
+    marks: (
+      <path
+        d="M-230-130C-120-60 60-190 230-110V-60C70-130-80-10-230-70ZM-230-10C-60 70 60-70 230 0V70C80 0-90 130-230 60ZM-230 120C-80 190 80 60 230 130V170C80 120-60 230-230 170Z"
+        fill="#dcae68"
+      />
+    ),
+  },
   {
     color: "#4b9be0",
     marks: (
@@ -26,17 +35,6 @@ const PLANETS: { color: string; marks: ReactNode; isRinged?: boolean }[] = [
     ),
   },
   {
-    color: "#f3e6d0",
-    marks: (
-      <path
-        d="M-220-90C-90-150 40-40 220-60M-210-70C-60 20 60 60 130 200M-160 170C-60 60 40-20 90-210M-60-220C-90-90-30 60-110 210M-220 60C-120 90 60 10 220 90"
-        fill="none"
-        stroke="#c0704a"
-        strokeWidth={6}
-      />
-    ),
-  },
-  {
     color: "#efc274",
     marks: (
       <g fill="#d99f4c">
@@ -46,19 +44,7 @@ const PLANETS: { color: string; marks: ReactNode; isRinged?: boolean }[] = [
     ),
     isRinged: true,
   },
-  {
-    color: "#6f9bff",
-    marks: (
-      <>
-        <rect x={-230} y={-60} width={460} height={34} fill="#8db2ff" />
-        <ellipse cx={-50} cy={60} rx={62} ry={26} fill="#4d74dc" />
-      </>
-    ),
-  },
 ];
-
-const formatSunlight = (distance: number) =>
-  `${(100 / distance ** 2).toLocaleString("en", { maximumSignificantDigits: 2 })}%`;
 
 export function AtlasScene({ step }: SceneProps) {
   const world = WORLDS[step];
@@ -66,7 +52,7 @@ export function AtlasScene({ step }: SceneProps) {
   const ring = <ellipse rx={320} ry={70} fill="none" stroke="#f7e3b8" strokeWidth={30} />;
 
   return (
-    <Drawing focus={795} zoom={0.345}>
+    <Drawing focus={780} zoom={0.345}>
       <circle
         cx={SUN.x}
         cy={SUN.y}
@@ -79,18 +65,17 @@ export function AtlasScene({ step }: SceneProps) {
         }}
       />
       <g fill="#fff" className="text-[24px] portrait:text-[38px]">
-        <text x={SUN.x} y={845} textAnchor="middle">
+        <text x={SUN.x} y={870} textAnchor="middle">
           The Sun from {world.name}
         </text>
-        <text x={640} y={640} fontWeight={600} letterSpacing={-4} className="text-[88px]">
-          {formatSunlight(world.distance)}
+        <text x={625} y={620} fontWeight={600} letterSpacing={-4} className="text-[88px]">
+          {world.temperature.toLocaleString("en").replace("-", "−")} °C
         </text>
-        <text x={644} y={690}>
-          of Earth’s
-          <tspan x={644} dy="1.2em">
-            sunlight
-          </tspan>
-        </text>
+        {world.water.map((line, index) => (
+          <text key={line} x={629} y={680} dy={`${index * 1.3}em`}>
+            {line}
+          </text>
+        ))}
       </g>
       <g key={world.name} transform={`translate(1150 625)${planet.isRinged ? " rotate(-16) scale(.78)" : ""}`}>
         <clipPath id="planet">
