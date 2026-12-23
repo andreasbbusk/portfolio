@@ -48,7 +48,7 @@ const ENGREDO = [
       <g key={date} transform={`translate(${index * 220} ${index ? 110 : 60})`}>
         <rect width={200} height={200} rx={14} fill={index ? SHADE : PICKED} />
         <rect x={84} width={32} height={64} fill={INK} fillOpacity={0.18} />
-        <text x={22} y={148} fontSize={19} fontWeight={450} fill={INK}>
+        <text x={22} y={148} fontSize={23} fontWeight={500} fill={INK}>
           Expires
         </text>
         <text x={22} y={178} fontSize={28} fill={INK}>
@@ -89,7 +89,7 @@ const AGENTS = [
       </g>
     ))}
   </Row>,
-  <Row key="colour" label="Two colours for this site. Pink is crossed out, and green is picked.">
+  <Row key="colour" label="Two colours for this site. Pink is crossed out, and blue is picked.">
     <circle cx={150} cy={150} r={130} fill="#f5b5c5" />
     <path d="M62 238L238 62" stroke={INK} strokeWidth={14} />
     <circle cx={470} cy={150} r={137} fill="var(--color-ground)" stroke={PICKED} strokeWidth={14} />
@@ -180,7 +180,7 @@ const FIRST_LOOK = [
   </Row>,
 ];
 
-/** Drawings beside a project's points, in the same order. */
+/** Drawings above a project's points, in the same order. */
 export const ROWS: Partial<Record<StoryId, ReactNode[]>> = {
   "engredo-hub": ENGREDO,
   agents: AGENTS,

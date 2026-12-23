@@ -8,7 +8,7 @@ export default function StageLayout({ children }: { children: ReactNode }) {
   return (
     <ScrollControllerProvider>
       <SmoothScroll />
-      <div className="bg-ground [font-family:var(--font-schibsted)] text-ink">
+      <div className="stage-ground relative [font-family:var(--font-figtree)] font-[450] text-ink">
         <main id="main-content" tabIndex={-1} className="outline-none">
           {children}
         </main>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Mono, Schibsted_Grotesk } from "next/font/google";
+import { DM_Sans, DM_Mono, Figtree } from "next/font/google";
 import { SITE_NAME } from "@/config/metadata";
 import { getSiteUrl } from "@/config/site-url";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -19,10 +19,10 @@ const dmMono = DM_Mono({
   weight: ["300", "400", "500"],
 });
 
-const schibsted = Schibsted_Grotesk({
+const figtree = Figtree({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-schibsted",
+  variable: "--font-figtree",
 });
 
 export const metadata: Metadata = {
@@ -44,7 +44,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${dmMono.variable} ${schibsted.variable} antialiased`}
+      className={`${dmSans.variable} ${dmMono.variable} ${figtree.variable} antialiased`}
     >
       <body>
         <a href="#main-content" className="skip-link">

@@ -1,150 +1,64 @@
 import Image from "next/image";
 import { ViewTransition, type ReactNode } from "react";
 import { cn } from "@/utils/cn";
-import type { Story } from "./stories";
-import { BUTTON } from "./styles";
+import { NEAR } from "./objects";
+import { BUTTON, LEAD, TABLE } from "./styles";
 
 type DetailPageProps = {
-  /** A story's id, or "about". */
+  /** A story's id, or "about". Names the page's object. */
   id: string;
   name: string;
-  details: string;
+  /** What it is, in one sentence. */
+  line: string;
+  details?: string;
   facts: [label: string, value: string][];
   action?: { label: string; href: string };
-  /** The flat picture between the introduction and the rows. */
-  picture: ReactNode;
-  rows: { title: string; text: string; drawing?: ReactNode }[];
-  images?: Story["images"];
-  /** Projects are deep. Everything else keeps the ground of the overview. */
-  isProject?: boolean;
-  /** Follows the page itself, back on the overview's ground. */
-  next?: ReactNode;
+  children: ReactNode;
 };
 
-/** Every page below the front page: name, picture, rows. */
-export function DetailPage({
-  id,
-  name,
-  details,
-  facts,
-  action,
-  picture,
-  rows,
-  images,
-  isProject,
-  next,
-}: DetailPageProps) {
+/** Every page below the front page opens the same way: what it is, beside its object up close. */
+export function DetailPage({ id, name, line, details, facts, action, children }: DetailPageProps) {
   return (
     // Has to be outermost, or React doesn't play the entrance.
     <ViewTransition enter="page-in" exit="page-out" default="none">
-      <div>
-        <article
-          data-place={id}
-          className={cn(
-            "relative overflow-clip pb-[20svh]",
-            isProject && "bg-deep text-white",
-          )}
-        >
-          {isProject && (
-            <ViewTransition name={`panel-${id}`} share="panel" default="none">
-              <div className="absolute inset-x-0 top-0 h-svh bg-deep" />
-            </ViewTransition>
-          )}
-          <div className="relative">
-            <header className="px-[4vw] py-[16svh] max-sm:px-5">
-              <h1 className="text-[clamp(3.2rem,10vw,11rem)] leading-[0.96] font-[560] tracking-[-0.045em]">
-                {name}
-              </h1>
-              <p className="mt-10 max-w-[38ch] text-[clamp(1.3rem,2.1vw,2.1rem)] leading-[1.35] tracking-[-0.015em] text-pretty">
-                {details}
-              </p>
-              <dl className="mt-[10svh] grid gap-x-[4vw] gap-y-8 text-lg md:grid-cols-3">
-                {facts.map(([label, value]) => (
-                  <div key={label}>
-                    <dt className="opacity-75">{label}</dt>
-                    <dd className="mt-1 font-semibold">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              {action && (
-                <a
-                  href={action.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(BUTTON, "mt-12")}
-                >
-                  {action.label}
-                </a>
-              )}
-            </header>
-            <div id="picture" className="relative">
-              {picture}
-            </div>
-            <div className="px-[4vw] pt-[20svh] max-sm:px-5">
-              {rows.map(({ title, text, drawing }) => (
-                <section
-                  key={title}
-                  className="grid items-center gap-x-[4vw] gap-y-8 border-t border-current/20 py-[7svh] md:grid-cols-2"
-                >
-                  {drawing ? (
-                    <>
-                      <div>
-                        <RowTitle>{title}</RowTitle>
-                        <RowText className="mt-6">{text}</RowText>
-                      </div>
-                      <div>{drawing}</div>
-                    </>
-                  ) : (
-                    <>
-                      <RowTitle>{title}</RowTitle>
-                      <RowText>{text}</RowText>
-                    </>
-                  )}
-                </section>
-              ))}
-              {images && (
-                <div className="grid gap-y-[14svh] pt-[12svh]">
-                  {images.map(({ caption, alt, ...image }) => (
-                    <figure key={image.src}>
-                      <Image
-                        {...image}
-                        alt={alt}
-                        sizes="92vw"
-                        className="h-auto w-full rounded-2xl"
-                      />
-                      <figcaption className="mt-5 max-w-[60ch] text-lg text-pretty">
-                        {caption}
-                      </figcaption>
-                    </figure>
-                  ))}
+      <article data-place={id}>
+        <header className="relative overflow-clip landscape:flex landscape:min-h-[max(100svh,35rem)] landscape:items-center">
+          <div className="relative z-1 px-[4vw] max-sm:px-5 landscape:w-[52%] landscape:pt-8 landscape:pb-[12svh] portrait:pt-10">
+            <h1 className="text-[clamp(2.75rem,min(7.4vw,15svh),8rem)] leading-none font-semibold tracking-[-0.035em]">
+              {name}
+            </h1>
+            <p className={`${LEAD} max-w-[38ch]`}>{line}</p>
+            {details && <p className="mt-4 max-w-[46ch] text-lg leading-normal text-pretty">{details}</p>}
+            <dl className="mt-7 grid grid-cols-[max-content_1fr] gap-x-5 gap-y-1 text-[1.0625rem]">
+              {facts.map(([label, value]) => (
+                <div key={label} className="contents">
+                  <dt className="opacity-80">{label}</dt>
+                  <dd className="font-semibold">{value}</dd>
                 </div>
-              )}
-            </div>
+              ))}
+            </dl>
+            {action && (
+              <a href={action.href} target="_blank" rel="noopener noreferrer" className={cn(BUTTON, "mt-8")}>
+                {action.label}
+              </a>
+            )}
           </div>
-        </article>
-        {next}
-      </div>
+          <div className={`${TABLE} bottom-0`}>
+            <ViewTransition name={`thing-${id}`} share="thing" default="none">
+              <Image
+                src={`/images/objects/${id}-near.webp`}
+                {...NEAR}
+                alt=""
+                unoptimized
+                preload
+                draggable={false}
+                className="h-auto landscape:absolute landscape:top-[2%] landscape:left-[48.33%] landscape:w-[45%] portrait:mx-auto portrait:-mt-4 portrait:w-[min(100vw,60svh)]"
+              />
+            </ViewTransition>
+          </div>
+        </header>
+        {children}
+      </article>
     </ViewTransition>
-  );
-}
-
-function RowTitle({ children }: { children: ReactNode }) {
-  return (
-    <h2 className="text-[clamp(1.8rem,3.2vw,3.2rem)] leading-[1.05] font-[560] tracking-[-0.035em] text-balance">
-      {children}
-    </h2>
-  );
-}
-
-function RowText({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <p
-      className={cn(
-        "max-w-[40ch] text-[clamp(1.15rem,1.5vw,1.5rem)] leading-normal text-pretty",
-        className,
-      )}
-    >
-      {children}
-    </p>
   );
 }

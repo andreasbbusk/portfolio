@@ -4,11 +4,13 @@
 
 /* The new pages: two grounds, one colour for what is picked, and two curves. */
 @theme {
-  --color-ground: #c8d2bf;
-  --color-deep: #18362c;
-  --color-pale: #cfe6cf;
-  --color-picked: #ecb84f;
-  --color-ink: #19211e;
+  --color-ground: #9db4c4;
+  --color-ground-hover: #a8bfcf;
+  --color-deep: #1f2a36;
+  --color-deep-hover: #2c3a49;
+  --color-pale: #cfdfeb;
+  --color-picked: #efae3a;
+  --color-ink: #16202a;
   /* For what arrives or answers. */
   --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);
   /* For what moves from one place to another. */
@@ -278,9 +280,21 @@
   }
 }
 
+/* Every page opens on the same table: a wall, a soft edge, and a top that catches the light. */
+.stage-ground {
+  background: linear-gradient(
+      #9db4c4,
+      #94adbf 34%,
+      #90a9bc 54%,
+      #a6c0d1 76%,
+      var(--color-ground)
+    )
+    var(--color-ground) 0 0 / 100% max(100svh, 35rem) no-repeat;
+}
+
 /*
- * Page changes. A project's card and the top of its page share a name, so the
- * browser grows one into the other. The bar stays still on top.
+ * Page changes. A project's object is on the front page and on its own page under
+ * one name, so the browser moves it between them. The bar stays still on top.
  */
 .site-bar {
   view-transition-name: site-bar;
@@ -305,23 +319,18 @@
   display: none;
 }
 
-::view-transition-group(.panel) {
-  animation-duration: 0.55s;
+/* The object itself travels, and turns into its close-up on the way. */
+::view-transition-group(.thing) {
+  z-index: 1;
+  animation-duration: 0.56s;
   animation-timing-function: var(--ease-glide);
 }
 
-/* On the way back the card lands on the overview, not under it. */
-::view-transition-group(.panel-card) {
-  z-index: 1;
-}
-
-::view-transition-image-pair(.panel) {
-  overflow: clip;
-}
-
-::view-transition-old(.panel),
-::view-transition-new(.panel) {
-  animation-duration: 0.25s;
+::view-transition-old(.thing),
+::view-transition-new(.thing) {
+  height: 100%;
+  animation-duration: 0.16s;
+  animation-delay: 0.2s;
 }
 
 ::view-transition-old(.page-out) {
@@ -364,12 +373,6 @@
 @keyframes load-out {
   to {
     opacity: 0;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
   }
 }
 

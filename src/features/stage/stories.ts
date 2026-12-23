@@ -3,7 +3,7 @@ export type StoryId = "engredo-hub" | "agents" | "first-look" | "atlas";
 export type Story = {
   id: StoryId;
   name: string;
-  /** A few words for the menu. */
+  /** A few words for the front page. */
   short: string;
   /** What it is, in one sentence. */
   line: string;
@@ -68,7 +68,7 @@ export const STORIES: Story[] = [
   {
     id: "engredo-hub",
     name: "Engredo Hub",
-    short: "Stock, production and shipping in one app",
+    short: "Stock and production",
     line: "An app for stock, production and shipping, built for Engredo ApS.",
     caption: "Pick a raw material to see which customers it ended up with. The data is made up.",
     details:
@@ -96,7 +96,7 @@ export const STORIES: Story[] = [
   {
     id: "agents",
     name: "AI workflow",
-    short: "How I build with AI and check its work",
+    short: "How I build with AI",
     line: "How I build with AI and check its work.",
     caption: "Pick a change to this site to see which check stopped it.",
     details:
@@ -128,7 +128,7 @@ export const STORIES: Story[] = [
   {
     id: "first-look",
     name: "First Look",
-    short: "Shows why a web page loads slowly",
+    short: "Why pages load slowly",
     line: "A tool that shows why a web page loads slowly.",
     caption: "A web page as it loads. The labels show when each part appears.",
     details:
@@ -159,7 +159,7 @@ export const STORIES: Story[] = [
   {
     id: "atlas",
     name: "Atlas",
-    short: "An interactive 3D film in the browser",
+    short: "A 3D film about planets",
     line: "An interactive 3D film about Venus, Mars and Saturn.",
     caption: "Pick a planet to see how warm it is and how big the Sun looks from there.",
     details:

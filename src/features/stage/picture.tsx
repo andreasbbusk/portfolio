@@ -16,8 +16,8 @@ export function Picture({ id }: { id: StoryId }) {
 
   return (
     <div>
-      <div className="relative mb-[6svh] px-[2.4vw] in-[#picture]:px-[4vw] max-sm:px-4 max-sm:in-[#picture]:px-5">
-        <p className="mb-5 max-w-[44ch] text-lg text-pretty">{caption}</p>
+      <div className="relative mb-[6svh] px-[2.4vw] max-sm:px-4">
+        <p className="mb-5 max-w-[44ch] text-xl leading-snug font-semibold text-pretty">{caption}</p>
         {steps ? (
           <div className="flex h-12 w-64 items-center rounded-xl bg-white p-1 text-ink">
             <Button

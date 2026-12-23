@@ -13,7 +13,7 @@ export const shade = (percent: number) =>
 
 /**
  * Every picture is 1600 wide and starts at y 400. Upright screens show it at
- * `zoom`, as measured on a phone 390 wide, with `focus` (an x value) in the middle.
+ * `zoom`, as measured on a phone 410 wide, with `focus` (an x value) in the middle.
  */
 export function Drawing({
   children,
@@ -30,7 +30,7 @@ export function Drawing({
     <svg
       viewBox={`0 400 1600 ${bottom - 400}`}
       style={{ "--focus": focus, "--zoom": zoom } as CSSProperties}
-      className="block w-full overflow-visible portrait:ml-[calc(50vw-var(--focus)*var(--unit))] portrait:w-[calc(1600*var(--unit))] portrait:max-w-none portrait:[--unit:calc(var(--zoom)*min(100vw,60svh)/390)]"
+      className="block w-full overflow-visible portrait:ml-[calc(50%-var(--focus)*var(--unit))] portrait:w-[calc(1600*var(--unit))] portrait:max-w-none portrait:[--unit:calc(var(--zoom)*min(100vw,60svh)/410)]"
     >
       {children}
     </svg>
