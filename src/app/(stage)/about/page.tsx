@@ -15,7 +15,7 @@ export default function AboutPage() {
     <DetailPage
       id="about"
       name="About me"
-      details="I can do both design and code, and I enjoy doing both. Most of what I build is dashboards and tools people work in every day. There, the shape of the data decides what the screen can do."
+      details="I design and code, and I enjoy both. Most of what I build is dashboards and tools people use at work."
       facts={[
         ["Name", "Andreas Busk Mikkelsen"],
         ["Based in", "Aarhus, Denmark"],

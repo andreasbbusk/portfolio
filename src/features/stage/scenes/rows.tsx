@@ -129,7 +129,7 @@ const FIRST_LOOK = [
         <rect x={ready * 1.5} y={52} width={waited * 1.5} height={84} fill={PICKED} />
         {waited > 0 && (
           <text x={ready * 1.5 + 22} y={104} fontSize={26} fill={INK}>
-            Waits for an animation
+            Animation
           </text>
         )}
       </g>

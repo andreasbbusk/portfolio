@@ -6,7 +6,7 @@ import type { SceneProps } from ".";
 const GATES = [
   { x: 400, name: "Code check" },
   { x: 800, name: "Browser test" },
-  { x: 1200, name: "My own look" },
+  { x: 1200, name: "My review" },
 ];
 const START = -1200;
 const END = 2800;

@@ -8,16 +8,16 @@ import { SCENES } from "./scenes";
 import { STORIES, type StoryId } from "./stories";
 import { PRESS } from "./styles";
 
-/** A story's drawing, with the control that changes it right below. */
+/** A story's drawing, with what it shows and the control that changes it above. */
 export function Picture({ id }: { id: StoryId }) {
-  const { steps, firstStep } = STORIES.find((story) => story.id === id)!;
+  const { steps, firstStep, caption } = STORIES.find((story) => story.id === id)!;
   const [step, setStep] = useState(firstStep);
   const Scene = SCENES[id];
 
   return (
     <div>
-      <Scene step={step} onStep={setStep} />
-      <div className="relative mt-[8svh] px-[4vw] max-sm:px-5">
+      <div className="relative mb-[6svh] px-[2.4vw] in-[#picture]:px-[4vw] max-sm:px-4 max-sm:in-[#picture]:px-5">
+        <p className="mb-5 max-w-[44ch] text-lg text-pretty">{caption}</p>
         {steps ? (
           <div className="flex h-12 w-64 items-center rounded-xl bg-white p-1 text-ink">
             <Button
@@ -53,6 +53,7 @@ export function Picture({ id }: { id: StoryId }) {
           </Button>
         )}
       </div>
+      <Scene step={step} onStep={setStep} />
     </div>
   );
 }

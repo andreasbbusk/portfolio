@@ -5,9 +5,10 @@ export type Story = {
   name: string;
   /** A few words for the menu. */
   short: string;
-  question: string;
-  /** One line under the question. */
+  /** What it is, in one sentence. */
   line: string;
+  /** What the picture shows. */
+  caption: string;
   /** Opens the story's own page. */
   details: string;
   points: { title: string; text: string }[];
@@ -24,13 +25,13 @@ export type Story = {
 
 /**
  * Mean distance from the Sun in AU, mean temperature in °C (Saturn's where its
- * air is as dense as ours), and where the water went. From NASA's planetary fact sheet.
+ * air is as dense as ours), and what that does to water. From NASA's planetary fact sheet.
  */
 export const WORLDS = [
-  { name: "Venus", distance: 0.723, temperature: 464, water: ["Too much air.", "Oceans gone."] },
-  { name: "Earth", distance: 1, temperature: 15, water: ["Enough air.", "Oceans stayed."] },
-  { name: "Mars", distance: 1.524, temperature: -65, water: ["Too little air.", "Lakes gone."] },
-  { name: "Saturn", distance: 9.58, temperature: -140, water: ["Far too cold.", "Water is ice."] },
+  { name: "Venus", distance: 0.723, temperature: 464, water: ["Too hot for", "liquid water"] },
+  { name: "Earth", distance: 1, temperature: 15, water: ["Just right for", "liquid water"] },
+  { name: "Mars", distance: 1.524, temperature: -65, water: ["Too cold for", "liquid water"] },
+  { name: "Saturn", distance: 9.58, temperature: -140, water: ["So cold that", "water is ice"] },
 ];
 
 /** Sample data: raw batches, and which products each one went into. */
@@ -58,9 +59,9 @@ export const DELIVERIES = [
 /** Real changes to this site. `stoppedBy` counts the gates in the drawing; without it the change went live. */
 export const CHANGES = [
   { name: "Security hole", title: "A package with a known security hole", stoppedBy: 0 },
-  { name: "Wrong section", title: "The bar names the wrong section", stoppedBy: 1 },
+  { name: "Wrong section", title: "The menu shows the wrong section", stoppedBy: 1 },
   { name: "Halfway down", title: "A new page opens halfway down", stoppedBy: 2 },
-  { name: "Faster start", title: "The page shows before its scripts load", stoppedBy: -1 },
+  { name: "Faster start", title: "The first page loads faster", stoppedBy: -1 },
 ];
 
 export const STORIES: Story[] = [
@@ -68,22 +69,22 @@ export const STORIES: Story[] = [
     id: "engredo-hub",
     name: "Engredo Hub",
     short: "Stock, production and shipping in one app",
-    question: "One bad batch. Who received it?",
-    line: "Engredo Hub, the app I’ve put the most work into.",
+    line: "An app for stock, production and shipping, built for Engredo ApS.",
+    caption: "Pick a raw material to see which customers it ended up with. The data is made up.",
     details:
-      "It runs stock, production and shipping in one place. Every delivery stays tied to the raw batches it was made from, so a recall starts with one search. The batches and customers shown here are made up.",
+      "It keeps track of what comes in, what gets made and what is sent out. If a raw material turns out to be bad, the app shows who received it.",
     points: [
       {
-        title: "History is never deleted",
-        text: "A mistake gets a correction instead. That way every number in stock can be explained later.",
+        title: "Nothing gets deleted",
+        text: "Mistakes are fixed with a new entry, so every number can be explained.",
       },
       {
-        title: "Quarantine is a lock",
-        text: "A batch on hold can’t be used in production until someone releases it.",
+        title: "Bad batches are blocked",
+        text: "A batch on hold can’t be used until someone approves it.",
       },
       {
-        title: "The oldest batch goes first",
-        text: "The app suggests what expires soonest. The person on the floor can still choose another.",
+        title: "Oldest first",
+        text: "The app suggests the batch that expires first.",
       },
     ],
     year: "2026 to now",
@@ -94,24 +95,24 @@ export const STORIES: Story[] = [
   },
   {
     id: "agents",
-    name: "Agents",
-    short: "How I use AI and keep the mistakes out",
-    question: "AI writes the code. Who catches the mistakes?",
-    line: "Agents, how I use AI without trusting it blindly.",
+    name: "AI workflow",
+    short: "How I build with AI and check its work",
+    line: "How I build with AI and check its work.",
+    caption: "Pick a change to this site to see which check stopped it.",
     details:
-      "AI agents wrote much of the code for this site. Every change passes three gates before you see it: the code is checked, the page is tested in a real browser, and I look at it myself. These are real changes, and where each one ended.",
+      "AI writes much of my code. Every change goes through three checks before it goes live: a code check, a test in the browser and my own review.",
     points: [
       {
-        title: "One change at a time",
-        text: "Each change stands alone. It can be read, tested and taken out without touching the rest.",
+        title: "Small changes",
+        text: "Each change is separate, so it’s easy to review and undo.",
       },
       {
-        title: "The agent checks itself first",
-        text: "It opens the page in a browser and tries it before I look. I spend my time on what a test can’t see.",
+        title: "AI tests its own work",
+        text: "It opens the page in a browser and tries it before I look.",
       },
       {
-        title: "I decide what stays",
-        text: "This site was pink. Every test passed, and I still said no.",
+        title: "I have the final say",
+        text: "This site used to be pink. It worked, but I didn’t like it.",
       },
     ],
     source: {
@@ -127,23 +128,23 @@ export const STORIES: Story[] = [
   {
     id: "first-look",
     name: "First Look",
-    short: "Shows what a page was waiting for",
-    question: "Why does this page feel slow?",
-    line: "First Look, a tool that shows what a page was waiting for.",
+    short: "Shows why a web page loads slowly",
+    line: "A tool that shows why a web page loads slowly.",
+    caption: "A web page as it loads. The labels show when each part appears.",
     details:
-      "It runs next to the site you’re building and records one load: every request, every element that appears, everything that moves. On my last portfolio it found a headline that stayed hidden for 1.9 seconds. I’m still building it, and the bakery is made up.",
+      "It records a page while it loads and points to what held it back. I’m still building it.",
     points: [
       {
-        title: "It names the cause",
-        text: "The biggest thing on a page can wait for the server, a script, a request or an animation. First Look says which. On an earlier version of this site it was an animation.",
+        title: "It finds the cause",
+        text: "On an earlier version of this site, an animation held the text back.",
       },
       {
-        title: "It checks the cause",
-        text: "Hold one request back for a second. Everything that waited for it is late too.",
+        title: "It tests the cause",
+        text: "Delay one file, and see what else comes later.",
       },
       {
-        title: "Coding agents can use it",
-        text: "An agent reads the report, changes the code, records again and reads the new numbers, while you watch.",
+        title: "AI can use it too",
+        text: "It reads the result, changes the code and measures again.",
       },
     ],
     source: {
@@ -158,23 +159,23 @@ export const STORIES: Story[] = [
   {
     id: "atlas",
     name: "Atlas",
-    short: "An interactive film in the browser",
-    question: "Why did Earth keep its oceans?",
-    line: "Atlas, an interactive film set on Venus, Mars and Saturn.",
+    short: "An interactive 3D film in the browser",
+    line: "An interactive 3D film about Venus, Mars and Saturn.",
+    caption: "Pick a planet to see how warm it is and how big the Sun looks from there.",
     details:
-      "You cut the parachute over Venus, bring the water back to Mars and fly in among the ice of Saturn’s rings. Everything is drawn live in the browser, and nothing is a recorded video.",
+      "You land on Venus, bring water back to Mars and fly through Saturn’s rings. It’s drawn live in the browser, not played as a video.",
     points: [
       {
-        title: "One number runs the film",
-        text: "The time in seconds decides the whole picture. So any moment can be opened, tested and played from there.",
+        title: "Jump to any moment",
+        text: "The whole film follows one clock, so I can open and test any second of it.",
       },
       {
-        title: "The places are real",
-        text: "The crater on Mars is built from the maps made to land the Perseverance rover there.",
+        title: "Real landscapes",
+        text: "The crater on Mars is built from NASA’s maps of it.",
       },
       {
-        title: "It gives up pixels before motion",
-        text: "When a frame takes too long to draw, it lowers the resolution instead of stuttering.",
+        title: "Smooth on slower computers",
+        text: "If the picture takes too long to draw, the resolution goes down.",
       },
     ],
     images: [
@@ -183,28 +184,28 @@ export const STORIES: Story[] = [
         width: 2160,
         height: 1350,
         alt: "Earth from space under the title The Goldilocks Paradox",
-        caption: "It opens over the Atlantic, as a satellite saw it on 25 November 2023.",
+        caption: "The opening, with Earth seen from space.",
       },
       {
         src: "/images/stories/atlas-venus.webp",
         width: 2160,
         height: 1350,
         alt: "The probe Venera 13 on the orange, rocky ground of Venus",
-        caption: "Venera 13 on Venus, modelled from photographs of the real probe.",
+        caption: "The probe Venera 13 on Venus.",
       },
       {
         src: "/images/stories/atlas-mars.webp",
         width: 2160,
         height: 1350,
         alt: "A river running into a lake in a wide crater on Mars",
-        caption: "Jezero crater on Mars, with its water back. The land is NASA’s own landing map.",
+        caption: "Jezero crater on Mars, with water.",
       },
       {
         src: "/images/stories/atlas-saturn.webp",
         width: 2160,
         height: 1350,
         alt: "Blocks of ice floating in front of Saturn",
-        caption: "Inside Saturn’s rings. Planet maps by Solar System Scope, CC BY 4.0.",
+        caption: "Inside Saturn’s rings. Planet maps: Solar System Scope, CC BY 4.0.",
       },
     ],
     source: {

@@ -13,9 +13,9 @@ export function Stage() {
             scroll position trails the smooth scrolling by a frame, and it shows. */}
         <section className="top-0 flex min-h-svh flex-col overflow-clip [@media(min-height:640px)]:sticky">
           <header className="px-[4vw] pt-[10svh] pb-[8svh] max-sm:px-5">
-            <h1 className={HEADING}>I design what you see and build what makes it work.</h1>
-            <p className="mt-8 text-[clamp(1.15rem,1.6vw,1.6rem)] leading-snug tracking-[-0.01em]">
-              Andreas Busk Mikkelsen, frontend developer in Aarhus.
+            <h1 className={HEADING}>I design and build web apps.</h1>
+            <p className="mt-8 max-w-[44ch] text-pretty text-[clamp(1.15rem,1.6vw,1.6rem)] leading-snug tracking-[-0.01em]">
+              I’m Andreas Busk Mikkelsen, a frontend developer in Aarhus. I mostly make tools people use at work.
             </p>
           </header>
           <div className="relative mt-auto portrait:pb-20">
