@@ -42,16 +42,13 @@ function measureBar(panel: HTMLElement | null) {
 /** Every place on the site, with a picture of the one that is highlighted. */
 export function Menu({ current }: { current: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  /** Opened or closed with a key, which should answer at once. */
-  const [isInstant, setIsInstant] = useState(false);
   const scroll = useScrollController();
 
   return (
     <Dialog
       open={isOpen}
-      onOpenChange={(open, { reason }) => {
+      onOpenChange={(open) => {
         setIsOpen(open);
-        setIsInstant(reason === "shortcut" || reason === "escape-key");
         // Smooth scrolling would move the page behind the menu.
         if (open) scroll.stop();
         else scroll.start();
@@ -68,19 +65,11 @@ export function Menu({ current }: { current: string }) {
         <MenuIcon className="size-5" aria-hidden />
       </DialogTrigger>
       <DialogBackdrop
-        className={cn(
-          "fixed inset-0 z-40 bg-ink/45",
-          !isInstant &&
-            "transition-opacity duration-250 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0",
-        )}
+        className="fixed inset-0 z-40 bg-ink/45 transition-opacity duration-250 data-ending-style:opacity-0 data-ending-style:duration-150 data-starting-style:opacity-0"
       />
       <DialogContent
         ref={measureBar}
-        className={cn(
-          "fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 mx-auto w-[min(60rem,calc(100vw-1rem))] overflow-hidden rounded-3xl bg-white [font-family:var(--font-schibsted)] text-ink outline-none",
-          !isInstant &&
-            "group/panel [clip-path:inset(0_round_1.5rem)] [transition:clip-path_420ms_var(--ease-glide),opacity_100ms_ease] data-ending-style:opacity-0 data-ending-style:[clip-path:var(--bar)] data-ending-style:[transition:clip-path_280ms_var(--ease-glide),opacity_60ms_ease_220ms] data-starting-style:opacity-0 data-starting-style:[clip-path:var(--bar)]",
-        )}
+        className="fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-50 mx-auto w-[min(60rem,calc(100vw-1rem))] overflow-hidden rounded-3xl bg-white [font-family:var(--font-schibsted)] text-ink outline-none group/panel [clip-path:inset(0_round_1.5rem)] [transition:clip-path_420ms_var(--ease-glide),opacity_100ms_ease] data-ending-style:opacity-0 data-ending-style:[clip-path:var(--bar)] data-ending-style:[transition:clip-path_280ms_var(--ease-glide),opacity_60ms_ease_220ms] data-starting-style:opacity-0 data-starting-style:[clip-path:var(--bar)]"
       >
         <DialogTitle className="sr-only">Menu</DialogTitle>
         <Places
